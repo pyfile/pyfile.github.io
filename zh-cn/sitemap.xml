@@ -3,7 +3,7 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://pyfile.github.io/</loc>
-    <lastmod>2026-12-01T17:40:39+08:00</lastmod>
+    <lastmod>2026-12-01T21:06:28+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en-US"
@@ -20,8 +20,11 @@
                 href="https://pyfile.github.io/ar/"
                 />
   </url><url>
+    <loc>https://pyfile.github.io/p/habit-and-working-memory-model/</loc>
+    <lastmod>2026-12-01T21:06:28+08:00</lastmod>
+  </url><url>
     <loc>https://pyfile.github.io/categories/</loc>
-    <lastmod>2026-12-01T17:40:39+08:00</lastmod>
+    <lastmod>2026-12-01T21:06:28+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en-US"
@@ -39,22 +42,25 @@
                 />
   </url><url>
     <loc>https://pyfile.github.io/tags/human-assist/</loc>
-    <lastmod>2026-12-01T17:40:39+08:00</lastmod>
+    <lastmod>2026-12-01T21:06:28+08:00</lastmod>
   </url><url>
-    <loc>https://pyfile.github.io/tags/mcts/</loc>
-    <lastmod>2026-12-01T17:40:39+08:00</lastmod>
+    <loc>https://pyfile.github.io/tags/human-behaviour/</loc>
+    <lastmod>2026-12-01T21:06:28+08:00</lastmod>
+  </url><url>
+    <loc>https://pyfile.github.io/tags/human-learning/</loc>
+    <lastmod>2026-12-01T21:06:28+08:00</lastmod>
   </url><url>
     <loc>https://pyfile.github.io/categories/paper-reading/</loc>
-    <lastmod>2026-12-01T17:40:39+08:00</lastmod>
+    <lastmod>2026-12-01T21:06:28+08:00</lastmod>
   </url><url>
     <loc>https://pyfile.github.io/post/</loc>
-    <lastmod>2026-12-01T17:40:39+08:00</lastmod>
+    <lastmod>2026-12-01T21:06:28+08:00</lastmod>
   </url><url>
-    <loc>https://pyfile.github.io/tags/protein-structure-design/</loc>
-    <lastmod>2026-12-01T17:40:39+08:00</lastmod>
+    <loc>https://pyfile.github.io/tags/psychology/</loc>
+    <lastmod>2026-12-01T21:06:28+08:00</lastmod>
   </url><url>
     <loc>https://pyfile.github.io/tags/</loc>
-    <lastmod>2026-12-01T17:40:39+08:00</lastmod>
+    <lastmod>2026-12-01T21:06:28+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en-US"
@@ -70,6 +76,12 @@
                 hreflang="ar"
                 href="https://pyfile.github.io/ar/tags/"
                 />
+  </url><url>
+    <loc>https://pyfile.github.io/tags/mcts/</loc>
+    <lastmod>2026-12-01T17:40:39+08:00</lastmod>
+  </url><url>
+    <loc>https://pyfile.github.io/tags/protein-structure-design/</loc>
+    <lastmod>2026-12-01T17:40:39+08:00</lastmod>
   </url><url>
     <loc>https://pyfile.github.io/tags/top-down/</loc>
     <lastmod>2026-12-01T17:40:39+08:00</lastmod>

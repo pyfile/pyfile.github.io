@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&family=Noto+Sans+SC:wght@300;400;700&family=Noto+Serif+SC:wght@300;400;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Source+Sans+Pro&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="/scss/style.min.b65d9edd8c4859e181233434b264d13201d158354fd2c046c9b8ad6377922079.css"><meta property='og:title' content="Mathematical Introduction to Low-Rank structure from LoRA & Galore">
+<link rel="stylesheet" href="/scss/style.min.222454aba1f90ba084cc91b521b7ace9968695b92f7cab6bc947e9df33ebf83e.css"><meta property='og:title' content="Mathematical Introduction to Low-Rank structure from LoRA & Galore">
 <meta property='og:description' content="Application">
 <meta property='og:url' content='https://pyfile.github.io/p/mathematical-introduction-to-low-rank-structure-from-lora-galore/'>
 <meta property='og:site_name' content='KiKi&#39;s Blog'>
@@ -483,7 +483,7 @@ $$
 W\in \mathbb{R}^{d\times k}
 $$<p>微调更新</p>
 $$
-W_0+\Delta W=W_0+BA\text{, }B\in\mathbb{R}^{d\times r}\&amp;A\in\mathbb{R}^{r\times k}
+W_0+\Delta W=W_0+BA\text{, }B\in\mathbb{R}^{d\times r}\&A\in\mathbb{R}^{r\times k}
 $$<h3 id="13-应用实际的注意点">1.3 应用实际的注意点
 </h3>
     <blockquote>
@@ -505,10 +505,10 @@ $$<h3 id="13-应用实际的注意点">1.3 应用实际的注意点
 </p>
 $$
 \begin{align*}
-G_l &amp;= \frac{\partial\varphi}{\partial W_l} \\\
-    &amp;= \frac{\partial\varphi}{\partial f_L}\frac{\partial f_L}{\partial W_l} \\\
-    &amp;= -(y-f_L)\cdot J_l \cdot \frac{\partial f_l}{\partial W_l} \\\
-    &amp;= J^T_l\cdot -(y-f_L)\cdot \frac{\partial f_l}{\partial W_l}
+G_l &= \frac{\partial\varphi}{\partial W_l} \\\
+    &= \frac{\partial\varphi}{\partial f_L}\frac{\partial f_L}{\partial W_l} \\\
+    &= -(y-f_L)\cdot J_l \cdot \frac{\partial f_l}{\partial W_l} \\\
+    &= J^T_l\cdot -(y-f_L)\cdot \frac{\partial f_l}{\partial W_l}
 \end{align*}
 $$<p>
 简单有
@@ -525,8 +525,8 @@ $$<p>
 </p>
 $$
 \begin{align*}
-f_L &amp;= \frac{\partial f_L}{\partial f_l}\cdot f_l \\\
-    &amp;= J_l \cdot W_lf_{l-1}
+f_L &= \frac{\partial f_L}{\partial f_l}\cdot f_l \\\
+    &= J_l \cdot W_lf_{l-1}
 \end{align*}
 $$<p>
 全部代入最初的结果可得
@@ -545,9 +545,9 @@ $$<p>
 </p>
 $$
 \begin{align*}
-exp(\hat{f}) &amp;= \mathbf{1}^T(1+\hat{f}+\frac{1}{2}\hat{f}^T\hat{f}) \\\
-             &amp;= (K + 0 + \frac{1}{2}\hat{f}^T\hat{f}) \\\
-             &amp;= K(1+\frac{1}{2K}\hat{f}^T\hat{f})
+exp(\hat{f}) &= \mathbf{1}^T(1+\hat{f}+\frac{1}{2}\hat{f}^T\hat{f}) \\\
+             &= (K + 0 + \frac{1}{2}\hat{f}^T\hat{f}) \\\
+             &= K(1+\frac{1}{2K}\hat{f}^T\hat{f})
 \end{align*}
 $$<p>
 带入可得
@@ -559,11 +559,11 @@ $$<p>
 </p>
 $$
 \begin{align*}
-G_l &amp;= \frac{\partial\varphi}{\partial W_l} \\\
-    &amp;= \frac{\partial\varphi}{\partial f_L}\frac{\partial f_L}{\partial W_l} \\\
-    &amp;= J^T\_l\frac{\partial\hat{f}\_l}{\partial f_l}\frac{\partial\varphi}{\partial\hat{f}\_l}\hat{f}^T\_{l-1} \\\
-    &amp;= -J^T\_lP^T\_{\mathbf{1}}(y^T-\frac{\gamma}{K}\hat{f}\_L)\hat{f}^T\_{l-1} \\\
-    &amp;= -J^T\_lP^T\_{\mathbf{1}}(y^T-\frac{\gamma}{K}J\_lW\_lf\_{l-1})\hat{f}^T\_{l-1}
+G_l &= \frac{\partial\varphi}{\partial W_l} \\\
+    &= \frac{\partial\varphi}{\partial f_L}\frac{\partial f_L}{\partial W_l} \\\
+    &= J^T\_l\frac{\partial\hat{f}\_l}{\partial f_l}\frac{\partial\varphi}{\partial\hat{f}\_l}\hat{f}^T\_{l-1} \\\
+    &= -J^T\_lP^T\_{\mathbf{1}}(y^T-\frac{\gamma}{K}\hat{f}\_L)\hat{f}^T\_{l-1} \\\
+    &= -J^T\_lP^T\_{\mathbf{1}}(y^T-\frac{\gamma}{K}J\_lW\_lf\_{l-1})\hat{f}^T\_{l-1}
 \end{align*}
 $$<p>
 其中$\gamma=(1+\frac{1}{2K}\hat{f}^T\hat{f})^{-1}$，并且在small logits下$||P^T_\mathbf{1}f_L||_{\infty}\ll\sqrt{K}$，那么$\gamma\thickapprox1$。
@@ -600,11 +600,11 @@ $$<p>
 </p>
 $$
 \begin{align*}
-||G_t||^2_F &amp;= ||g_t||^2_F=||(I-\eta S)^tg_0||^2_F=||(I-\eta S)^tg_0^{\parallel}||^2_F+||(I-\eta S)^tg_0^{\perp}||^2_F \\\
-            &amp;\leq (1-\eta\lambda_2)^{2t}||g_0^{\perp}||^2_F+(1-\eta\lambda_1)^{2t}||g_0^{\parallel}||^2_F
+||G_t||^2_F &= ||g_t||^2_F=||(I-\eta S)^tg_0||^2_F=||(I-\eta S)^tg_0^{\parallel}||^2_F+||(I-\eta S)^tg_0^{\perp}||^2_F \\\
+            &\leq (1-\eta\lambda_2)^{2t}||g_0^{\perp}||^2_F+(1-\eta\lambda_1)^{2t}||g_0^{\parallel}||^2_F
 \end{align*}
 $$<p>
-其中$\lambda_1&lt;\lambda_2$是S最小的两个特征向量，$\lambda_1$是最小的特征值，简并度为$\kappa_1$。$g_0^{\parallel}$是$lambda_1$对应的本征子空间$\nu_1$，我们将$g_0$分解为$g_0=g_0^{\parallel}+g_0^{\perp}$。</p>
+其中$\lambda_1<\lambda_2$是S最小的两个特征向量，$\lambda_1$是最小的特征值，简并度为$\kappa_1$。$g_0^{\parallel}$是$lambda_1$对应的本征子空间$\nu_1$，我们将$g_0$分解为$g_0=g_0^{\parallel}+g_0^{\perp}$。</p>
 <p>而从另一个角度出发，根据我们对gradient的低秩假设，设$G_0^{\parallel}$有rank $L$，对其做SVD：
 </p>
 $$
@@ -620,10 +620,10 @@ $$<p>
 </p>
 $$
 \begin{align*}
-||G_t||_2 &amp;= max\text{ }z^TG_ty \\\
-          &amp;= max (y\otimes z)^Tg_t \\\
-          &amp;= max (y\otimes z)^T(I-\eta S)^tg_0 \\\
-          &amp;\geq (1-\eta \lambda_1)^tmax_l v_l^Tg_0
+||G_t||_2 &= max\text{ }z^TG_ty \\\
+          &= max (y\otimes z)^Tg_t \\\
+          &= max (y\otimes z)^T(I-\eta S)^tg_0 \\\
+          &\geq (1-\eta \lambda_1)^tmax_l v_l^Tg_0
 \end{align*}
 $$<p>
 由于$v_l$对应于最小本征值$\lambda_1$的本征子空间$\nu_1$的单位向量，那么$v_l^Tg_0$可以看作$G_0$向$\nu_1$的投影相关，那么再由matrix 2-norm的定义可以发现，$max(v_l^Tg_0)=||G^{\parallel}_0||_2$。
@@ -636,8 +636,8 @@ $$<p>这样我们就得到了$\text{stable-rank}(G_t)$的上界形式，更进�
 $$
 G^l_t = A-BW^lC = (a - BW^lf_l)f_l^T
 $$<p>
-如果$B$是满秩的，而$\text{rank}(f)=N' &lt; n$，</p>
-<p>那么一方面，我们知道$C=ff^T\in \mathbb{R}^{n\times n}$，由于$\text{rank}(\{f\}^N) &lt; n$，那么我们令$\{u\}^{n-N}$作为$\mathbb{R}^n$中$f^N$所张成的空间的补空间的正交基底，同时令$\{e\}^m$作为$\mathbb{R}^m$的任意正交基底，那么显然$\{u\otimes e\}$即可以作为最小本征值0的最小本征空间$\nu_1$的基底，那么我们把$G_{t_0}$投影到$\nu_1$上即是
+如果$B$是满秩的，而$\text{rank}(f)=N' < n$，</p>
+<p>那么一方面，我们知道$C=ff^T\in \mathbb{R}^{n\times n}$，由于$\text{rank}(\{f\}^N) < n$，那么我们令$\{u\}^{n-N}$作为$\mathbb{R}^n$中$f^N$所张成的空间的补空间的正交基底，同时令$\{e\}^m$作为$\mathbb{R}^m$的任意正交基底，那么显然$\{u\otimes e\}$即可以作为最小本征值0的最小本征空间$\nu_1$的基底，那么我们把$G_{t_0}$投影到$\nu_1$上即是
 </p>
 $$
 G_{t_0}^{\parallel}=\sum_{j=1}^{n-N}\sum_{k=1}^{m}c_{jk}u_je_k^T=\sum_{j=1}^{n-N}u_j\sum_{k=1}^{m}(c_{jk}e_k)^T
@@ -650,7 +650,7 @@ $$
 G_t=(a-BWf)f^T=(a-BWf)(\sum_{j=1}^Nb_jf_j)^T=\sum_{j=1}^Nb_j(a-BWf)f_j^T
 $$<p>
 那么显然我们可知$\text{rank}(G)\leq N$。</p>
-<p>所以综上因为$N &lt; n$，我们可知$\text{sr}(G_t)\leq min(n-N,N)\leq n/2$</p>
+<p>所以综上因为$N < n$，我们可知$\text{sr}(G_t)\leq min(n-N,N)\leq n/2$</p>
 <p>终于，大功告成，我们由此可知作为梯度$G_t$的rank的近似stable-rank是不高于n/2的，有着显著的low rank特性。</p>
 
 </section>

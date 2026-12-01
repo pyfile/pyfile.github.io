@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&family=Noto+Sans+SC:wght@300;400;700&family=Noto+Serif+SC:wght@300;400;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Source+Sans+Pro&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="/scss/style.min.b65d9edd8c4859e181233434b264d13201d158354fd2c046c9b8ad6377922079.css"><meta property='og:title' content="Top-down RL Protein Design">
+<link rel="stylesheet" href="/scss/style.min.222454aba1f90ba084cc91b521b7ace9968695b92f7cab6bc947e9df33ebf83e.css"><meta property='og:title' content="Top-down RL Protein Design">
 <meta property='og:description' content="Paper Reading">
 <meta property='og:url' content='https://pyfile.github.io/p/topdown-rl-protein-design/'>
 <meta property='og:site_name' content='KiKi&#39;s Blog'>
@@ -586,7 +586,7 @@
 <h3 id="32-过程剪枝尽早止损">3.2 过程剪枝：尽早止损
 </h3><p>第一道关卡只处理“能提前判断”的硬约束：</p>
 <ul>
-<li><strong>原子冲突</strong>：新原子与已有原子间距须 $&gt;2.85$ Å；对称组装体还要同步检查邻近对称亚基（用变换矩阵生成，只算邻近亚基以兼顾速度）；</li>
+<li><strong>原子冲突</strong>：新原子与已有原子间距须 $>2.85$ Å；对称组装体还要同步检查邻近对称亚基（用变换矩阵生成，只算邻近亚基以兼顾速度）；</li>
 <li><strong>空间边界</strong>：笛卡尔禁区、最大直径，以及用 CAD 定义的体积——将体积切成 1 Å 体素并结合 winding number 建哈希表，判断新原子是否落在容器内只需查表；</li>
 <li><strong>合法步反馈</strong>：一旦通过检查，当前步与<strong>所有前序步</strong>的概率都 $+100$——某一步不仅因自身被选中而获益，也会因“帮后续步骤维持了合法性”得到正向反馈。</li>
 </ul>
@@ -731,12 +731,12 @@ $$y=\frac{m}{1+e^{-10a\,(\mathrm{score}-b)}}$$<p>其中 $b$ 是“及格线”�
 </ul>
 <p>本文设计的蓝色点云落在左下角——<strong>短序列 + 低孔隙率</strong>，这正是此前从头设计极少触及的区域。</p>
 <p><img alt="三类二十面体的结构空间分布" class="gallery-image" data-flex-basis="367px" data-flex-grow="153" height="632" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.5.png" srcset="/figure-9.5_9794915377271853137_hu_b1b690cd9ac2c85f.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.5.png 968w" width="968"></p>
-<p><em>原文 Fig. 1D：孔隙率由原点发射 10 000 条随机射线，统计“整条射线不进入任何原子 0.5 Å 范围内”的比例得到；作者用 $10^5$ 条射线做过对照，误差 $&lt;5\%$。</em></p>
+<p><em>原文 Fig. 1D：孔隙率由原点发射 10 000 条随机射线，统计“整条射线不进入任何原子 0.5 Å 范围内”的比例得到；作者用 $10^5$ 条射线做过对照，误差 $<5\%$。</em></p>
 <h2 id="5-两个任务">5. 两个任务
 </h2><h3 id="51-任务一圆盘状纳米孔">5.1 任务一：圆盘状纳米孔
 </h3><p>问题是<strong>高约束空间填充</strong>：在两个已有的 C6 环之间填满形状不规则的空隙，同时保留中央孔道。外环选用参数化的环状重复蛋白，内环采用对称 hallucination 得到的环状结构。</p>
 <p>约束写得很紧：内外环所有主链原子均参与 $x/y$ 方向限制，$z$ 方向再叠一个锥形边界；螺旋长度 7–25 残基、至少 3 个、不设上限（因为可用空间本身已经极小）。打分函数被极度简化成<strong>只剩“序列长度”一项</strong>，引导搜索一心扑在“往空隙里尽量多塞残基”上。</p>
-<p>具体做法是固定外环，在旋转与轴向平移上扫描 2000 种内环位姿，每种位姿跑一棵 C6 树，从外环六个 N 端同步向外生长；每棵树最多取 5 条最长解，并要求新生 N 端距内环 C 端 $&lt;20$ Å，便于后续用 protein inpainting 连成单链。</p>
+<p>具体做法是固定外环，在旋转与轴向平移上扫描 2000 种内环位姿，每种位姿跑一棵 C6 树，从外环六个 N 端同步向外生长；每棵树最多取 5 条最长解，并要求新生 N 端距内环 C 端 $<20$ Å，便于后续用 protein inpainting 连成单链。</p>
 <p><img alt="双环同轴排布与间隙填充" class="gallery-image" data-flex-basis="295px" data-flex-grow="123" height="965" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.6.png" srcset="/figure-9.6_1519243258729151405_hu_27afab305ec72438.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.6.png 1190w" width="1190"></p>
 <p><em>原文 Fig. 2A：外环与内环同轴定位后，用 sym-MCTS 把不规则空隙填满，最终留下中央窄孔。</em></p>
 <p>结果：经 ProteinMPNN 设计与 AlphaFold 筛选后送测 32 个，28 个可溶纯化，11 个在负染电镜下呈现预期尺寸与形貌；RNR_C6_1、RNR_C6_2 的负染三维重构与模型吻合，RNR_C6_3 则拿到了 <strong>5.13 Å</strong> 冷冻电镜密度图（C6 对称、19 418 颗粒、EMD-29939）。整体形态是“中央窄孔 + 外周致密”的圆盘，作者指出这类构型在既往设计蛋白与天然蛋白中都尚未见过。</p>
@@ -744,7 +744,7 @@ $$y=\frac{m}{1+e^{-10a\,(\mathrm{score}-b)}}$$<p>其中 $b$ 是“及格线”�
 <p><em>原文 Fig. 2C：RNR_C6_3 的密度图俯视、仰视、侧视；螺旋清晰落在密度轮廓里。</em></p>
 <h3 id="52-任务二超紧凑迷你二十面体">5.2 任务二：超紧凑迷你二十面体
 </h3><p>第二个任务更加极端：极小尺寸、极高堆积密度，且至少一个末端朝外。用 59 个变换矩阵实时计算 60 亚基邻域；起始片段随机放置在半径 60 Å 的球内；每棵树先跑 500 次试探确认起点值得深挖，再正式跑 10 000 次迭代。</p>
-<p>硬约束几乎把“紧凑”写死了：螺旋 9–22 残基、螺旋总数 3–7、序列长度 50–80 残基、最大径向距离 75 Å；输出还需跨过五项分数阈值（core $\ge 0.2$、helix packing $&gt; 2.0$、monomer designability $\ge 0.9$、porosity $\ge 0.45$、interface designability $&gt; 17$），每次运行至多输出 5 条。结果是这批二十面体的主链比此前报道的都要短，孔隙率却与天然致密衣壳相当。</p>
+<p>硬约束几乎把“紧凑”写死了：螺旋 9–22 残基、螺旋总数 3–7、序列长度 50–80 残基、最大径向距离 75 Å；输出还需跨过五项分数阈值（core $\ge 0.2$、helix packing $> 2.0$、monomer designability $\ge 0.9$、porosity $\ge 0.45$、interface designability $> 17$），每次运行至多输出 5 条。结果是这批二十面体的主链比此前报道的都要短，孔隙率却与天然致密衣壳相当。</p>
 <p>序列设计环节与 bottom-up 有本质差别：主链是全新长出来的，<strong>整条序列都必须重设计</strong>，主链构象也要同步松弛。四步流水线如下：</p>
 <ol>
 <li>深度网络 <strong>ProteinBiRNN</strong>（卷积 + 双向 RNN + 残基级 attention，输入全部由主链 1D/2D 几何特征导出）预测各位点氨基酸分布；</li>
@@ -755,18 +755,18 @@ $$y=\frac{m}{1+e^{-10a\,(\mathrm{score}-b)}}$$<p>其中 $b$ 是“及格线”�
 <p>“设计—预测—松弛”循环共跑三轮，每轮把上一轮的 AlphaFold 单体预测映射回组装体继续优化。规模上，这条流水线共处理了 22 万条 MCTS 主链。</p>
 <p><img alt="五阶段设计流水线与阈值" class="gallery-image" data-flex-basis="293px" data-flex-grow="122" height="1061" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.7.png" srcset="/figure-9.7_5816832657585892759_hu_3be490a4892e2407.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.7.png 1299w" width="1299"></p>
 <p><em>补充材料 fig. S9：从主链生成到最终送样表达的五个阶段，每一级都标明了过滤阈值。</em></p>
-<p>筛选分两层，阈值很值得记下来：<strong>单体快筛</strong>（$&lt;2$ min/CPU）要求 Rosetta 每残基分数 $&gt;-2.7$、AlphaFold pLDDT $\ge 80$、单体 RMSD $\le 1.5$ Å，在 8 万条测试集上约 30% 能过关；<strong>强界面判据</strong>是 $\Delta\Delta G &lt; -20$、接触分子表面积 $\mathrm{cms} &gt; 180$、疏水接触 $\mathrm{cms\_apolar} &gt; 120$，且要求至少存在 2 个这样的界面来支撑组装与闭合。算力开销方面，一次对称笼的 Rosetta 设计约需 3.5 CPU 小时，而 ProteinMPNN 在 GPU 上仅需约 5 分钟。</p>
+<p>筛选分两层，阈值很值得记下来：<strong>单体快筛</strong>（$<2$ min/CPU）要求 Rosetta 每残基分数 $>-2.7$、AlphaFold pLDDT $\ge 80$、单体 RMSD $\le 1.5$ Å，在 8 万条测试集上约 30% 能过关；<strong>强界面判据</strong>是 $\Delta\Delta G < -20$、接触分子表面积 $\mathrm{cms} > 180$、疏水接触 $\mathrm{cms\_apolar} > 120$，且要求至少存在 2 个这样的界面来支撑组装与闭合。算力开销方面，一次对称笼的 Rosetta 设计约需 3.5 CPU 小时，而 ProteinMPNN 在 GPU 上仅需约 5 分钟。</p>
 <p><img alt="神经网络谱与传统 layer design 的对比" class="gallery-image" data-flex-basis="690px" data-flex-grow="287" height="703" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.8.png" srcset="/figure-9.8_14944201491400075224_hu_c51949a2c8ffcbee.png 800w, /figure-9.8_14944201491400075224_hu_7b0729f67ec203be.png 1600w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.8.png 2022w" width="2022"></p>
 <p><em>补充材料 fig. S14：在 2000 条主链上，用神经网络谱偏置设计出的单体，AlphaFold pLDDT 均值达 $79 \pm 10$，传统 layer design 为 $73 \pm 12$；超过 80 的比例分别是 45% 与 30%，而耗时并未增加。</em></p>
 <h2 id="6-证据链">6. 证据链
 </h2><h3 id="61-生化能表达能成粒还很耐热">6.1 生化：能表达、能成粒、还很耐热
-</h3><p>368 个送测设计中有 208 个实现可溶表达；RC_I_1 与 RC_I_2 经负染电镜确认为均一颗粒。尺寸排阻色谱（SEC）呈单峰洗脱于高聚物区，SDS-PAGE 纯度普遍 $&gt;95\%$；圆二色谱（CD）呈典型 α-螺旋特征，表观 $T_m &gt; 65\text{ }^\circ\text{C}$；更硬核的是，<strong>$95\text{ }^\circ\text{C}$ 加热 1 小时后冷却，负染电镜下颗粒形貌依然完好保持</strong>。</p>
+</h3><p>368 个送测设计中有 208 个实现可溶表达；RC_I_1 与 RC_I_2 经负染电镜确认为均一颗粒。尺寸排阻色谱（SEC）呈单峰洗脱于高聚物区，SDS-PAGE 纯度普遍 $>95\%$；圆二色谱（CD）呈典型 α-螺旋特征，表观 $T_m > 65\text{ }^\circ\text{C}$；更硬核的是，<strong>$95\text{ }^\circ\text{C}$ 加热 1 小时后冷却，负染电镜下颗粒形貌依然完好保持</strong>。</p>
 <p><img alt="负染电镜与二维类平均" class="gallery-image" data-flex-basis="516px" data-flex-grow="215" height="685" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.9.png" srcset="/figure-9.9_13788893976452815889_hu_d4153406763d1220.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.9.png 1473w" width="1473"></p>
 <p><em>原文 Fig. 3A–B：nsEM 显微照片与二维类平均，颗粒尺寸均一、形貌清晰。</em></p>
 <p><img alt="尺寸排阻色谱" class="gallery-image" data-flex-basis="594px" data-flex-grow="247" height="595" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.10.png" srcset="/figure-9.10_5209333814602224978_hu_907cec886109dc32.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.10.png 1473w" width="1473"></p>
 <p><em>原文 Fig. 3C–D：SEC 洗脱曲线，主峰位置对应预期的大分子量组装体。</em></p>
 <p><img alt="变温圆二色谱" class="gallery-image" data-flex-basis="391px" data-flex-grow="163" height="495" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.11.png" srcset="/figure-9.11_14063755568468654146_hu_a84a6c1bdb976e8c.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.11.png 808w" width="808"></p>
-<p><em>原文 Fig. 3F、3H：25–95 °C 的 CD 谱，热变性曲线给出表观 $T_m &gt; 65\text{ }^\circ\text{C}$。</em></p>
+<p><em>原文 Fig. 3F、3H：25–95 °C 的 CD 谱，热变性曲线给出表观 $T_m > 65\text{ }^\circ\text{C}$。</em></p>
 <h3 id="62-结构亚纳米级的整体复现">6.2 结构：亚纳米级的整体复现
 </h3><div class="table-wrapper"><table>
 	<thead>
@@ -822,7 +822,7 @@ $$y=\frac{m}{1+e^{-10a\,(\mathrm{score}-b)}}$$<p>其中 $b$ 是“及格线”�
 <p><img alt="迷你笼的核定位" class="gallery-image" data-flex-basis="354px" data-flex-grow="147" height="1452" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.17.png" srcset="/figure-9.17_11161868457188069890_hu_f4580c6ad8a5900.png 800w, /figure-9.17_11161868457188069890_hu_f81fef6f285fbdec.png 1600w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.17.png 2142w" width="2142"></p>
 <p><em>补充材料 fig. S26：四种 $3\times\text{NLS-eGFP}$ 融合构建在 HeLa 细胞中的定位（DAPI / GFP / Merge）。</em></p>
 <h3 id="65-两个应用">6.5 两个应用
-</h3><p><strong>高密度多价激动剂。</strong> 迷你笼表面积小，展示 60 或 120 拷贝时表面配体密度比既往二十面体笼高出 6 倍以上。利用 SpyTag–SpyCatcher 在笼表面偶联 60 个 Ang1 F 结构域（Fd），偶联效率 $&gt;90\%$；剂量换算上，0.16 nM 颗粒即相当于 10 nM Fd 当量。功能实验中，0.16 nM 颗粒的激活活性超过 100 nM 天然 Ang1，在等 Fd 当量条件下也优于尺寸更大的 I53-50-Fd；pAKT 滴定的 $\mathrm{EC}_{50} \approx 1.6\text{ nM}$，在 FOXO1 出核、AKT 磷酸化以及 72 小时血管网络维持上均表现优异。</p>
+</h3><p><strong>高密度多价激动剂。</strong> 迷你笼表面积小，展示 60 或 120 拷贝时表面配体密度比既往二十面体笼高出 6 倍以上。利用 SpyTag–SpyCatcher 在笼表面偶联 60 个 Ang1 F 结构域（Fd），偶联效率 $>90\%$；剂量换算上，0.16 nM 颗粒即相当于 10 nM Fd 当量。功能实验中，0.16 nM 颗粒的激活活性超过 100 nM 天然 Ang1，在等 Fd 当量条件下也优于尺寸更大的 I53-50-Fd；pAKT 滴定的 $\mathrm{EC}_{50} \approx 1.6\text{ nM}$，在 FOXO1 出核、AKT 磷酸化以及 72 小时血管网络维持上均表现优异。</p>
 <p><img alt="Ang1-Fd 的 pAKT 剂量响应与血管稳定性" class="gallery-image" data-flex-basis="448px" data-flex-grow="186" height="556" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.18.png" srcset="/figure-9.18_6374031830727907380_hu_a7a1b0b5521af497.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.18.png 1039w" width="1039"></p>
 <p><em>原文 Fig. 5D–E：pAKT 剂量响应曲线与 72 h 血管网络稳定性定量。</em></p>
 <p><strong>疫苗呈递。</strong> 将 A/Michigan/57/2015（H1N1）血凝素（HA）胞外域（带 Y98F 突变）经 $(\text{GS})_6$ 接头融合至 N 端，在哺乳动物细胞中分泌表达并自组装。生物层干涉（BLI）证实头部抗体 5J8 与茎部抗体 CR9114 均可正常结合，说明关键抗原表位保持完整。小鼠免疫实验（每组 5 只，第 0、4 周各皮下接种 1.5 μg 并加 AddaVax 佐剂，第 2、6 周采血）显示，HA 特异性抗体滴度略高于尺寸更大的 MI15-I53_dn5，且具有统计学显著性。</p>
@@ -974,6 +974,17 @@ $$y=\frac{m}{1+e^{-10a\,(\mathrm{score}-b)}}$$<p>其中 $b$ 是“及格线”�
     <h2 class="section-title">相关文章</h2>
     <div class="subsection-list">
         <div class="article-list--tile">
+            
+                
+<article class="">
+    <a href="/p/habit-and-working-memory-model/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">A habit and working memory model as an alternative account of human reward-based learning</h2>
+        </div>
+    </a>
+</article>
             
                 
 <article class="">

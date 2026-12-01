@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&family=Noto+Sans+SC:wght@300;400;700&family=Noto+Serif+SC:wght@300;400;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Source+Sans+Pro&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="/scss/style.min.b65d9edd8c4859e181233434b264d13201d158354fd2c046c9b8ad6377922079.css"><meta property='og:title' content="Nonequilbrium physics of generative diffusion models">
+<link rel="stylesheet" href="/scss/style.min.222454aba1f90ba084cc91b521b7ace9968695b92f7cab6bc947e9df33ebf83e.css"><meta property='og:title' content="Nonequilbrium physics of generative diffusion models">
 <meta property='og:description' content="Paper Reading">
 <meta property='og:url' content='https://pyfile.github.io/p/nonequilbrium-physics-of-generative-diffusion-models/'>
 <meta property='og:site_name' content='KiKi&#39;s Blog'>
@@ -502,16 +502,16 @@
 </p>
 $$
 \begin{align}
-&amp;p_\theta(\mathbf{x}_{0:T}):=p(\mathbf{x}_T)\prod^T_{t=1}p_\theta(\mathbf{x}_{t-1}|\mathbf{x}_t) \\
-&amp;p_\theta(\mathbf{x}_{t-1}|\mathbf{x}_t):=\mathcal{N}(x_{t-1};\mu_\theta(x_t,t),\Sigma_\theta(\mathbf{x}_t,t))
+&p_\theta(\mathbf{x}_{0:T}):=p(\mathbf{x}_T)\prod^T_{t=1}p_\theta(\mathbf{x}_{t-1}|\mathbf{x}_t) \\
+&p_\theta(\mathbf{x}_{t-1}|\mathbf{x}_t):=\mathcal{N}(x_{t-1};\mu_\theta(x_t,t),\Sigma_\theta(\mathbf{x}_t,t))
 \end{align}
 $$<p>
 扩散过程：近似后验$q(\mathbf{x}_{1:T}|\mathbf{x}_0)$，被固定在马尔可夫链上并逐渐根据方差表添加高斯噪声得到
 </p>
 $$
 \begin{align}
-&amp;q(\mathbf{x}_{1:T}|\mathbf{x}_0):=\prod^T_{t=1}q(\mathbf{x}_t|\mathbf{x}_{t-1}) \\
-&amp;q(\mathbf{x}_t|\mathbf{x}_{t-1}):=\mathcal{N}(\mathbf{x}_t;\sqrt{1-\beta_t}\mathbf{x}_{t-1},\beta_t\mathbf{I})
+&q(\mathbf{x}_{1:T}|\mathbf{x}_0):=\prod^T_{t=1}q(\mathbf{x}_t|\mathbf{x}_{t-1}) \\
+&q(\mathbf{x}_t|\mathbf{x}_{t-1}):=\mathcal{N}(\mathbf{x}_t;\sqrt{1-\beta_t}\mathbf{x}_{t-1},\beta_t\mathbf{I})
 \end{align}
 $$<h3 id="22-与langevin方程的关联">2.2 与Langevin方程的关联
 </h3>$$
@@ -529,7 +529,7 @@ $$<p>
 <ol>
 <li>$W_0=0$</li>
 <li>$t\rightarrow W_t$在正实数范围内几乎处处连续</li>
-<li>对所有的$0\leq s &lt; t$，$W_t-W_s\sim\mathcal{N}(0,t-s)$</li>
+<li>对所有的$0\leq s < t$，$W_t-W_s\sim\mathcal{N}(0,t-s)$</li>
 </ol>
 <h4 id="232-ornstein-ulhenbeck-process">2.3.2 Ornstein-Ulhenbeck Process
 </h4><p>由wiener process扩展而来的随机过程，由以下随机微分方程描述
@@ -537,7 +537,7 @@ $$<p>
 $$
 dx_t=-\theta x_tdt+\sigma dW_t
 $$<p>
-其中参数$\theta &gt; 0,\sigma &gt; 0$，$\mu$表示回归均值。
+其中参数$\theta > 0,\sigma > 0$，$\mu$表示回归均值。
 同时虽然维纳过程的路径在数学上几乎处处不可微（其在任意点处都无法定义导数），但是在工程和物理上，通常将$\frac{dW_t}{dt}$视为白噪声，记作$\xi_t$。并且由于可微性的问题，其离散化需要一些特殊的处理方式：
 </p>
 $$
@@ -586,9 +586,9 @@ $$<p>那么在这种情况下，利用前述OU过程的方程，我们可以知�
 </p>
 $$
 \begin{align}
-p(X_t,t)&amp;=\int dX_0p(X_0)p(X_t|X_0)\\
-&amp;=\int dX_0 p(X_0)\mathcal{N}(X_t;X_0 e^{-t},\mathbf{I}_d)\\
-&amp;=\frac{1}{2}\mathcal{N}(X_t;\mu_t,\mathbf{I}_d)+\frac{1}{2}\mathcal{N}(X_t;-\mu_t,\mathbf{I}_d)
+p(X_t,t)&=\int dX_0p(X_0)p(X_t|X_0)\\
+&=\int dX_0 p(X_0)\mathcal{N}(X_t;X_0 e^{-t},\mathbf{I}_d)\\
+&=\frac{1}{2}\mathcal{N}(X_t;\mu_t,\mathbf{I}_d)+\frac{1}{2}\mathcal{N}(X_t;-\mu_t,\mathbf{I}_d)
 \end{align}
 $$<p>
 其中$\mu_t=\mu e^{-t}$。
@@ -623,9 +623,9 @@ $$<p>那么结合马尔可夫条件，这种情况下以$X_0$为起点的轨迹�
 </p>
 $$
 \begin{align}
-P(X([T])|X_0)&amp;=\prod_{t'}P(X_{t'},t'|X_t,t)\\
-&amp;=\prod_{t'}e^{-\lambda\nabla\cdot fdt}e^{-\frac{|\dot{X}_t-f(X_t,t)|^2}{4}dt}\\
-&amp;\varpropto e^{\int^T_0[-\lambda\nabla\cdot f-\frac{|\dot{X}_t-f(X_t,t)|^2}{4}]\odot^{\lambda}dt}
+P(X([T])|X_0)&=\prod_{t'}P(X_{t'},t'|X_t,t)\\
+&=\prod_{t'}e^{-\lambda\nabla\cdot fdt}e^{-\frac{|\dot{X}_t-f(X_t,t)|^2}{4}dt}\\
+&\varpropto e^{\int^T_0[-\lambda\nabla\cdot f-\frac{|\dot{X}_t-f(X_t,t)|^2}{4}]\odot^{\lambda}dt}
 \end{align}
 $$<p>
 这里$\odot^\lambda$表示随机积分的$\lambda-$约定。
@@ -633,8 +633,8 @@ $$<p>
 </p>
 $$
 \begin{align}
-P(X([T])|X_0)&amp;=\prod_{t'}P(X_{t'},t'|X_t,t)\\
-&amp;\varpropto exp\left (-\int^T_0[\frac{1}{4}(\dot{X}+X)^2-\lambda d]\odot^{\lambda}dt\right )
+P(X([T])|X_0)&=\prod_{t'}P(X_{t'},t'|X_t,t)\\
+&\varpropto exp\left (-\int^T_0[\frac{1}{4}(\dot{X}+X)^2-\lambda d]\odot^{\lambda}dt\right )
 \end{align}
 $$<p>
 在这样的形式下，e指数的部分在物理中被称为action for the path probability，而这样被时间积分的作用函数称作Lagrangian $\mathcal{L}$。
@@ -642,24 +642,24 @@ $$<p>
 </p>
 $$
 \begin{align}
-P[\tilde{X}([T])|\tilde{X}_0]&amp;\varpropto exp\left (-\int^T_0ds\odot^\lambda[(\dot{\tilde{X}}+\tilde{X})^2/4-\lambda d]\right ) \\
-&amp;=exp\left (-\int^T_0dt\odot^{1-\lambda}[(-\dot{X}+X)^2/4-\lambda d]\right )
+P[\tilde{X}([T])|\tilde{X}_0]&\varpropto exp\left (-\int^T_0ds\odot^\lambda[(\dot{\tilde{X}}+\tilde{X})^2/4-\lambda d]\right ) \\
+&=exp\left (-\int^T_0dt\odot^{1-\lambda}[(-\dot{X}+X)^2/4-\lambda d]\right )
 \end{align} 
 $$<p>那么我们就有：
 </p>
 $$
 \begin{align}
-ln\left [\frac{P(X([T])|X_0)}{P[\tilde{X}([T])|\tilde{X}_0]}\right ] &amp;= \int^T_0dt\odot^{1-\lambda}\left [-\frac{\dot{X}\cdot X}{2}\right ] - \int^T_0dt\odot^{\lambda}\left [\frac{\dot{X}\cdot X}{2}\right ] \\
-&amp;=\int^T_0dt\odot^{\frac{1}{2}}[-\dot{X}\cdot X]
+ln\left [\frac{P(X([T])|X_0)}{P[\tilde{X}([T])|\tilde{X}_0]}\right ] &= \int^T_0dt\odot^{1-\lambda}\left [-\frac{\dot{X}\cdot X}{2}\right ] - \int^T_0dt\odot^{\lambda}\left [\frac{\dot{X}\cdot X}{2}\right ] \\
+&=\int^T_0dt\odot^{\frac{1}{2}}[-\dot{X}\cdot X]
 \end{align}
 $$<p>当然这个式子显然是与熵产生有关的，下面会给出更具体的推导：
 从总熵产生开始，有：
 </p>
 $$
 \begin{align}
-\Delta S_{\text{tot}} &amp;= \ln \left (\frac{P[X([T])]}{P[\tilde{X}([T])]}\right ) \\
-&amp;= \ln\left (\frac{P(X([T])|X_0)\cdot p(X(0),0)}{P[\tilde{X}([T])|\tilde{X}_0]\cdot p(X(T),T)}\right )\\
-&amp;=\ln\left (\frac{P(X([T])|X_0)}{P[\tilde{X}([T])|\tilde{X}_0]}\right )+\ln\left (\frac{p(X(0),0)}{p(X(T),T)}\right )
+\Delta S_{\text{tot}} &= \ln \left (\frac{P[X([T])]}{P[\tilde{X}([T])]}\right ) \\
+&= \ln\left (\frac{P(X([T])|X_0)\cdot p(X(0),0)}{P[\tilde{X}([T])|\tilde{X}_0]\cdot p(X(T),T)}\right )\\
+&=\ln\left (\frac{P(X([T])|X_0)}{P[\tilde{X}([T])|\tilde{X}_0]}\right )+\ln\left (\frac{p(X(0),0)}{p(X(T),T)}\right )
 \end{align}
 $$<p>
 这里第一项就是前式，我们从推导过程可以知道这个熵产生是由扩散路径造成的，因此可以解释为耗散到环境中的熵，这里作者将这项称为环境的熵变$\Delta S_{E}$。
@@ -671,9 +671,9 @@ $$<p>做完上述推导，作者简单指出这个过程的积分涨落定理可
 </p>
 $$
 \begin{align}
-\langle e^{-\Delta S_{tot}}\rangle &amp;= \int P[X([T])]e^{-\Delta S_{tot}}d X([T])\\
-&amp;=\int P[\tilde{X}([T])]d\tilde{X}([T])\\
-&amp;=1
+\langle e^{-\Delta S_{tot}}\rangle &= \int P[X([T])]e^{-\Delta S_{tot}}d X([T])\\
+&=\int P[\tilde{X}([T])]d\tilde{X}([T])\\
+&=1
 \end{align}
 $$<p>并且作者对此通过了一个一维OU过程的实验验证了上述数学结果，我们可以看到随着轨迹增加，平均值收敛于1。
 <img alt="积分涨落定理验证" class="gallery-image" data-flex-basis="324px" data-flex-grow="135" height="503" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-8.1.png" width="680"></p>
@@ -688,8 +688,8 @@ $$<p>
 </p>
 $$
 \begin{align}
-\dot{\mathbb{S}}(t)&amp;=-\frac{1}{p(X_t,t)}\frac{dp(X_t,t)}{dt}\\
-&amp;=-\frac{1}{p(X_t,t)}(\frac{\partial p(X_t,t)}{\partial t}+\nabla p(X_t,t)\dot{X})
+\dot{\mathbb{S}}(t)&=-\frac{1}{p(X_t,t)}\frac{dp(X_t,t)}{dt}\\
+&=-\frac{1}{p(X_t,t)}(\frac{\partial p(X_t,t)}{\partial t}+\nabla p(X_t,t)\dot{X})
 \end{align}
 $$<p>
 我们将前面概率流的式子带入可得
@@ -717,19 +717,19 @@ $$<p>而另一方面
 </p>
 $$
 \begin{align}
-\frac{p(X_t,t)}{p(X_{t+dt},t+dt)}&amp;=\exp[-(\ln p(X_{t+dt},t+dt)-\ln p(X_t,t))]\\
-&amp;=\exp\left[-(dX\cdot\nabla\ln p(X_t,t)+dt\cdot\frac{\partial \ln p(X_t,t)}{\partial t})\right]
+\frac{p(X_t,t)}{p(X_{t+dt},t+dt)}&=\exp[-(\ln p(X_{t+dt},t+dt)-\ln p(X_t,t))]\\
+&=\exp\left[-(dX\cdot\nabla\ln p(X_t,t)+dt\cdot\frac{\partial \ln p(X_t,t)}{\partial t})\right]
 \end{align}
 $$<p>将所有上述组件带回最初的公式，并利用一些技巧进行推导如下
 </p>
 $$
 \begin{align}
-P(X_t,t|X_{t+dt},t+dt)&amp;\varpropto\exp\left[-\frac{(X_{t+dt}-X_t-f(X_t,t)dt)^2}{4dt}-dX\cdot\nabla\ln p(X_t,t)-dt\cdot\frac{\partial \ln p(X_t,t)}{\partial t}\right]\\
-&amp;\varpropto\exp\left[-\frac{(X_{t+dt}-X_t-f(X_t,t)dt)^2+4(X_{t+dt}-X_t)\nabla\ln p(X_t,t)dt+\mathcal{O}(dt^2)}{4dt}\right]\\
-&amp;\thickapprox\exp\left[-\frac{(X_{t+dt}-X_t)^2-2(X_{t+dt}-X_t)f(X_t,t)dt+2(X_{t+dt}-X_t)2\nabla\ln p(X_t,t)dt+f^2(X_t,t)dt^2}{4dt}\right]\\
-&amp;=\exp\left[-\frac{(X_t-X_{t+dt})^2+2(X_t-X_{t+dt})[f(X_t,t)-2\nabla\ln p(X_t,t)]dt+f^2(X_t,t)dt^2}{4dt}\right]\\
-&amp;\thickapprox\exp\left[-\frac{(X_t-X_{t+dt})^2+2(X_t-X_{t+dt})[f(X_t,t)-2\nabla\ln p(X_t,t)]dt+[f(X_t,t)-2\nabla\ln p(X_t,t)]^2dt^2}{4dt}\right]\\
-&amp;=\exp\left [-\frac{\lVert(X_t-X_{t+dt})+[f(X_t,t)-2\nabla\ln p(X_t,t)]dt\rVert^2}{4dt}\right ]
+P(X_t,t|X_{t+dt},t+dt)&\varpropto\exp\left[-\frac{(X_{t+dt}-X_t-f(X_t,t)dt)^2}{4dt}-dX\cdot\nabla\ln p(X_t,t)-dt\cdot\frac{\partial \ln p(X_t,t)}{\partial t}\right]\\
+&\varpropto\exp\left[-\frac{(X_{t+dt}-X_t-f(X_t,t)dt)^2+4(X_{t+dt}-X_t)\nabla\ln p(X_t,t)dt+\mathcal{O}(dt^2)}{4dt}\right]\\
+&\thickapprox\exp\left[-\frac{(X_{t+dt}-X_t)^2-2(X_{t+dt}-X_t)f(X_t,t)dt+2(X_{t+dt}-X_t)2\nabla\ln p(X_t,t)dt+f^2(X_t,t)dt^2}{4dt}\right]\\
+&=\exp\left[-\frac{(X_t-X_{t+dt})^2+2(X_t-X_{t+dt})[f(X_t,t)-2\nabla\ln p(X_t,t)]dt+f^2(X_t,t)dt^2}{4dt}\right]\\
+&\thickapprox\exp\left[-\frac{(X_t-X_{t+dt})^2+2(X_t-X_{t+dt})[f(X_t,t)-2\nabla\ln p(X_t,t)]dt+[f(X_t,t)-2\nabla\ln p(X_t,t)]^2dt^2}{4dt}\right]\\
+&=\exp\left [-\frac{\lVert(X_t-X_{t+dt})+[f(X_t,t)-2\nabla\ln p(X_t,t)]dt\rVert^2}{4dt}\right ]
 \end{align}
 $$<p>将这个形式对比正向扩散过程，我们可以简单类比得到逆向动力学的方程为
 </p>
@@ -748,8 +748,8 @@ $$<p>
 </p>
 $$
 \begin{align}
-d\tilde{X}_s&amp;=[2\nabla\ln p(\tilde{X}_s,T-s)-f(\tilde{X}_s,T-s)]ds+\sqrt{2}dW\\
-&amp;=-\nabla U(\tilde{X}_s,T-s)+\sqrt{2}dW
+d\tilde{X}_s&=[2\nabla\ln p(\tilde{X}_s,T-s)-f(\tilde{X}_s,T-s)]ds+\sqrt{2}dW\\
+&=-\nabla U(\tilde{X}_s,T-s)+\sqrt{2}dW
 \end{align}
 $$<p>
 这里$U(\tilde{X}_s,T-s)$可以看作逆过程的势能（参考过阻尼情况下的朗之万方程，广义位移与力可以直接关联）。
@@ -757,34 +757,34 @@ $$<p>
 </p>
 $$
 \begin{align}
-U&amp;=-2\ln p(\tilde{X}_s,T-s)+\int^{\tilde{X}_s}_0 f(Z,T-s)dZ\\\
-&amp;=\frac{1}{2}\tilde{X}_s^2-2\ln\cosh(\tilde{X}_s\cdot\mu e^{-(T-s)})\\
-&amp;=\frac{1}{2}X_t^2-2\ln\cosh(X_t\cdot \mu e^{-t})
+U&=-2\ln p(\tilde{X}_s,T-s)+\int^{\tilde{X}_s}_0 f(Z,T-s)dZ\\\
+&=\frac{1}{2}\tilde{X}_s^2-2\ln\cosh(\tilde{X}_s\cdot\mu e^{-(T-s)})\\
+&=\frac{1}{2}X_t^2-2\ln\cosh(X_t\cdot \mu e^{-t})
 \end{align}
 $$<p>然后参考前向扩散过程，我们知道：
 </p>
 $$
 \begin{align}
-p(X_t,t)&amp;=\int\mathcal{N}(X_t;X_0e^{-t},\Sigma_t I_d)p(X_0)dX_0\\
-\nabla \ln p(X_t,t)&amp;=\Sigma^{-1}\left[\frac{\int\mathcal{N}(X_t;X_0e^{-t},\Sigma_t I_d)p(X_0)X_0 e^{-t}dX_0}{\int\mathcal{N}(X_t;X_0e^{-t},\Sigma_t I_d)p(X_0)dX_0}-X_t\right]\\
-&amp;=\Sigma^{-1}[\langle X_0e^{-t}\rangle-X_t]
+p(X_t,t)&=\int\mathcal{N}(X_t;X_0e^{-t},\Sigma_t I_d)p(X_0)dX_0\\
+\nabla \ln p(X_t,t)&=\Sigma^{-1}\left[\frac{\int\mathcal{N}(X_t;X_0e^{-t},\Sigma_t I_d)p(X_0)X_0 e^{-t}dX_0}{\int\mathcal{N}(X_t;X_0e^{-t},\Sigma_t I_d)p(X_0)dX_0}-X_t\right]\\
+&=\Sigma^{-1}[\langle X_0e^{-t}\rangle-X_t]
 \end{align}
 $$<p>接着利用贝叶斯定理
 </p>
 $$
 \begin{align}
-P(X_0|X_t)&amp;=\frac{P(X_t|X_0)p(X_0)}{p(X_t)}\\
-&amp;=\frac{\mathcal{N}(X_0 e^{-t},\Sigma_t I_d)p(X_0)}{p(X_t)}\\
-&amp;\varpropto \exp\left[-\frac{1}{2}(X_t-X_0 e^{-t})^T\Sigma^{-1}(X_t-X_0e^{-t})+\ln p(X_0)\right]
+P(X_0|X_t)&=\frac{P(X_t|X_0)p(X_0)}{p(X_t)}\\
+&=\frac{\mathcal{N}(X_0 e^{-t},\Sigma_t I_d)p(X_0)}{p(X_t)}\\
+&\varpropto \exp\left[-\frac{1}{2}(X_t-X_0 e^{-t})^T\Sigma^{-1}(X_t-X_0e^{-t})+\ln p(X_0)\right]
 \end{align}
 $$<p>
 据此我们可以写出平衡态哈密顿量$\mathcal{H}(X_0|X_t)=\frac{1}{2}(X_t-X_0 e^{-t})^T\Sigma^{-1}(X_t-X_0e^{-t})-\ln p(X_0)$,那么可以写出对应的配分函数$Z(X_t,t)=\int e^{-\mathcal{H}(X_0|X_t)}dX_0$，接着就可以得到自由能形式$F(X_t,t)=-\frac{1}{\beta}\ln Z(X_t,t)$，这里取$\beta=\Sigma^{-1}_t$，那么有
 </p>
 $$
 \begin{align}
-\nabla F(X_t,t)&amp;=\nabla\left(-\frac{1}{\beta}\ln Z(X_t,t)\right)\\
-&amp;=-\frac{1}{\beta}\frac{\nabla Z(X_t,t)}{Z(X_t,t)}\\
-&amp;=-\langle X_0e^{-t}\rangle+X_t
+\nabla F(X_t,t)&=\nabla\left(-\frac{1}{\beta}\ln Z(X_t,t)\right)\\
+&=-\frac{1}{\beta}\frac{\nabla Z(X_t,t)}{Z(X_t,t)}\\
+&=-\langle X_0e^{-t}\rangle+X_t
 \end{align}
 $$<p>
 那么结合上面推导的$\nabla\ln p(X_t,t)$的形式得到$\nabla F(X_t,t)=-\frac{1}{\beta}\nabla\ln p(X_t,t)$，结合作者这里的mixture Gaussian情景并参考前面U的推导过程可以简单得到
@@ -896,6 +896,17 @@ $$<p>
     <h2 class="section-title">相关文章</h2>
     <div class="subsection-list">
         <div class="article-list--tile">
+            
+                
+<article class="">
+    <a href="/p/habit-and-working-memory-model/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">A habit and working memory model as an alternative account of human reward-based learning</h2>
+        </div>
+    </a>
+</article>
             
                 
 <article class="">

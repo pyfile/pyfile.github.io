@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="Paper Reading">
+<title>A habit and working memory model as an alternative account of human reward-based learning</title>
+
+
+<link rel="canonical" href="https://pyfile.github.io/p/habit-and-working-memory-model/">
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&family=Noto+Sans+SC:wght@300;400;700&family=Noto+Serif+SC:wght@300;400;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Source+Sans+Pro&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/scss/style.min.222454aba1f90ba084cc91b521b7ace9968695b92f7cab6bc947e9df33ebf83e.css"><meta property='og:title' content="A habit and working memory model as an alternative account of human reward-based learning">
+<meta property='og:description' content="Paper Reading">
+<meta property='og:url' content='https://pyfile.github.io/p/habit-and-working-memory-model/'>
+<meta property='og:site_name' content='KiKi&#39;s Blog'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='Psychology' /><meta property='article:tag' content='Human Behaviour' /><meta property='article:tag' content='Human Learning' /><meta property='article:tag' content='Human Assist' /><meta property='article:published_time' content='2026-12-01T21:06:28&#43;08:00'/><meta property='article:modified_time' content='2026-12-01T21:06:28&#43;08:00'/>
+<meta name="twitter:title" content="A habit and working memory model as an alternative account of human reward-based learning">
+<meta name="twitter:description" content="Paper Reading">
+    <link rel="shortcut icon" href="/R-C.ico" />
+<style>
+    ::selection {
+    color: #fff;
+    background: #557697;
+}
+</style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-gb-web@latest/lxgwwenkaigb-regular/result.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-gb-web@latest/lxgwwenkaimonogb-regular/result.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/lxgwwenkaigbscreen/result.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/lxgwwenkaimonogbscreen/result.css" />
+<style>
+	:root {
+	  --sys-font-family: "LXGW WenKai GB", -apple-system, BlinkMacSystemFont, "Segoe UI", "Droid Sans", "Helvetica Neue";
+	  --zh-font-family: "LXGW WenKai GB", "PingFang SC", "Hiragino Sans GB", "Droid Sans Fallback", "Open Sans", "Noto Sans SC", "Noto Color Emoji", "Microsoft YaHei";
+	  --base-font-family: "LXGW WenKai GB", "Open Sans", "Noto Sans SC", "Noto Color Emoji";
+	  --code-font-family: "LXGW WenKai Mono GB", "Cascadia Code", "Source Sans Pro", Menlo, Monaco, Consolas, "Courier New", monospace;
+	  --article-font-family: "LXGW WenKai GB", "PingFang SC", "Hiragino Sans GB", "Droid Sans Fallback", "Open Sans", "Noto Sans SC", "Noto Color Emoji", "Microsoft YaHei";
+	}
+</style><script>
+    window.MathJax = {
+        tex: {
+            displayMath: [["\\[", "\\]"], ["$$", "$$"]],
+            inlineMath: [["\\(", "\\)"]]
+        }
+    };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net.cn/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        <figure class="site-avatar">
+                <a href="/">
+                    <img src="/img/avatar.png" 
+                        width="157"
+                        height="150"
+                        class="site-logo"
+                        loading="lazy"
+                        alt="Avatar">
+                </a>
+                
+            </figure>
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">KiKi&#39;s Blog</a></h1>
+            <h2 class="site-description">MD means More is Different</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='https://github.com/pyfile'
+                        
+                        title="GitHub"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <polyline points="5 12 3 12 12 3 21 12 19 12" />
+  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+</svg>
+
+
+
+                
+                <span>主页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/%E5%85%B3%E4%BA%8E/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="7" r="4" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg>
+
+
+
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/archives/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>Archives</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/search/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+                
+                <span>Search</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/links/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+                
+                <span>Links</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+                    <li id="i18n-switch">  
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 5h7" />
+  <path d="M9 3v2c0 4.418 -2.239 8 -5 8" />
+  <path d="M5 9c-.003 2.144 2.952 3.908 6.7 4" />
+  <path d="M12 20l4 -9l4 9" />
+  <path d="M19.1 18h-6.2" />
+</svg>
+
+
+
+                        <select name="language" title="language" onchange="window.location.href = this.selectedOptions[0].value">
+                            
+                                
+                                
+                                    
+                                
+                                <option value="/en/" >English</option>
+                            
+                                
+                                
+                                    
+                                        
+                                    
+                                
+                                <option value="/p/habit-and-working-memory-model/" selected>中文</option>
+                            
+                                
+                                
+                                    
+                                
+                                <option value="/ar/" >عربي</option>
+                            
+                        </select>
+                    </li>
+                
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">目录</h2>
+        
+        <div class="widget--toc">
+            <nav class="toc-nav" id="TableOfContents">
+                
+  <ol>
+    <li>
+      <ol>
+        <li><a href="#论文档案">论文档案</a></li>
+      </ol>
+    </li>
+    <li><a href="#写在前面">写在前面</a></li>
+    <li><a href="#背景rl-的辉煌以及归因风险">背景：RL 的辉煌，以及“归因风险”</a></li>
+    <li><a href="#rlwm-范式用-set-size-当手术刀">RLWM 范式：用 set size 当“手术刀”</a></li>
+    <li><a href="#行为结果高负荷下负反馈失灵了">行为结果：高负荷下，负反馈“失灵”了</a></li>
+    <li><a href="#三个模块wmrl-与-h">三个模块：WM、RL 与 H</a>
+      <ol>
+        <li><a href="#wm-模块一次编码--快速遗忘--容量限制">WM 模块：一次编码 + 快速遗忘 + 容量限制</a></li>
+        <li><a href="#rl-模块标准-delta-rule">RL 模块：标准 delta rule</a></li>
+        <li><a href="#h-模块对结果不敏感的联结学习">H 模块：对结果“不敏感”的联结学习</a></li>
+        <li><a href="#策略层面混合">策略层面混合</a></li>
+      </ol>
+    </li>
+    <li><a href="#模型比较wmh-胜出而且胜得相当稳健">模型比较：WMH 胜出，而且胜得相当稳健</a></li>
+    <li><a href="#为什么-h-会被误认为-rl">为什么 H 会被误认为 RL？</a></li>
+    <li><a href="#讨论这对-rl-神经科学意味着什么">讨论：这对 RL 神经科学意味着什么？</a></li>
+    <li><a href="#局限与开放问题">局限与开放问题</a></li>
+    <li><a href="#我的收获">我的收获</a></li>
+  </ol>
+
+            </nav>
+        </div>
+    </section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            
+            
+            
+            <a href="/categories/paper-reading/" style="background-color: #2a9d8f; color: #fff;">
+                Paper Reading
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/p/habit-and-working-memory-model/">A habit and working memory model as an alternative account of human reward-based learning</a>
+        </h2>
+    
+        
+        <h3 class="article-subtitle">
+            Paper Reading
+        </h3>
+        
+    </div>
+
+    
+    
+    
+    
+    
+    
+    
+    <footer class="article-meta">
+        
+            <div class="inline-meta">
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                    <time class="article-time--published" datetime='2026-12-01T21:06:28&#43;08:00'>Dec 01, 2026</time>
+                
+
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                    <time class="article-time--reading">
+                        阅读时长: 15 分钟
+                    </time>
+                
+            </div>
+        
+
+        
+
+        
+    </footer>
+    
+</div>
+
+</header>
+
+    
+    <aside class="article-toc">
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span>目录</span>
+                </div>
+            </summary>
+            <nav class="toc-nav">
+                
+  <ol>
+    <li>
+      <ol>
+        <li><a href="#论文档案">论文档案</a></li>
+      </ol>
+    </li>
+    <li><a href="#写在前面">写在前面</a></li>
+    <li><a href="#背景rl-的辉煌以及归因风险">背景：RL 的辉煌，以及“归因风险”</a></li>
+    <li><a href="#rlwm-范式用-set-size-当手术刀">RLWM 范式：用 set size 当“手术刀”</a></li>
+    <li><a href="#行为结果高负荷下负反馈失灵了">行为结果：高负荷下，负反馈“失灵”了</a></li>
+    <li><a href="#三个模块wmrl-与-h">三个模块：WM、RL 与 H</a>
+      <ol>
+        <li><a href="#wm-模块一次编码--快速遗忘--容量限制">WM 模块：一次编码 + 快速遗忘 + 容量限制</a></li>
+        <li><a href="#rl-模块标准-delta-rule">RL 模块：标准 delta rule</a></li>
+        <li><a href="#h-模块对结果不敏感的联结学习">H 模块：对结果“不敏感”的联结学习</a></li>
+        <li><a href="#策略层面混合">策略层面混合</a></li>
+      </ol>
+    </li>
+    <li><a href="#模型比较wmh-胜出而且胜得相当稳健">模型比较：WMH 胜出，而且胜得相当稳健</a></li>
+    <li><a href="#为什么-h-会被误认为-rl">为什么 H 会被误认为 RL？</a></li>
+    <li><a href="#讨论这对-rl-神经科学意味着什么">讨论：这对 RL 神经科学意味着什么？</a></li>
+    <li><a href="#局限与开放问题">局限与开放问题</a></li>
+    <li><a href="#我的收获">我的收获</a></li>
+  </ol>
+
+            </nav>
+        </details>
+    </aside>
+    
+
+    <section class="article-content">
+    
+    
+    <h3 id="论文档案">论文档案
+</h3><ul>
+<li><strong>作者</strong>：Anne G. E. Collins（UC Berkeley 心理学系 &amp; Helen Wills 神经科学研究所）</li>
+<li><strong>期刊</strong>：<em>Nature Human Behaviour</em>，第 10 卷，2026 年 2 月，第 357–369 页</li>
+<li><strong>时间线</strong>：2024-10-11 收稿；2025-10-07 接收；2025-11-17 在线发表</li>
+<li><strong>DOI</strong>：<a class="link" href="https://doi.org/10.1038/s41562-025-02340-0"  target="_blank" rel="noopener"
+    >10.1038/s41562-025-02340-0</a></li>
+<li><strong>代码与数据</strong>：<a class="link" href="https://github.com/AnneCollins/WMH"  target="_blank" rel="noopener"
+    >https://github.com/AnneCollins/WMH</a></li>
+<li><strong>样本规模</strong>：7 个数据集（6 个确定性 RLWM + 1 个概率性 RLWM-P），合计 $n = 594$ 名被试</li>
+</ul>
+<h2 id="写在前面">写在前面
+</h2><p>如果只看行为曲线，人类在 bandit 任务里的表现堪称强化学习（reinforcement learning, RL）的教科书范本：做对了就多做，做错了就少做。但这篇论文做了一个很巧妙的实验操纵——让你同时记住 2 个还是 6 个“刺激—动作”配对——把工作记忆（working memory, WM）的贡献一点点“挤”出去，结果却发现：剥离 WM 之后留下的那部分行为，并不像标准的无模型强化学习（model-free RL）。</p>
+<p>作为 RLWM 范式的提出者之一，Anne Collins 在这篇论文里正面回应了一个长期悬而未决的问题：<strong>在人类奖赏学习中，究竟有多少行为是真的由 RL 计算驱动的？</strong> 她的结论颇具颠覆性：在能够把 WM 单独剥离出来的工具性学习情境中，标准 RL 的预测被证伪；人类行为更适合用**“快速、容量有限、会遗忘的 WM 过程”<strong>加上</strong>“慢速、不受容量限制、对结果方向不敏感的习惯性联结过程（H）”**来解释。这两个机制单独看都不是 RL，但合在一起，却能拼出一套看起来很像 RL 的自适应行为。</p>
+<p>读完最让我触动的，不是“RL 又一次被挑战了”，而是文章背后那个更普遍的方法论警示：<strong>模型拟合得好、能解释神经信号方差，并不代表它捕捉到了真实的认知机制。</strong></p>
+<h2 id="背景rl-的辉煌以及归因风险">背景：RL 的辉煌，以及“归因风险”
+</h2><p>Model-free RL 的核心机制非常简洁：智能体维护状态或“状态—动作”对的期望价值，并用奖励预测误差（reward prediction error, RPE）不断更新它。这套计算框架不仅优雅，还能自然对应到多巴胺信号与纹状体活动，因此在计算神经科学中取得了巨大成功。</p>
+<p>但现实中，人类做奖赏学习任务时显然不会只调用这一个系统，至少还会牵涉到：</p>
+<ul>
+<li><strong>工作记忆（WM）</strong>：任务较简单时，被试可能直接把“哪个刺激对应哪个动作”暂存下来，而不是靠试次慢慢累积价值；</li>
+<li><strong>情景记忆（episodic memory）</strong>：对相似过往情境的提取会干扰或辅助当前选择；</li>
+<li><strong>选择 perseveration（重复倾向）</strong>：被试可能倾向于重复上一试次按过的键，或者重复针对某个刺激做过的动作。</li>
+</ul>
+<p>麻烦在于，在简单任务里，这些非 RL 过程往往会和 RL 做出<strong>高度相似的预测</strong>。比如：</p>
+<ul>
+<li>选择 perseveration 可能被误读成“正负学习率不对称”；</li>
+<li>WM 的快速学习可能被误读成“极高的学习率”；</li>
+<li>一个“倾向于重复上次选择”的策略，也可能被误读成“价值学习”。</li>
+</ul>
+<p>换句话说，<strong>非 RL 过程只有在专门设计的任务里才具备可识别性</strong>。如果任务设计没能把它们的预测拉开，RL 模型就会把这些方差吃掉，研究者则容易误以为自己找到了 RL 机制。Collins 把这种现象称为**“归因风险”（misattribution）**，并指出它会波及脑成像解读、个体差异研究，乃至临床与发育数据的推论。</p>
+<p>这篇论文的切入点很清晰：先挑一个 WM 贡献可以被明确分离的任务（RLWM 范式），观察行为层面的真实模式，再用计算模型对比“WM + RL”与“WM + 习惯（H）”两种解释。</p>
+<h2 id="rlwm-范式用-set-size-当手术刀">RLWM 范式：用 set size 当“手术刀”
+</h2><p>RLWM 任务的整体结构干净利落：</p>
+<ul>
+<li>每个 block 呈现一组新刺激，被试需要通过试错与反馈学习每个刺激对应的正确动作；</li>
+<li>每个刺激有 3 个可选动作，反馈为确定性的二值结果（正确 <code>+1</code>，错误 <code>0</code>）；</li>
+<li>核心操纵变量是 <strong>set size（$n_s$）</strong>，即每个 block 需要同时学习的刺激数量，通常在 <code>2</code> 到 <code>6</code> 之间变化（Dev 数据集为 <code>2–5</code>）；</li>
+<li>每个刺激重复 <code>10–15</code> 个 iteration，每位被试共完成 <code>10–22</code> 个 block。</li>
+</ul>
+<p>之所以选 set size 作为关键操纵，是因为它直接改变 WM 负荷，却不改变 RL 的基本更新规则。如果行为主要由 WM 支撑，那么 set size 越大，表现应该越差、学习曲线越平缓；反之，如果主要由慢速、不受容量限制的过程支撑，set size 的影响应当小得多。</p>
+<p>更精妙的是，作者没有只看学习曲线，还设计了一套<strong>错误试次分析（error trial analysis）</strong>：</p>
+
+    <blockquote>
+        <p>在 3 选 1 的设定下，针对某个刺激，错误选项有两个。假设被试当前选了一个错误动作，我们可以对比：这个“当前犯的错”在此之前被选过多少次（<strong>chosen error</strong>），以及另一个错误选项在此之前被选过多少次（<strong>unchosen error</strong>）。</p>
+
+    </blockquote>
+<p>背后的直觉很直接：如果被试真的把负反馈有效整合进了决策，就应该<strong>更少重复自己犯过的那个错误</strong>，因此 chosen error 的历史次数应低于 unchosen error；两者的差值，就可以看作衡量“避免错误能力”的指标。</p>
+<p>由此，三类模型在定性上做出了可区分的预测（图 1c）：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th style="text-align: left">模型类型</th>
+					<th style="text-align: left">对负反馈的定性预测</th>
+					<th style="text-align: left">Set-size 效应</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left"><strong>RL</strong></td>
+					<td style="text-align: left">负反馈降低该动作价值 → 更少重复 chosen error</td>
+					<td style="text-align: left">无</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>WM</strong></td>
+					<td style="text-align: left">负反馈被快速编码 → 更少重复 chosen error</td>
+					<td style="text-align: left">有</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>H</strong></td>
+					<td style="text-align: left">无论结果如何都增强被选动作 → <strong>更可能重复</strong> chosen error</td>
+					<td style="text-align: left">无</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>这张表撑起了整篇论文的逻辑主线：<strong>RL 和 WM 都预测“避免错误”，但只有 WM 预测 set-size 效应；而 H 则反其道而行，预测“重复错误”</strong>。通过考察 <code>set size × 错误类型</code> 的交互，三者就有了区分的空间。</p>
+<p><img alt="图 1：RLWM 任务、行为与三类模型的定性预测" class="gallery-image" data-flex-basis="615px" data-flex-grow="256" height="711" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-10.1.png" srcset="/figure-10.1_4433064026206139935_hu_585f2d82f96667e3.png 800w, /figure-10.1_4433064026206139935_hu_a29277d32e99fd60.png 1600w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-10.1.png 1824w" width="1824"></p>
+<p><em>图 1：RLWM 任务、行为与三类模型的定性预测。a，任务流程与 set size 操纵；b，六个数据集的学习曲线及 chosen/unchosen error；c，RL、WM、H 对错误效应的定性预测。原文 Fig. 1。</em></p>
+<h2 id="行为结果高负荷下负反馈失灵了">行为结果：高负荷下，负反馈“失灵”了
+</h2><p>六个确定性 RLWM 数据集（CF12、SZ、EEG、fMRI、Dev、GL）展现出了高度一致的行为模式（图 1b）。这些样本涵盖了健康年轻人、8–30 岁的发展队列、精神分裂症患者及其匹配对照组，以及 EEG/fMRI 队列，说明这不是某一类特殊被试的偶然表现。</p>
+<ul>
+<li>当 set size 较小时，学习曲线很快逼近最优水平；</li>
+<li>随着 set size 增大，学习曲线变得更平缓、更呈增量式上升；</li>
+<li>这一经典的 <strong>set-size 效应</strong>证实了 WM 在学习中确实发挥着重要作用。</li>
+</ul>
+<p>而错误分析揭示了更关键的细节：</p>
+<ol>
+<li><strong>总体而言，被试确实在利用负反馈。</strong> 六个数据集中，chosen error 的历史次数均显著低于 unchosen error（所有 $t > 4$，所有 $P < 10^{-4}$）。</li>
+<li><strong>“避免错误”的能力随 set size 增大而削弱。</strong> 两者的差值会随着 set size 升高而显著缩小（所有 $t > 2.28$，$P < 0.05$）。</li>
+<li><strong>当 set size = 6 时，这种差值在五个包含该条件的数据集中有四个几乎消失。</strong> 在高负荷下，被试的选择几乎不再受“这个错误此前是否吃过负反馈”的影响。</li>
+<li><strong>在 Dev 和 SZ 的晚期学习阶段，差值甚至发生反转。</strong> 晚期犯下的错误，反而比另一个错误更容易被再次选到（所有 $t > 4.4$，$P < 10^{-4}$），呈现出明显的错误 perseveration。</li>
+</ol>
+<p>作者特别指出，这种现象<strong>不能简单归因于“高负荷带来更多随机噪声”</strong>：如果把噪声调大到足以制造出上述错误模式，整体的学习准确率会比实际表现差得多。因此，高负荷下负反馈指导作用的减弱，是一种具有明确方向性的实质效应，而不只是“变得更随机”。</p>
+<p>这一步可以说是全文最重要的实证转折：<strong>当 WM 负荷超出容量上限时，剩下的慢速过程并不是“更弱的 RL”，而是一个对结果方向不敏感、甚至会把错误动作越推越高的机制。</strong></p>
+<h2 id="三个模块wmrl-与-h">三个模块：WM、RL 与 H
+</h2><h3 id="wm-模块一次编码--快速遗忘--容量限制">WM 模块：一次编码 + 快速遗忘 + 容量限制
+</h3><p>WM 模块维护一张“刺激—动作”联结权重矩阵 $W$，每个 block 起始时初始化为 $W_0 = 1/n_A = 1/3$。在观察到 $(s_t, a_t, r_t)$ 后，按如下规则更新：</p>
+$$
+W_{t+1}(s_t,a_t) = W_t(s_t,a_t) + \alpha_{WM}(r_t)\left(r_t - W_t(s_t,a_t)\right)
+$$<p>其中：</p>
+<ul>
+<li>$\alpha_{WM}(1) = 1$：正确反馈后近乎完整地一次写入，刻画 WM 的“one-shot”编码特征；</li>
+<li>$\alpha_{WM}(0) = bias_{WM}$：错误反馈对应的学习率可自由拟合或固定，用来刻画对负反馈的忽视程度；</li>
+<li>未被当前试次观察到的 $(s,a)$ 对，会按衰减率 $\phi_{WM}$ 向初始值回落，体现 WM 的短时维持与遗忘；</li>
+<li>容量参数 $K \in \{2,\dots,5\}$ 控制混合权重：</li>
+</ul>
+$$
+\rho_{WM}(n_s) = \rho \min\left(1, \frac{K}{n_s}\right)
+$$<p>当 set size 不超过容量 $K$ 时，WM 权重接近 $\rho$；一旦超出容量，则按 $K/n_s$ 比例下降。</p>
+<p>WM 对应的选择概率通过 softmax 生成，温度参数 $\beta$ 固定为 <code>25</code>。论文给出了两个理由：理论上确保重复试次下 WM 策略接近最优；技术上保证 RL 学习率可识别，使 WM 与 RL 模块能够分离。至于策略层面的随机扰动，则由全局 lapse 参数 $\epsilon$ 承担。</p>
+<h3 id="rl-模块标准-delta-rule">RL 模块：标准 delta rule
+</h3><p>RL 模块采用标准的 delta-rule 更新规则，$Q$ 同样初始化为 $1/3$：</p>
+$$
+Q_{t+1}(s_t,a_t) = Q_t(s_t,a_t) + \alpha_{RL}(r_t)\left(r_t - Q_t(s_t,a_t)\right)
+$$<p>正反馈学习率 $\alpha_{RL}(1)$ 自由拟合，负反馈学习率设为 $\alpha_{RL}(0) = bias_{RL} \times \alpha_{RL}(1)$，策略同样经由 softmax 与 WM 共享温度参数 $\beta$。</p>
+<h3 id="h-模块对结果不敏感的联结学习">H 模块：对结果“不敏感”的联结学习
+</h3><p>H 模块在公式结构上与 RL 几乎一致，关键差异在于<strong>主观结果映射</strong> $S_R(r)$：</p>
+$$
+H_{t+1}(s_t,a_t) = H_t(s_t,a_t) + \alpha_H(r_t)\left(S_R(r_t) - H_t(s_t,a_t)\right)
+$$<p>其中 $S_R(1) = 1$，$S_R(0) = r_0$，$r_0 \in [0,1]$ 可固定或自由拟合：</p>
+<ul>
+<li>当 $r_0 = 0$ 时，H 退化为标准 RL；</li>
+<li>当 $r_0 = 1$ 时，错误反馈在主观结果上与正确反馈看齐，预测误差方向为正；只要错误对应的学习率不为零，被选动作的联结权重无论对错都会上升。此时即便共享的 bias 参数仍允许正负结果的有效学习率存在差异，也不会再出现“负反馈压低该动作权重”的方向性效应。</li>
+</ul>
+<p>获胜模型固定 $r_0 = 1$，并让 $bias_{WM} = bias_H$ 共享。在这种设定下，H 模块追踪的不再是“价值”，而是<strong>刺激—动作关联的相对频率</strong>——即“在某个刺激下某个动作被选过多少次”这类关联信息，而不区分它是否带来了奖励。作者因此将其称为“Hebbian”或“habit-like”模块。</p>
+<p>这里值得特别区分一点：<strong>H 模块并不等同于纯粹的 motor perseveration。</strong> 所有模型都另外加入了 sticky choice 机制来刻画“连续按同一个键”的倾向；而 H 模块是**刺激依赖（stimulus-specific）**的，它强化的是特定刺激—动作对的联结，而不是脱离刺激语境的动作重复。</p>
+<h3 id="策略层面混合">策略层面混合
+</h3><p>双模块在<strong>策略概率层面</strong>进行混合，而非先在价值层面相加：</p>
+$$
+\pi_{mixture}(a|s) = \rho_{WM}\pi_{WM}(a|s) + (1-\rho_{WM})\pi_H(a|s)
+$$<p>随后再与均匀随机策略混合，得到最终动作分布：</p>
+$$
+\pi(a|s) = (1-\epsilon)\pi_{mixture}(a|s) + \epsilon \frac{1}{n_A}
+$$<p>作者解释称，之所以选择在策略层混合，是因为两个过程追踪的变量本质上不可通约：WM 追踪的是快速编码、易遗忘的联结权重，H 追踪的是对结果方向不敏感的关联强度，两者都不是 RL 意义上的 cached value，无法直接相加，这也与部分在价值层混合的双系统模型有所区别。</p>
+<h2 id="模型比较wmh-胜出而且胜得相当稳健">模型比较：WMH 胜出，而且胜得相当稳健
+</h2><p>论文对比了 7 个候选模型，先考察定性拟合（图 2），再做定量比较（图 3）：</p>
+<ul>
+<li><code>WM RL0</code>：标准 RLWM，$bias_{WM}$ 自由，$bias_{RL}=0$；</li>
+<li><code>WM=RL</code>：双模块共享同一个 bias；</li>
+<li><code>WM1 RL0</code>：$bias_{WM}=1$，$bias_{RL}=0$；</li>
+<li><code>WM1 RL1</code>：无 bias；</li>
+<li><code>WM=H</code>：最终胜出的 WMH 模型，固定 $r_0=1$，且 $bias_{WM}=bias_H$ 自由拟合；</li>
+<li><code>WM1 RL1 r0</code>：允许 RL 模块的 $r_0$ 自由拟合；</li>
+<li><code>CWM RL0</code>：引入 policy compression 的 RLWM 变体。</li>
+</ul>
+<p><img alt="图 2：WM+RL 与 WM+H 混合模型的拟合对比" class="gallery-image" data-flex-basis="227px" data-flex-grow="94" height="1922" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-10.2.png" srcset="/figure-10.2_4870065576448942034_hu_ea262f356f67cea1.png 800w, /figure-10.2_4870065576448942034_hu_6524d7a95908bb3.png 1600w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-10.2.png 1824w" width="1824"></p>
+<p><em>图 2：WM+RL 与 WM+H 混合模型的拟合对比。a，四个 RLWM 变体在 CF12 上的学习曲线、错误分析和 avoid-error 差值；b，获胜的 WM=H 模型在六个数据集中的表现。原文 Fig. 2。</em></p>
+<p><img alt="图 3：七个模型的 AIC 与最佳拟合比例" class="gallery-image" data-flex-basis="227px" data-flex-grow="94" height="1922" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-10.3.png" srcset="/figure-10.3_7092063678583074824_hu_ea262f356f67cea1.png 800w, /figure-10.3_7092063678583074824_hu_6524d7a95908bb3.png 1600w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-10.3.png 1824w" width="1824"></p>
+<p><em>图 3：七个模型的定量比较。上排为相对最佳模型的 ΔAIC（点表示单个被试），下排为各模型最佳拟合的被试比例；WM=H 在六个数据集中均为最优。原文 Fig. 3。</em></p>
+<p>定量与定性结果指向了同一方向：</p>
+<ul>
+<li><strong><code>WM=H</code> 在全部六个数据集中取得了最低 AIC 和最高的最佳拟合被试比例。</strong></li>
+<li>即便把 <code>bias_RL</code> 设为 <code>0</code>（让 RL 模块完全不更新负反馈），RLWM 家族依然难以复现高负荷下、尤其是晚期学习中“错误被重复”的定性反转。</li>
+<li><code>WM1 RL1 r0</code> 之所以也能表现出类似的定性特征，是因为对多数被试而言，自由拟合的 $r_0$ 会被推向高值——换句话说，<strong>一旦允许 RL 模块对错误结果也做正向更新，模型实际上就把被试识别成了 WMH 型智能体。</strong></li>
+<li>三模块模型（WM + RL + H）整体拟合较差，但能捕捉定性模式，因此作者也谨慎保留了空间：<strong>不能排除 RL 在其他实验范式下仍有贡献。</strong></li>
+</ul>
+<p>在概率性版本 RLWM-P（$n=34$，set size 3 vs 6，正确选项奖励概率 $p=0.92$ 或 $0.77$）中，核心结论同样得以复现（图 4）：</p>
+<ul>
+<li>set-size 效应依然显著（$F_{1,33}=55.99$，$P<0.001$）；</li>
+<li>最佳模型为 <code>RL r0=1; WM r0=0</code>（即慢模块为 H、WM 模块正常整合负反馈的 WMH 结构），且优于最佳单过程模型。</li>
+</ul>
+<p><img alt="图 4：概率版 RLWM-P 的模型比较与学习曲线" class="gallery-image" data-flex-basis="893px" data-flex-grow="372" height="490" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-10.4.png" srcset="/figure-10.4_2003599030013654529_hu_8b14f1bc54c25293.png 800w, /figure-10.4_2003599030013654529_hu_a36babd9882d37bc.png 1600w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-10.4.png 1824w" width="1824"></p>
+<p><em>图 4：概率版 RLWM-P 的复现。a，不同 $r_0$ 设定下的 ΔAIC 与最佳拟合比例；b，获胜模型对 set size 3 和 6 学习曲线的拟合。原文 Fig. 4。</em></p>
+<p>这说明，<strong>即便在更需要跨试次整合奖励的概率环境中，H 相比 RL 依然获得了更强的证据支持。</strong></p>
+<h2 id="为什么-h-会被误认为-rl">为什么 H 会被误认为 RL？
+</h2><p>这一部分最能回答“既然 H 这么重要，为什么过去没被看出来”。作者在标准的双臂概率 bandit 任务上对 RLWM 与 WMH 两类智能体进行了模拟（图 5）：</p>
+<ul>
+<li>纯 RL 智能体的选择策略会随正确选项奖励概率 $p$ 平滑上升；</li>
+<li>单独的 H 智能体无论 $p$ 取何值，策略都停留在 <code>0.5</code> 附近，靠自己无法学出优势策略；</li>
+<li>然而，一旦 H 与一个能追踪结果的 WM 策略混合，即便 WM 权重只有 <code>0.5</code>，H 最终呈现出的策略曲线也会<strong>非常像 RL 策略</strong>。</li>
+</ul>
+<p>背后的机制其实很直观：在学习早期，WM 先为 H 充当“脚手架”（bootstrap），让智能体更频繁地选到好动作；H 则通过不断强化被选中的刺激—动作联结，把这些选择“沉淀”下来。从外部观察，行为看起来像是在做价值学习，实则是**“有限容量记忆 + 关联重复”**共同作用的结果。</p>
+<p><img alt="图 5：H 在 WM 引导下模仿 RL 策略" class="gallery-image" data-flex-basis="615px" data-flex-grow="256" height="711" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-10.5.png" srcset="/figure-10.5_16949722176501932993_hu_86af6e2caf425f34.png 800w, /figure-10.5_16949722176501932993_hu_36702cbda9aadf8f.png 1600w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-10.5.png 1824w" width="1824"></p>
+<p><em>图 5：H 智能体在 WM 引导下模仿 RL 策略。左侧为 RLWM 与 WMH 混合智能体；右侧为不同 $\beta$ 和 $\rho_{WM}$ 下，慢模块学到的策略随奖励概率 $p$ 的变化。原文 Fig. 5。</em></p>
+<p>作者指出，H 在数学上等价于一种<strong>刺激依赖的选择 perseveration kernel</strong>。这类成分在不少学习模型里常被当成低层次的干扰项（nuisance factor），但在这里它构成了学习机制本身，也与“无价值习惯”（habits without value）的思路遥相呼应：不需要显式追踪价值，系统也能演化出适应性行为。</p>
+<p>这就解释了此前建模中常见的混淆：<strong>在混合模型里，H 的行为曲线与 RL 高度相关；若不专门操纵 set size 和错误类型，两者在行为上很难拆开。</strong></p>
+<h2 id="讨论这对-rl-神经科学意味着什么">讨论：这对 RL 神经科学意味着什么？
+</h2><p>Collins 并没有把话说死成“RL 不存在”，而是更审慎地提出了三种可能的调和路径：</p>
+<ol>
+<li><strong>多数人类奖赏学习任务高度依赖 WM，而 WM 在低负荷下近似 RL。</strong> 纹状体可能支撑着一种更偏“认知”、依赖显式记忆的 RL 式计算；而 H 则可能对应皮层—皮层间的 Hebbian 联结。</li>
+<li><strong>RL 确实存在，但在许多人类实验中对行为的贡献微弱。</strong> 三模块模型拟合虽弱但未被完全排除，纹状体多巴胺活动的异质性也提示可能存在类 H 的计算机制。</li>
+<li><strong>RL 神经环路其实支撑的是容量受限的 WM。</strong> 即价值学习只发生在容量限制内、以较快时间尺度运行并完全由 WM 承载。不过作者认为这种解释可能性较低，因为在包含消退后测试的实验中，选择往往仍保留着增量学习的痕迹。</li>
+</ol>
+<p>无论哪一种调和方式成立，对日常研究都有很直接的启示：</p>
+<ul>
+<li><strong>RL 模型拟合得好，不等于它抓住了动态的认知过程。</strong></li>
+<li>在用 RL 参数做神经信号回归、个体差异分析（发育、衰老）或计算精神病学生物标志物时，需要格外克制：你拟合出的“学习率”或“价值信号”，背后可能其实是 WM 容量、遗忘速度，或是刺激—动作重复倾向。</li>
+<li>简单的 bandit 任务往往会同时调动多个机制，且在任务结构中彼此纠缠；要真正分离它们，需要更有针对性的实验操纵与任务设计。</li>
+</ul>
+<h2 id="局限与开放问题">局限与开放问题
+</h2><p>这篇论文论证克制，也坦诚列出了自身的边界：</p>
+<ul>
+<li><strong>任务特异性。</strong> RLWM 采用确定性反馈，是否会促使被试“关掉”RL、转而依赖 WM？作者认为可能性不大（RL 常被视为隐式背景过程、概率版 RLWM-P 结论一致、其他工具性任务也有相近发现），但仍需更多任务交叉验证。</li>
+<li><strong>模型设定局限。</strong> 尽管 WMH 优于现有竞争模型，但无法穷尽所有替代模型；带有不同先验或更新规则的 RL 变体仍可能在特定条件下解释错误模式。</li>
+<li><strong>限于 RLWM 框架。</strong> 聚焦 RLWM 是为了干净地剥离 WM，但未来仍需设计能够系统性解耦“选择历史”与“奖励历史”的任务，以进一步刻画各成分及其交互。</li>
+<li><strong>神经机制尚未落定。</strong> H 究竟对应皮层—皮层 Hebbian 可塑性、纹状体中的非价值信号，还是其他环路，目前尚无定论，有待病灶研究、药理学干预与同步神经记录进一步检验。</li>
+<li><strong>三成分模型未被彻底排除。</strong> WMH 胜出说明在当前任务族中标准 RL 贡献难以检出，但不代表 RL 在其他情境下不会参与决策。</li>
+</ul>
+<h2 id="我的收获">我的收获
+</h2><ol>
+<li><strong>“拟合优度”与“机制保真度”是两回事。</strong> 这是整篇论文最核心的方法论提醒。RL 模型之所以常显得“万能”，部分原因正是其参数灵活性足以吸收 WM、perseveration 等过程的方差；灵活性越高，机制归因就越要小心。</li>
+<li><strong>Set size 是一把好用的“认知手术刀”。</strong> 它不改奖励规则，只调 WM 负荷，从而把“容量受限”这一 WM 标志性特征转化成了可检验的预测——比起单纯对比学习曲线的整体拟合，这种操纵更有辨别力。</li>
+<li><strong>错误类型拆解比总正确率更有信息量。</strong> Chosen error 与 unchosen error 的对比，把“是否有效利用负反馈”变成了可量化的指标，这个分析思路在很多学习任务里都值得借鉴。</li>
+<li><strong>这里的“习惯”不是简单的手滑或重复按键，而是刺激依赖、对结果方向不敏感的 S–R 联结学习。</strong> 它既不同于 motor perseveration，也不是“价值更新得慢一点的 RL”。</li>
+<li><strong>单个机制的适应性，往往只有在交互中才能看清。</strong> H 自己学不出好策略，但在 WM 的早期引导下却能把好选择固化下来——“短板/单薄模块 + 协同机制”的组合，常常比孤立看某个模块更有解释力。</li>
+</ol>
+<p>读完之后，我脑海里还留着几个想继续追问的问题：</p>
+<ul>
+<li>如果 H 本质上追踪的是刺激—动作选择频率，它在学习动力学上与经典 S–R 习惯理论究竟有哪些可区分的预测？除了 set size 和结果操纵外，还可以用什么实验设计把两者进一步拆开？</li>
+<li>在概率环境（如 RLWM-P）中，当允许 WM 模块做跨试次整合或假设维持时，它与 H 的边界是否依然清晰？在特定参数组合下，WM 自身会不会模拟出类似 H 的行为？</li>
+<li>如果 model-free RL 在不少工具性学习任务中的贡献被大幅重新评估，那么这对 <strong>model-based RL</strong> 意味着什么？人类在简单 bandit 里的“聪明”表现，有多少其实来自 WM 引导的假设检验与推理，而不是无模型的价值缓存？</li>
+</ul>
+
+</section>
+
+
+    <footer class="article-meta article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/psychology/">Psychology</a>
+        
+            <a href="/tags/human-behaviour/">Human Behaviour</a>
+        
+            <a href="/tags/human-learning/">Human Learning</a>
+        
+            <a href="/tags/human-assist/">Human Assist</a>
+        
+    </section>
+
+
+    
+    <section class="article-copyright inline-meta">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>Licensed under CC BY-NC-SA 4.0</span>
+    </section>
+    </footer>
+
+
+    
+        <link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI&#43;WdtXRGWt2kTvGFasHpSy3SV"crossorigin="anonymous"
+            ><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG&#43;vnGctmUb0ZY0l8"crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"integrity="sha384-&#43;VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4&#43;/RRE05"crossorigin="anonymous"
+                defer
+                >
+            </script><script>
+    window.addEventListener("DOMContentLoaded", () => {
+        const elementsToRender = [".main-article", ".widget--toc"];
+
+        elementsToRender.forEach(selector => {
+            const element = document.querySelector(selector);
+            if (element) {
+                renderMathInElement(element, {
+                    delimiters: [
+                        { left: "$$", right: "$$", display: true },
+                        { left: "$", right: "$", display: false },
+                        { left: "\\(", right: "\\)", display: false },
+                        { left: "\\[", right: "\\]", display: true }
+                    ],
+                    ignoredClasses: ["gist"]
+                });
+            }
+        });
+    });
+</script>
+    
+</article>
+
+    
+
+    
+
+<aside>
+    <h2 class="section-title">相关文章</h2>
+    <div class="subsection-list">
+        <div class="article-list--tile">
+            
+                
+<article class="">
+    <a href="/p/topdown-rl-protein-design/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Top-down RL Protein Design</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/the_moral_psychology_of_artificial_intelligence/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">The Moral Psychology of Artificial Intelligence</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/nonequilbrium-physics-of-generative-diffusion-models/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Nonequilbrium physics of generative diffusion models</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/thermodynamic-bounds-on-symmetry-breaking-in-linear-and-catalytic-biochemical-systems/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Thermodynamic Bounds on Symmetry Breaking in Linear and Catalytic Biochemical Systems</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/deep-symbolic-regression-for-physics-guided-by-units-constraints-toward-the-automated-discovery-of-physical-laws/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Deep symbolic regression for physics guided by units constraints: toward the automated discovery of physical laws</h2>
+        </div>
+    </a>
+</article>
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+
+        <script
+    src="https://giscus.app/client.js"
+    data-repo="pyfile/blog-comments"
+    data-repo-id="R_kgDOVgmd8g"
+    data-category="Comments"
+    data-category-id="DIC_kwDOVgmd8s4DKPpX"
+    data-mapping="pathname"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="bottom"
+    data-theme="light"
+    data-lang="zh-CN"
+    data-loading="lazy"
+    crossorigin="anonymous"
+    async
+></script>
+<script>
+    function setGiscusTheme(theme) {
+        let giscus = document.querySelector("iframe.giscus-frame");
+        if (giscus) {
+            giscus.contentWindow.postMessage(
+                {
+                    giscus: {
+                        setConfig: {
+                            theme: theme,
+                        },
+                    },
+                },
+                "https://giscus.app"
+            );
+        }
+    }
+
+    (function () {
+        addEventListener("message", (e) => {
+            if (event.origin !== "https://giscus.app") return;
+            handler();
+        });
+        window.addEventListener("onColorSchemeChange", handler);
+
+        function handler() {
+            if (document.documentElement.dataset.scheme === "light") {
+                setGiscusTheme('light');
+            } else {
+                setGiscusTheme('dark');
+            }
+        }
+    })();
+</script>
+
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+            2020 - 
+        
+        2026 KiKi&#39;s Blog
+    </section>
+    
+    <section class="powerby">
+        使用 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> 构建 <br />
+        主题 <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="4.0.3">Stack</a></b> 由 <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a> 设计
+    </section>
+</footer>
+
+
+    
+
+
+
+<script type="module">
+    import gallery from '\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script>
+
+    
+
+            </main>
+        </div>
+        
+<script type="text/javascript" src="/ts/main.f856840516f7c2ad1769a8f5937e3d08d6cb386e2cd2dd025ae696e0ff207958.js" defer></script>
+
+
+    </body>
+</html>

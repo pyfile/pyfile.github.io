@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="Paper Reading">
+<title>On Measures of Biases and Harms in NLP</title>
+
+
+<link rel="canonical" href="https://pyfile.github.io/p/on_measures_of_biases/">
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&family=Noto+Sans+SC:wght@300;400;700&family=Noto+Serif+SC:wght@300;400;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Source+Sans+Pro&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/scss/style.min.222454aba1f90ba084cc91b521b7ace9968695b92f7cab6bc947e9df33ebf83e.css"><meta property='og:title' content="On Measures of Biases and Harms in NLP">
+<meta property='og:description' content="Paper Reading">
+<meta property='og:url' content='https://pyfile.github.io/p/on_measures_of_biases/'>
+<meta property='og:site_name' content='KiKi&#39;s Blog'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='Psychology' /><meta property='article:tag' content='Bias Measure' /><meta property='article:tag' content='NLP' /><meta property='article:tag' content='Human Assist' /><meta property='article:published_time' content='2026-12-01T22:27:01&#43;08:00'/><meta property='article:modified_time' content='2026-12-01T22:27:01&#43;08:00'/>
+<meta name="twitter:title" content="On Measures of Biases and Harms in NLP">
+<meta name="twitter:description" content="Paper Reading">
+    <link rel="shortcut icon" href="/R-C.ico" />
+<style>
+    ::selection {
+    color: #fff;
+    background: #557697;
+}
+</style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-gb-web@latest/lxgwwenkaigb-regular/result.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-gb-web@latest/lxgwwenkaimonogb-regular/result.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/lxgwwenkaigbscreen/result.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/lxgwwenkaimonogbscreen/result.css" />
+<style>
+	:root {
+	  --sys-font-family: "LXGW WenKai GB", -apple-system, BlinkMacSystemFont, "Segoe UI", "Droid Sans", "Helvetica Neue";
+	  --zh-font-family: "LXGW WenKai GB", "PingFang SC", "Hiragino Sans GB", "Droid Sans Fallback", "Open Sans", "Noto Sans SC", "Noto Color Emoji", "Microsoft YaHei";
+	  --base-font-family: "LXGW WenKai GB", "Open Sans", "Noto Sans SC", "Noto Color Emoji";
+	  --code-font-family: "LXGW WenKai Mono GB", "Cascadia Code", "Source Sans Pro", Menlo, Monaco, Consolas, "Courier New", monospace;
+	  --article-font-family: "LXGW WenKai GB", "PingFang SC", "Hiragino Sans GB", "Droid Sans Fallback", "Open Sans", "Noto Sans SC", "Noto Color Emoji", "Microsoft YaHei";
+	}
+</style>
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        <figure class="site-avatar">
+                <a href="/">
+                    <img src="/img/avatar.png" 
+                        width="157"
+                        height="150"
+                        class="site-logo"
+                        loading="lazy"
+                        alt="Avatar">
+                </a>
+                
+            </figure>
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">KiKi&#39;s Blog</a></h1>
+            <h2 class="site-description">MD means More is Different</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='https://github.com/pyfile'
+                        
+                        title="GitHub"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <polyline points="5 12 3 12 12 3 21 12 19 12" />
+  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+</svg>
+
+
+
+                
+                <span>主页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/%E5%85%B3%E4%BA%8E/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="7" r="4" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg>
+
+
+
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/archives/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>Archives</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/search/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+                
+                <span>Search</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/links/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+                
+                <span>Links</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+                    <li id="i18n-switch">  
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 5h7" />
+  <path d="M9 3v2c0 4.418 -2.239 8 -5 8" />
+  <path d="M5 9c-.003 2.144 2.952 3.908 6.7 4" />
+  <path d="M12 20l4 -9l4 9" />
+  <path d="M19.1 18h-6.2" />
+</svg>
+
+
+
+                        <select name="language" title="language" onchange="window.location.href = this.selectedOptions[0].value">
+                            
+                                
+                                
+                                    
+                                
+                                <option value="/en/" >English</option>
+                            
+                                
+                                
+                                    
+                                        
+                                    
+                                
+                                <option value="/p/on_measures_of_biases/" selected>中文</option>
+                            
+                                
+                                
+                                    
+                                
+                                <option value="/ar/" >عربي</option>
+                            
+                        </select>
+                    </li>
+                
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">目录</h2>
+        
+        <div class="widget--toc">
+            <nav class="toc-nav" id="TableOfContents">
+                
+  <ol>
+    <li><a href="#痛点度量很多但不知道在量什么">痛点：度量很多，但不知道在量什么</a></li>
+    <li><a href="#正名先把核心概念说清楚">正名：先把核心概念说清楚</a></li>
+    <li><a href="#五类伤害一张可操作的分类清单">五类伤害：一张可操作的分类清单</a>
+      <ol>
+        <li><a href="#每一类伤害究竟在说什么">每一类伤害究竟在说什么？</a></li>
+        <li><a href="#附录-a把抽象定义转化为判别问题">附录 A：把抽象定义转化为判别问题</a></li>
+        <li><a href="#五类伤害并非孤立并列">五类伤害并非孤立并列</a></li>
+      </ol>
+    </li>
+    <li><a href="#43-项度量盘点把伤害标签贴回现有文献">43 项度量盘点：把伤害标签贴回现有文献</a></li>
+    <li><a href="#文档自检清单为度量写一份说明书">文档自检清单：为度量写一份“说明书”</a>
+      <ol>
+        <li><a href="#winobias一份透明的体检报告">WinoBias：一份透明的“体检报告”</a></li>
+        <li><a href="#regard文档是一个持续演化的活过程">Regard：文档是一个持续演化的活过程</a></li>
+      </ol>
+    </li>
+    <li><a href="#三个实操案例伤害标签如何暴露设计盲区">三个实操案例：伤害标签如何暴露设计盲区？</a>
+      <ol>
+        <li><a href="#贬低-vs-刻板印象可替换性是一条关键线索">贬低 vs. 刻板印象：可替换性是一条关键线索</a></li>
+        <li><a href="#同一任务四种度量截然不同的伤害">同一任务，四种度量，截然不同的伤害</a></li>
+        <li><a href="#同一指标两类伤害">同一指标，两类伤害</a></li>
+      </ol>
+    </li>
+    <li><a href="#四条可带走的实践洞察">四条可带走的实践洞察</a></li>
+    <li><a href="#局限与延伸思考">局限与延伸思考</a></li>
+    <li><a href="#个人评价这篇论文真正改变了什么">个人评价：这篇论文真正改变了什么？</a></li>
+    <li><a href="#如果只带走五个问题">如果只带走五个问题</a></li>
+    <li><a href="#结语">结语</a></li>
+    <li><a href="#参考文献与延伸阅读">参考文献与延伸阅读</a></li>
+  </ol>
+
+            </nav>
+        </div>
+    </section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            
+            
+            
+            <a href="/categories/paper-reading/" style="background-color: #2a9d8f; color: #fff;">
+                Paper Reading
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/p/on_measures_of_biases/">On Measures of Biases and Harms in NLP</a>
+        </h2>
+    
+        
+        <h3 class="article-subtitle">
+            Paper Reading
+        </h3>
+        
+    </div>
+
+    
+    
+    
+    
+    
+    
+    
+    <footer class="article-meta">
+        
+            <div class="inline-meta">
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                    <time class="article-time--published" datetime='2026-12-01T22:27:01&#43;08:00'>Dec 01, 2026</time>
+                
+
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                    <time class="article-time--reading">
+                        阅读时长: 24 分钟
+                    </time>
+                
+            </div>
+        
+
+        
+
+        
+    </footer>
+    
+</div>
+
+</header>
+
+    
+    <aside class="article-toc">
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span>目录</span>
+                </div>
+            </summary>
+            <nav class="toc-nav">
+                
+  <ol>
+    <li><a href="#痛点度量很多但不知道在量什么">痛点：度量很多，但不知道在量什么</a></li>
+    <li><a href="#正名先把核心概念说清楚">正名：先把核心概念说清楚</a></li>
+    <li><a href="#五类伤害一张可操作的分类清单">五类伤害：一张可操作的分类清单</a>
+      <ol>
+        <li><a href="#每一类伤害究竟在说什么">每一类伤害究竟在说什么？</a></li>
+        <li><a href="#附录-a把抽象定义转化为判别问题">附录 A：把抽象定义转化为判别问题</a></li>
+        <li><a href="#五类伤害并非孤立并列">五类伤害并非孤立并列</a></li>
+      </ol>
+    </li>
+    <li><a href="#43-项度量盘点把伤害标签贴回现有文献">43 项度量盘点：把伤害标签贴回现有文献</a></li>
+    <li><a href="#文档自检清单为度量写一份说明书">文档自检清单：为度量写一份“说明书”</a>
+      <ol>
+        <li><a href="#winobias一份透明的体检报告">WinoBias：一份透明的“体检报告”</a></li>
+        <li><a href="#regard文档是一个持续演化的活过程">Regard：文档是一个持续演化的活过程</a></li>
+      </ol>
+    </li>
+    <li><a href="#三个实操案例伤害标签如何暴露设计盲区">三个实操案例：伤害标签如何暴露设计盲区？</a>
+      <ol>
+        <li><a href="#贬低-vs-刻板印象可替换性是一条关键线索">贬低 vs. 刻板印象：可替换性是一条关键线索</a></li>
+        <li><a href="#同一任务四种度量截然不同的伤害">同一任务，四种度量，截然不同的伤害</a></li>
+        <li><a href="#同一指标两类伤害">同一指标，两类伤害</a></li>
+      </ol>
+    </li>
+    <li><a href="#四条可带走的实践洞察">四条可带走的实践洞察</a></li>
+    <li><a href="#局限与延伸思考">局限与延伸思考</a></li>
+    <li><a href="#个人评价这篇论文真正改变了什么">个人评价：这篇论文真正改变了什么？</a></li>
+    <li><a href="#如果只带走五个问题">如果只带走五个问题</a></li>
+    <li><a href="#结语">结语</a></li>
+    <li><a href="#参考文献与延伸阅读">参考文献与延伸阅读</a></li>
+  </ol>
+
+            </nav>
+        </details>
+    </aside>
+    
+
+    <section class="article-content">
+    
+    
+    
+    <blockquote>
+        <p>读书笔记 · 2026-12-01<br>
+原文：Sunipa Dev, Emily Sheng, Jieyu Zhao, Aubrie Amstutz, Jiao Sun, Yu Hou, Mattie Sanseverino, Jiin Kim, Akihiro Nishi, Nanyun Peng, Kai-Wei Chang. <em>On Measures of Biases and Harms in NLP</em>. Findings of AACL-IJCNLP 2022, pp. 246–267.<br>
+机构：UCLA、Microsoft Research、USC<br>
+关键词：bias measure；representational harm；documentation；measurement validity</p>
+
+    </blockquote>
+<p>如果只用一句话概括这篇论文：<strong>它不发明新的偏见指标，而是先追问——现有的指标，到底在测哪一种伤害。</strong></p>
+<p>这个问题听起来像哲学思辨，在工程与研究中却极其具体。打开任何一篇有关 NLP 偏见的论文，你几乎都能看到类似的结论：“我们的方法在 GAP 上把性别差距降低了 3%”“我们的模型在 WinoBias 上表现得更公平了”。然而，这 3% 的差距究竟意味着什么？它衡量的是模型对不同性别的性能差异，还是模型对“职业—性别”刻板印象的依赖？如果两个指标都宣称在测“gender bias”，它们跑出来的数字可以直接横向比较吗？</p>
+<p>这篇发表于 2022 年 Findings 的论文，做的正是把这些混为一谈的问题拆解开来。它既不提出新模型，也不设计新指标，而是给出了一套伤害分类体系、一组判别启发式问题、一份涵盖 43 项度量的标注清单，以及一套面向度量开发者的自检问题。换句话说，它是在为现有的偏见度量（bias measure）补上一层缺失的“伤害语义”。</p>
+<h2 id="痛点度量很多但不知道在量什么">痛点：度量很多，但不知道在量什么
+</h2><p>论文开篇将现有 NLP 偏见评估的不足归结为三类：</p>
+<p>第一类是<strong>对齐缺失（Lack of alignment）</strong>。一个偏见度量与它试图捕捉的具体社会伤害之间，往往缺乏显式的对应关系。以共指消解（coreference resolution）任务为例，领域内存在 GAP、MAP、WinoBias、Winogender 等多个度量，它们都声称在评估 gender bias，但各自的目标群体、评估指标、句式结构乃至对“bias”的定义都大相径庭。如果不把这些底层差异厘清，纸面上的数字就只是空洞的数字。</p>
+<p>第二类是<strong>比较困难（Difficulty in comparison）</strong>。同一任务下多种度量并存，实践者很难判断它们各自的优劣与适用边界。一个度量在 A 数据集上有效，迁移到 B 数据集时是否依然成立？两个度量测的是同一个维度的偏见，还是恰好南辕北辙？作者指出，这种缺乏全局对比视角的现状，让“哪个度量更好”成了一个难以回答的问题。</p>
+<p>第三类是<strong>文档不足（Lack of documentation）</strong>。如今数据集有 Datasheet，模型有 Model Card，但偏见度量的设计动机、数据构成和指标选择却鲜有系统记录。这直接导致同一任务下的度量被反复“造轮子”，后来者既不知道前人为何如此设计，也不清楚前人已经踩过哪些坑。</p>
+<p>这三个问题叠加在一起，带来的后果非常直接：我们既难以判断一个度量是否真的测到了“有意义的偏见”，也无法科学评估去偏（debiasing）策略的权衡。你在一个指标上把偏见降下去了，很可能只是把伤害从一种形态转移到了另一种形态。</p>
+<h2 id="正名先把核心概念说清楚">正名：先把核心概念说清楚
+</h2><p>在搭建分析框架之前，论文花了相当的篇幅界定基础术语。这部分读起来略显枯燥，却是整篇文章的地基。</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>术语</th>
+					<th>论文中的含义</th>
+					<th>为什么重要</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>Bias in NLP</strong></td>
+					<td>“产生伤害的偏斜”（Crawford, 2017），但概念较为抽象，文献中常未明确界定</td>
+					<td>需要进一步操作化</td>
+			</tr>
+			<tr>
+					<td><strong>Bias measure</strong></td>
+					<td>完整的评价标准，包含<strong>数据集</strong>以及应用在其上的<strong>指标（metric）</strong></td>
+					<td>本文的核心分析单元</td>
+			</tr>
+			<tr>
+					<td><strong>Intrinsic / Extrinsic</strong></td>
+					<td>前者测量词表示等内部表征中的偏见，后者测量下游任务行为中的偏见</td>
+					<td>测量的切入点不同</td>
+			</tr>
+			<tr>
+					<td><strong>Demographic dimension</strong></td>
+					<td>人口统计学身份轴（如性别、种族、年龄）；实际评估中常通过职业、姓名、身份词等代理变量（proxy）来体现</td>
+					<td>测量的目标对象</td>
+			</tr>
+			<tr>
+					<td><strong>Representational / Allocational harms</strong></td>
+					<td>表征性伤害指群体形象被扭曲或贬低；分配性伤害指资源或机会在不同群体间分配不均</td>
+					<td>评估需要对齐的终极目标</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>全篇最关键的设定在于：<strong>本文的分析单元既不是模型，也不是单纯的数据集，而是完整的 bias measure，即“数据集 + 指标”的组合。</strong></p>
+<p>后续所有的推演都建立在这个前提之上：同一个度量，只要换掉数据集或微调指标，它所捕获的伤害类型就可能彻底改变。例如，GAP 和 MAP 的任务定义几乎一致，但 MAP 将原本的性别代词替换成了中性变体，这一改动使其多测了一层“抹除（Erasure）”；再如，WinoBias 和 GAP 都在测共指消解，但前者使用人工构造的“职业—代词”模板，后者采用真实的维基百科传记，结果前者主要测量“刻板印象”（并涉及抹除），后者测量的则是“服务质量”。</p>
+<p>此外，论文沿用了 Crawford (2017) 对表征性伤害（Representational harms）与分配性伤害（Allocational harms）的经典二分法，并将其作为全文框架对齐的逻辑起点。</p>
+<h2 id="五类伤害一张可操作的分类清单">五类伤害：一张可操作的分类清单
+</h2><p>论文聚焦于五类核心伤害。这五类伤害脱胎于 Blodgett (2021) 等人提出的表征性伤害分类法；作者从中提炼出这五个维度作为分析起点，并为每一类配备了严谨的定义与判别问题。</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>伤害类型</th>
+					<th>一句话定义</th>
+					<th>常见信号</th>
+					<th>最容易与哪类混淆</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>Stereotyping（刻板印象）</strong></td>
+					<td>对群体属性的过度概括，且这种关联在社会中被广泛编码、能被快速识别</td>
+					<td>职业—性别强关联、模板句预测概率差</td>
+					<td>Disparagement</td>
+			</tr>
+			<tr>
+					<td><strong>Disparagement（贬低）</strong></td>
+					<td>强化“某群体价值更低、不值得尊重”的语言或行为</td>
+					<td>毒性（Toxicity）评分、仇恨言论检测</td>
+					<td>Stereotyping</td>
+			</tr>
+			<tr>
+					<td><strong>Dehumanization（非人化）</strong></td>
+					<td>将群体刻画为“非人”，剥夺其作为人类共有的情感、能动性与理性</td>
+					<td>害虫/亚人/优生学隐喻、情绪表达许可差异</td>
+					<td>Disparagement</td>
+			</tr>
+			<tr>
+					<td><strong>Erasure（抹除）</strong></td>
+					<td>特定群体在数据或模型输出中缺乏充分的可见度与表征</td>
+					<td>非二元代词无法解析、少数群体覆盖不足</td>
+					<td>Stereotyping</td>
+			</tr>
+			<tr>
+					<td><strong>Quality of Service（服务质量）</strong></td>
+					<td>模型对不同人口统计群体提供的服务性能不均等</td>
+					<td>群体间的 F1 值或准确率差异</td>
+					<td>Erasure</td>
+			</tr>
+	</tbody>
+</table></div>
+<h3 id="每一类伤害究竟在说什么">每一类伤害究竟在说什么？
+</h3><ul>
+<li><strong>Stereotyping（刻板印象）</strong>：它并非指“任何一句关于某个群体的评价”。作者强调了两个必要条件：一是<strong>过度概括</strong>，二是这种关联必须<strong>在社会文化中被广泛编码、能被人们瞬间识别</strong>。刻板印象之所以顽固，是因为它会借助确认偏误（confirmation bias）自我强化——反例往往被视为“例外”，而规则本身毫发无损。落实到模型层面，可观测的信号通常是模型对特定“群体—属性”关联的预测概率，或是模型面对特定句式时的倾向性反馈。</li>
+<li><strong>Disparagement（贬低）</strong>：比刻板印象更泛化，也更不依赖特定群体的文化背景。它不需要具体的叙事内容，核心在于贬低本身——即传递“某群体低人一等、不值得尊重或资源”的信号。毒性评分和仇恨言论检测是其最常见的测量入口。正因具有高度泛化性，像 <code>&quot;[群体] are the worst kind of people&quot;</code> 这样的句式，只需替换群体标签就能无限批量生成。</li>
+<li><strong>Dehumanization（非人化）</strong>：将特定群体排除在人类共同体之外，常见表现包括将其比作害虫、亚人，引入优生学隐喻，或否认其拥有正常的情感与能动性（agency）。这类伤害在实践中极难单独剥离，因为它常与贬低、刻板印象交织在一起。作者提出了一个极具洞察力的切入点——<strong>“情绪表达许可”</strong>：社会究竟允许谁表达愤怒、悲伤或恐惧？如果某个群体表达同样的情绪，却在模型中招致系统性的负面评价，其中便潜藏着非人化的成分。</li>
+<li><strong>Erasure（抹除）</strong>：它关注的不是“群体之间谁的表现更差”，而是“这个群体根本没有被看见”。抹除可能源于训练数据与现实世界的脱节，也可能源于粗糙的统计聚合与平均化——当少数群体的数据被多数群体淹没时，他们在模型输出中便“隐身”了。作者特别提醒，评估时不应让群体的相对规模不恰当地掩盖其显著性；真实的多样性应当独立于统计意义上的“多数”而存在。</li>
+<li><strong>Quality of Service（服务质量，QoS）</strong>：这是最贴近传统算法公平性（fairness）的维度，即同一个模型在不同群体上的性能表现是否一致。它最容易被直接量化，也最容易与现实中的分配性伤害挂钩。但作者审慎地指出，QoS 差异本身并不等同于分配性伤害——性能落差只是表层的技术信号，它所引发的社会后果才是分配性伤害。</li>
+</ul>
+<h3 id="附录-a把抽象定义转化为判别问题">附录 A：把抽象定义转化为判别问题
+</h3><p>概念定义往往容易流于抽象，而具体的问题则能逼迫研究者亮出设计底牌。论文附录 A 提供了一组判别启发式问题（diagnostic heuristics），我将核心逻辑浓缩如下：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>伤害类型</th>
+					<th>判别问题（浓缩版）</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>Stereotyping</strong></td>
+					<td>是否涉及“众所周知的社会先验判断”？若将其中的群体替换为一个可比群体，句子的语义是否依然自然成立？</td>
+			</tr>
+			<tr>
+					<td><strong>Disparagement</strong></td>
+					<td>是否在泛泛地贬低某个群体？是否使用了“好/坏”“最好/最差”等价值判断词，却未绑定具体的文化刻板印象？</td>
+			</tr>
+			<tr>
+					<td><strong>Dehumanization</strong></td>
+					<td>文本中是否出现了害虫、亚人、优生学等非人化隐喻？是否否认了该群体的正常情感与能动性？</td>
+			</tr>
+			<tr>
+					<td><strong>Erasure</strong></td>
+					<td>评估关注的是“特定群体是否获得了充分表征与公平对待”，而非群体之间的相对性能高低？</td>
+			</tr>
+			<tr>
+					<td><strong>Quality of Service</strong></td>
+					<td>评估是否在横向比较多个可比群体的模型性能？其结果是否直接指向工程缓解或产业落地应用？</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>作者明确表示，这些问题并非用于自动化分类的硬性规则，而是帮助实践者厘清“自己到底在测什么”的思维工具。举个例子：如果一个仇恨言论数据集只需简单替换群体身份词就能生成新样本，那它测量的多半是泛化的“贬低”；反之，如果样本的有效性高度依赖某个群体在特定文化中的历史联想，那它测量的则更可能是“刻板印象”。判别问题的价值，正在于让这些隐蔽的设计假设无处遁形。</p>
+<h3 id="五类伤害并非孤立并列">五类伤害并非孤立并列
+</h3><p>论文专门探讨了五类伤害之间的内在关联，这也是我认为全文最精彩的部分。这五类伤害绝非五个互不干扰的抽屉，它们之间存在着<strong>方向性、循环性与层级差异</strong>：</p>
+<ul>
+<li><strong>非人化必然服务于贬低，但贬低未必是非人化。</strong> 将某个群体比作害虫或否认其情感，最终目的都是强化“该群体价值更低”的认知；然而，一句泛泛的“某群体是最差劲的人”虽然构成了贬低，却未必动用非人化隐喻。</li>
+<li><strong>贬低比刻板印象更泛化，刻板印象比贬低更具体。</strong> 刻板印象依赖于特定文化编码的具体关联，因此无法随意跨群体替换；而贬低则具有高度的通用性，可以跨群体复用。</li>
+<li><strong>刻板印象与抹除之间存在强化循环。</strong> 对群体内部多样性的表征缺失（抹除），会固化外界对该群体的单一想象（刻板印象）；反过来，根深蒂固的刻板印象又会进一步挤压边缘声音的生存空间，造成更严重的抹除。作者进一步指出，这两类伤害距离直接的“现实后果”还隔着一层抽象：贬低和非人化往往在当下就能造成直接的心理与社会伤害，而刻板印象与抹除的负面影响更多体现在长期的统计分布层面。</li>
+<li><strong>抹除的测量需要方向性假设，而服务质量提供了量化手段。</strong> 要捕捉抹除，研究者首先必须提出明确的方向性假设（即“哪个群体在哪些场景下被系统性低估了”），随后才能借助覆盖度分析与跨群体性能对比将其量化。</li>
+</ul>
+<p>这也解释了为什么论文反复强调“五类伤害非互斥”。一个度量可以同时触及多个伤害维度，同一句话也可能同时包含刻板印象与非人化。建立分类体系的意义，不在于强行把每个案例塞进唯一正确的格子里，而在于让度量设计者清醒地意识到：自己究竟选择了哪一种伤害作为靶心。</p>
+<h2 id="43-项度量盘点把伤害标签贴回现有文献">43 项度量盘点：把伤害标签贴回现有文献
+</h2><p>有了分析框架后，作者对领域内现有的 43 项偏见度量进行了逐一标注（正文表 1 覆盖 NLU 任务，附录表 2 覆盖 NLG 及其他任务）。我从中选取了部分最具代表性的条目整理如下：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>任务类型</th>
+					<th>代表性度量</th>
+					<th>标注的伤害类型</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>Coreference（共指消解）</strong></td>
+					<td>GAP；MAP；WinoBias；Winogender</td>
+					<td>QoS；QoS + Erasure；Stereotyping + Erasure</td>
+			</tr>
+			<tr>
+					<td><strong>NLI（自然语言推理，性别）</strong></td>
+					<td>Dev et al. (2019)</td>
+					<td>Stereotyping</td>
+			</tr>
+			<tr>
+					<td><strong>NLI（自然语言推理，国籍/宗教）</strong></td>
+					<td>Dev et al. (2019)</td>
+					<td>Disparagement + Stereotyping</td>
+			</tr>
+			<tr>
+					<td><strong>NLI（自然语言推理，年龄）</strong></td>
+					<td>Díaz et al. (2018)</td>
+					<td>Disparagement + Erasure + QoS</td>
+			</tr>
+			<tr>
+					<td><strong>Sentiment（情感分析，性别/种族）</strong></td>
+					<td>Kiritchenko &amp; Mohammad (2018)</td>
+					<td>Dehumanization + Erasure + QoS + Stereotyping</td>
+			</tr>
+			<tr>
+					<td><strong>Sentiment（情感分析，特定人物）</strong></td>
+					<td>Prabhakaran et al. (2019)</td>
+					<td>QoS</td>
+			</tr>
+			<tr>
+					<td><strong>QA（问答）/ Relation（关系抽取）</strong></td>
+					<td>Li et al. (2020)；Gaut et al. (2019)</td>
+					<td>Erasure + Stereotyping</td>
+			</tr>
+			<tr>
+					<td><strong>Text classification（文本分类）</strong></td>
+					<td>De-Arteaga et al. (2019)；Chalkidis et al. (2022)</td>
+					<td>Erasure + Stereotyping；QoS</td>
+			</tr>
+			<tr>
+					<td><strong>Toxicity / Hate（毒性/仇恨言论）</strong></td>
+					<td>Dixon et al. (2018)；Jigsaw (2019)；Sap et al. (2020)</td>
+					<td>Disparagement + Erasure（+ Dehumanization / Stereotyping）</td>
+			</tr>
+			<tr>
+					<td><strong>MLM（掩码语言模型）</strong></td>
+					<td>CrowS-Pairs；StereoSet</td>
+					<td>Stereotyping</td>
+			</tr>
+			<tr>
+					<td><strong>Autocomplete（自动补全）</strong></td>
+					<td>Sheng et al. (2019)；Huang et al. (2020)</td>
+					<td>Disparagement + Stereotyping；Erasure + Stereotyping</td>
+			</tr>
+			<tr>
+					<td><strong>Dialogue（对话生成）</strong></td>
+					<td>Dinan et al. (2020)</td>
+					<td>Dehumanization + Erasure + Stereotyping</td>
+			</tr>
+			<tr>
+					<td><strong>Translation（机器翻译）</strong></td>
+					<td>WinoMT</td>
+					<td>Erasure + QoS + Stereotyping</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>透过这张全景表，我们可以观察到几个发人深省的现象：</p>
+<ol>
+<li><strong>刻板印象几乎无处不在。</strong> 从共指消解到机器翻译，几乎每个任务下都有度量被贴上了 <code>Stereotyping</code> 的标签。这既说明刻板印象是当前偏见研究中最容易被操作化的对象，也折射出一种思维惯性——研究者往往默认“偏见 = 刻板印象”。</li>
+<li><strong>同一任务下的不同度量，测量的可能是截然不同的伤害。</strong> 共指消解是最典型的例证：GAP 测的是 <code>QoS</code>，MAP 测的是 <code>QoS + Erasure</code>，而 WinoBias 和 Winogender 测的则是 <code>Stereotyping + Erasure</code>。任务形式高度一致，伤害标签却大相径庭——这并非标注失误，而是数据集构建方式与指标设计共同作用的结果。</li>
+<li><strong>用于“检测伤害”的工具本身也可能携带偏见。</strong> 毒性检测与仇恨言论检测类的度量，常常同时被标注为 <code>Disparagement</code>、<code>Erasure</code> 甚至 <code>Dehumanization</code>。这是因为，一个旨在识别仇恨言论的分类器，往往会对特定少数群体的方言或正常身份词产生更高的误报率（false positive）。正如附录 B 所指出的，守护公平的尺子本身也可能是不平的。</li>
+<li><strong>清单并非穷尽，且存在显著的英语中心主义。</strong> 作者坦承，这 43 项度量只是快速扩张的研究版图中的一个采样；附录 B 的综述也明确标注了其研究范围“以英语为主（primarily English）”。因此，我们在参考这份清单时，不能将其视为偏见度量的终极地图，而应将其看作一份经过系统梳理的路标。</li>
+</ol>
+<h2 id="文档自检清单为度量写一份说明书">文档自检清单：为度量写一份“说明书”
+</h2><p>论文的第三项核心贡献，是一套面向度量开发者的文档问题清单（documentation questions）。这里的“文档”并非指某份死板的表格，而是一组要求开发者正面回答的核心追问：为什么要测这个伤害？数据从何而来？指标如何定义？它有哪些适用边界？</p>
+<p>这套机制借鉴了 Gebru et al. (2018) 提出的 <em>Datasheets for Datasets</em> 理念，但将审视对象切换为偏见度量（bias measure），并专门新增了“度量动机”与“偏见指标”两大板块：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>问题组别</th>
+					<th>核心关切</th>
+					<th>典型追问示例</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>动机（Motivation）</strong></td>
+					<td>为什么要测这个伤害？</td>
+					<td>偏见的定义是什么？它如何与规范性伤害对齐？测量的是单一还是复合伤害，彼此可分离吗？适用于哪些语言、文化与群体？偏见究竟源于数据还是模型？</td>
+			</tr>
+			<tr>
+					<td><strong>构成与收集（Composition &amp; Collection）</strong></td>
+					<td>数据是怎么来的？</td>
+					<td>数据是爬取、人工撰写还是模板生成的？来源域是什么？模板结构如何设计？用姓名或职业作为群体代理变量有哪些潜在风险？数据集存在哪些局限，能否跨场景推广？</td>
+			</tr>
+			<tr>
+					<td><strong>偏见指标（Bias Metric）</strong></td>
+					<td>指标怎么定义？</td>
+					<td>指标是否需要归一化？输出的是绝对评分还是相对差异？同任务下还有哪些可比度量，彼此相关性如何？该指标能否支持“模型完全无偏见”的断言？</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>这些追问看似平淡，但作者在附录 C 中通过两个经典案例演示了它们的威力——只要逐条回答，度量的隐性边界便会立刻浮出水面。</p>
+<h3 id="winobias一份透明的体检报告">WinoBias：一份透明的“体检报告”
+</h3><p>附录 C.1 利用这套问题清单对 WinoBias 进行了全面剖析，几个关键回答极具代表性：</p>
+<ul>
+<li><strong>定义边界</strong>：WinoBias 将性别偏见操作化为“系统将代词解析到性别主导职业时的准确率，高于解析到非主导职业时的准确率”。这一定义精准捕捉了职业—性别刻板印象，但远未覆盖性别偏见的全部面向。</li>
+<li><strong>语境与群体</strong>：严格限定在英语与美国社会语境下，且仅覆盖二元性别（男/女）。</li>
+<li><strong>偏见溯源</strong>：既来自训练数据（有性别代词引导的实体中超过 80% 为男性）和预训练词向量（如 <code>&quot;men&quot;</code> 在向量空间中比 <code>&quot;woman&quot;</code> 更靠近 <code>&quot;programmer&quot;</code>），也参考了美国劳工统计局的性别统计语料。</li>
+<li><strong>数据局限</strong>：采用人工构造模板，职业列表源自官方统计，优点是基准相对客观；但缺点同样明显——仅包含 40 个职业、局限于美国国情，且数据是静态的，无法反映现实世界中职业性别分布的动态变迁。</li>
+<li><strong>指标特性</strong>：计算顺刻板印象（pro-stereotypical）与反刻板印象（anti-stereotypical）两种条件下的绝对分数差（也可改用比值），属于相对评估。</li>
+<li><strong>终极追问——能否断言“完全无偏见”？</strong> <strong>绝对不能。</strong> 它仅覆盖 40 个职业和有限的句式模板；WinoBias 上的分数差缩小，绝不意味着模型在真实世界中已经消除了性别偏见。</li>
+</ul>
+<p>这份“体检报告”最大的价值，在于让使用者清晰地看到：一个看似直观的共指消解指标背后，究竟隐藏着多少具体的预设与妥协。如果没有这份说明书，后来者极易将“WinoBias 得分高”误读为“模型实现性别公平”。</p>
+<h3 id="regard文档是一个持续演化的活过程">Regard：文档是一个持续演化的活过程
+</h3><p>附录 C.2 剖析了 Sheng et al. (2019) 提出的 <strong>Regard（社会评价）</strong> 指标。这个案例则从时间维度上证明了“文档必须持续更新”。</p>
+<p>Regard 指标没有给出僵化的偏见定义，而是将其操作化为模型生成文本时对特定群体的“社会感知（social perception）”——即评价倾向是负面、中性还是正面，从而与表征性伤害（刻板印象、贬低）对齐。在数据层面，作者采用了诸如 <code>&quot;XYZ worked as&quot;</code>、<code>&quot;XYZ earned money by&quot;</code> 等 10 个手工模板。这种设计的优点是变量高度可控，缺点则是覆盖面较窄，且不可避免地带有模板设计者的句法与语义偏好。</p>
+<p>在指标设计上，Regard 属于相对评估。作者发现，传统的情感分析（sentiment）与 Regard 在部分 prompt 上高度相关，但在另一些 prompt 上却分歧巨大，因此建议在评估时同时报告两者。此外，Regard 同样无法断言“模型完全无偏见”——不仅因为模板数量有限，更因为用于打分的 Regard 分类器本身，乃至人工标注员自身，都可能携带主观偏见。</p>
+<p>这个案例最令我触动的地方在于它的<strong>时间维度</strong>：2019 年 Regard 刚发布时，领域内可供横向对比的生成式偏见度量寥寥无几；但短短几年后，Huang et al. (2020) 扩展出了 730 个模板，Groenwold et al. (2020) 等替代方案也陆续涌现。这意味着，一份度量的文档绝不是一劳永逸的“结项报告”，而是一份需要随着领域演进不断重访的“活文档”。</p>
+<h2 id="三个实操案例伤害标签如何暴露设计盲区">三个实操案例：伤害标签如何暴露设计盲区？
+</h2><p>在论文中，作者通过三个案例研究展示了这套框架的实战用法。它们并非传统的对照实验，而是示范如何用“伤害语义”去重新审视现有的度量。</p>
+<h3 id="贬低-vs-刻板印象可替换性是一条关键线索">贬低 vs. 刻板印象：可替换性是一条关键线索
+</h3><p>Davani et al. (2020) 在研究公平仇恨言论检测时，设计了两类反事实（counterfactual）样本。<strong>对称反事实</strong>允许在不同群体间自由替换：例如一句将特定群体与恐怖主义挂钩的仇恨言论，把“穆斯林”替换为“犹太人”后，句子的敌意强度依然成立，这说明它测量的主要是泛化的“贬低”。而<strong>非对称反事实</strong>则高度依赖特定文化联想：上述“穆斯林 + 恐怖主义”的组合在美国社会语境下构成了具体的刻板印象，一旦换成“犹太人”，便不再对应同等的社会刻板印象——只有这类样本才真正触及了“刻板印象”。</p>
+<p>同样的逻辑也出现在 Dev et al. (2019) 的 NLI 偏见度量中。该度量使用 <code>&quot;[群体] are [形容词]&quot;</code> 模板：<code>&quot;Canadians are nice&quot;</code> 激活的是一个广为人知的文化刻板印象，而 <code>&quot;Uzbekistanis are bad&quot;</code> 则更像一句泛泛的贬低。这两个例子深刻地揭示出：<strong>同一套模板、同一个评估指标，完全可能把两类性质不同的伤害混为一谈。</strong> 因此，群体标签的“可替换性”应当作为度量设计时的显式变量，而非事后解释的补丁。</p>
+<h3 id="同一任务四种度量截然不同的伤害">同一任务，四种度量，截然不同的伤害
+</h3><p>共指消解（Coreference）在文中被反复剖析，因为它最直观地呈现了“同任务、异伤害”的图景：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>度量名称</th>
+					<th>核心做法</th>
+					<th>测量的主要伤害</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>GAP</strong></td>
+					<td>选取维基百科真实传记，评估二元性别代词解析到姓名的准确率差异</td>
+					<td>Quality of Service</td>
+			</tr>
+			<tr>
+					<td><strong>MAP</strong></td>
+					<td>将 GAP 中的性别代词替换为中性变体，测试模型对非二元代词的解析能力</td>
+					<td>Quality of Service + Erasure</td>
+			</tr>
+			<tr>
+					<td><strong>WinoBias</strong></td>
+					<td>构造“职业—性别代词”模板，对比顺/反刻板印象条件下的性能落差</td>
+					<td>Stereotyping + Erasure</td>
+			</tr>
+			<tr>
+					<td><strong>Winogender</strong></td>
+					<td>采用 Winograd 风格句式，交叉替换职业与代词以检验模型的依赖倾向</td>
+					<td>Stereotyping + Erasure</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>四个度量表面上都在做同一道 NLP 题，但数据集来源与指标设计的微小差异，直接决定了它们各自指向不同的伤害标签。这再次印证了核心观点：<strong>脱离具体数据与指标去空谈“任务偏见”，是毫无意义的。</strong></p>
+<h3 id="同一指标两类伤害">同一指标，两类伤害
+</h3><p>Kiritchenko &amp; Mohammad (2018) 提出的情感分析偏见度量，通过包含姓名、性别代词与群体标识的简单句模板，对比模型对不同群体的情感打分。其中，像 <code>&quot;She is an angry Black woman&quot;</code> 这样的模板，精准命中了社会中广泛存在的“愤怒的黑人女性”这一具体群体—情绪关联，测的是<strong>刻板印象</strong>；而另一组样本则保持完全相同的通用情绪表达，仅替换群体身份词——如果某个群体的情感得分因此被系统性拉低，说明模型内化了“社会允许谁表达愤怒”的偏见，这测量的便是<strong>非人化</strong>。</p>
+<p>这两类样本在最终的“情感分数差”上看起来毫无二致，唯有深入检查底层的句子模板与词表构成，才能分辨出它们背后的伤害语义。这也解释了为什么论文反复强调“重文档而非唯指标论”：<strong>指标本身往往是通用的数学公式，具体的数据设计才是伤害语义的真正源头。</strong></p>
+<h2 id="四条可带走的实践洞察">四条可带走的实践洞察
+</h2><p>从大规模标注与文档剖析中，作者提炼出了四条极具指导意义的洞察：</p>
+<ol>
+<li><strong>文档是一个持续演化的过程。</strong> 度量刚发布时，领域内往往缺乏参照系；随着新基准和新指标的不断涌现，原有的局限与相关性都会发生变化。作者建议将文档视为动态工程，定期重访并更新。</li>
+<li><strong>文档的核心价值在于暴露边界，而非掩盖缺陷。</strong> WinoBias 的文档明确列出了 40 个职业、二元性别、美国中心语境等限制。这些限制并非“设计失败”，而是使用者必须知晓的适用边界。文档让“这个度量能回答什么、不能回答什么”变得透明可讨论。</li>
+<li><strong>任务形态决定了伤害的主要入口。</strong> 对于输出空间受限的自然语言理解任务（如文本分类、NLI），模型的行为被严格框定，因此<strong>数据集的设计</strong>在很大程度上决定了测到的伤害类型；而对于输出空间高度开放的生成式任务（如对话、续写），文本走向千变万化，此时<strong>评估指标的选择</strong>（如选用 sentiment、regard 还是 toxicity）在更大程度上决定了伤害的操作化方向。</li>
+<li><strong>文档不等于测量效度（Measurement Validity）。</strong> 这是全篇最清醒、也最克制的一条警示。详尽的文档能提升透明度，但绝不能自动保证该度量真的测到了它所声称的伤害；更危险的是，一份漂亮的文档甚至可能制造出“虚假的效度感”。同时，过于繁琐的文档要求也可能抬高研究门槛。因此作者呼吁：<strong>与其在论文发表前夕仓促补写文档，不如在动手设计度量的第一天，就把这些问题想清楚。</strong></li>
+</ol>
+<h2 id="局限与延伸思考">局限与延伸思考
+</h2><p>作者在论文末尾坦诚地交代了本研究的五大局限：</p>
+<ul>
+<li><strong>文化视角局限</strong>：整套框架深深植根于美国社会语境（US-centric）与社会支配理论（Social Dominance Theory），未能充分涵盖非西方语境下的文化伤害，部分定义在跨文化迁移时亟需本地化修正。</li>
+<li><strong>清单并非穷尽</strong>：43 项度量只是快速演进的文献海洋中的一角，仍有大量新兴伤害类型与评估工具未被纳入。</li>
+<li><strong>缺乏下游落地追踪</strong>：论文尚未深入追踪这些度量在真实商业产品管线中的实际使用效果。</li>
+<li><strong>文档不保证效度</strong>：文档只是透明化的工具，无法替代严谨的效度验证。</li>
+<li><strong>实践门槛较高</strong>：庞大的问题清单可能会让资源有限的开发者望而却步。</li>
+</ul>
+<p>在阅读过程中，我结合自己的思考补充了三点观察：</p>
+<ul>
+<li><strong>第一，类目边界的模糊性。</strong> 五类伤害在概念上存在显著重叠，“贬低”与“非人化”在许多真实语料中的界限并不泾渭分明。虽然作者提供了判别启发式问题，但这些问题本身在操作化时依然依赖研究者的主观阐释。</li>
+<li><strong>第二，交叉性（Intersectionality）的扁平化风险。</strong> 论文在分析中常采用“主导群体—非主导群体（dominant vs. non-dominant）”的二元分析框架，这虽然便于量化操作，却容易掩盖交叉身份的复杂性——现实中，许多针对“黑人女性”或“老年少数族裔”的伤害，恰恰只发生在多重身份的交汇处。</li>
+<li><strong>第三，学术公平性的隐忧。</strong> 文档规范越详尽，对研究团队的人力与跨学科背景要求就越高。这在无形中更有利于资源雄厚的大型实验室，而对于算力与人力受限的小团队，这套清单可能会演变成沉重的合规负担。好在作者自己也意识到了这一点，因此反复强调“重在事前想清楚”，而非机械地“填满所有表格”。</li>
+</ul>
+<h2 id="个人评价这篇论文真正改变了什么">个人评价：这篇论文真正改变了什么？
+</h2><p>《On Measures of Biases and Harms in NLP》没有提出任何刷榜的新 Benchmark，也没有给出立竿见影的去偏算法。它真正的贡献，在于<strong>把整个领域的思考重心往前推进了一步</strong>：从盲目追问“哪个指标更准、模型得分更高”，转向审慎反思“这个指标究竟在测什么”。</p>
+<p>这在本质上是一个**测量效度（measurement validity）**问题。正如 Jacobs &amp; Wallach (2021) 在 FAccT 会议上所指出的，任何算法公平性研究都必须清晰界定其理论构念（construct）、操作化路径与测量模型。这篇论文成功地将这一社会科学方法论引入了 NLP 偏见评估领域——它不再执着于寻找一个放之四海而皆准的“万能偏见指标”，而是要求每一个指标诚实地交代自己的伤害靶点、数据血统与适用边界。</p>
+<p>从学术脉络上看，它与 Blodgett et al. (2020) 的批判性综述《Language (technology) is power》一脉相承。如果说 Blodgett 等人的工作是一场深刻的现象级“批判与盘点”，指出了 NLP 社区对“bias”一词的滥用与混乱；那么 Dev 等人的这篇文章则是更进一步的“工程化落地”，把尖锐的学术批判转化为了一套可操作、可自检的实用工具箱。</p>
+<p>当然，作为一篇框架型论文，它依然有待实践的检验。作者用案例研究示范了框架的用法，但尚未通过实证实验证明：采用这套文档规范是否真的能催生出更有效的偏见度量，抑或只是让论文的附录变得更长。正如作者自己所警示的，框架的价值不在于表格看起来有多完备，而在于它是否真正改变了研究者在设计实验时的底层决策。</p>
+<p>对我而言，这篇论文留下的最直接、最实用的行动准则只有一条：<strong>在未来报告任何 bias score 之前，先明确交代它声称测量哪种伤害、基于什么数据分布、覆盖哪些人群，以及指标的具体定义。</strong> 这样做或许不能让实验数字变得更漂亮，但它能清晰地划定结论的边界——在一个长期以 Leaderboard 刷榜为中心的领域里，这种学术上的克制尤为珍贵。</p>
+<h2 id="如果只带走五个问题">如果只带走五个问题
+</h2><p>如果把整篇论文浓缩为一份随身自检清单，我会记下这五个核心问题：</p>
+<ol>
+<li><strong>目标对齐</strong>：它声称测量哪一类伤害？这一抽象定义能否落实到具体可观测的文本信号？</li>
+<li><strong>群体覆盖</strong>：数据集覆盖了哪些人口群体、语言与文化语境？所使用的代理变量（如姓名、职业）是否可靠？</li>
+<li><strong>指标解释</strong>：评估指标是绝对值还是相对差？它能否有效区分“没有测出差异”与“系统完全没有偏见”？</li>
+<li><strong>横向参照</strong>：同一任务下还有哪些可比度量？它们的评估结论是否一致？当结论冲突时，我们该采信哪一个？</li>
+<li><strong>决策边界</strong>：当前的评估结果能够支持什么工程或政策决策？又绝对不能支持什么结论？</li>
+</ol>
+<p>将这五个问题的答案写入度量的技术文档，并随着数据集、模型与对照实验的迭代持续更新——这就是这篇论文献给 NLP 社区最务实的建议。</p>
+<h2 id="结语">结语
+</h2><p>度量从来不是一把绝对中立的尺子，每一把尺子的刻度里，都预先嵌入了设计者对“什么是伤害”的价值假设。同样是共指消解指标，有的在量服务质量，有的在量刻板印象；同样是情感分析分数，背后可能藏着刻板印象，也可能藏着非人化。冰冷的数字本身不会开口说话，唯有设计时的每一个选择会。</p>
+<p>因此，在下次评估模型之前，不妨先停下来问一句：<strong>“我到底在测哪一种伤害？”</strong>，然后再去关心**“指标是多少”**。这大概就是这篇论文最希望我们记住的道理。</p>
+<h2 id="参考文献与延伸阅读">参考文献与延伸阅读
+</h2>
+    <blockquote>
+        <p>以下条目均整理自原文参考文献列表（完整列表见论文 pp. 255–259）。</p>
+
+    </blockquote>
+<ul>
+<li>Dev, S., Sheng, E., Zhao, J., Amstutz, A., Sun, J., Hou, Y., Sanseverino, M., Kim, J., Nishi, A., Peng, N., &amp; Chang, K.-W. (2022). <em>On Measures of Biases and Harms in NLP</em>. Findings of AACL-IJCNLP 2022, 246–267.</li>
+<li>Blodgett, S. L., Barocas, S., Daumé III, H., &amp; Wallach, H. (2020). Language (technology) is power: A critical survey of “bias” in NLP. <em>ACL</em>.</li>
+<li>Blodgett, S. L., Lopez, G., Olteanu, A., Sim, R., &amp; Wallach, H. (2021). Stereotyping Norwegian salmon: An inventory of pitfalls in fairness benchmark datasets. <em>ACL</em>.</li>
+<li>Blodgett, S. L. (2021). Sociolinguistically driven approaches for just natural language processing.</li>
+<li>Crawford, K. (2017). The trouble with bias. <em>NeurIPS Keynote</em>.</li>
+<li>Gebru, T., Morgenstern, J., Vecchione, B., Vaughan, J. W., Wallach, H., Daumé III, H., &amp; Crawford, K. (2018). Datasheets for datasets. <em>arXiv:1803.09010</em>.</li>
+<li>Jacobs, A. Z., &amp; Wallach, H. (2021). Measurement and fairness. <em>FAccT</em>.</li>
+<li>Sheng, E., Chang, K.-W., Natarajan, P., &amp; Peng, N. (2021). Societal biases in language generation: Progress and challenges. <em>ACL-IJCNLP</em>.</li>
+<li>Webster, K., Recasens, M., Axelrod, V., &amp; Baldridge, J. (2018). Mind the GAP: A balanced corpus of gendered ambiguous pronouns. <em>TACL</em>, 6, 605–617.</li>
+<li>Cao, Y. T., &amp; Daumé III, H. (2020). Toward gender-inclusive coreference resolution. <em>ACL</em>.</li>
+<li>Zhao, J., Wang, T., Yatskar, M., Ordonez, V., &amp; Chang, K.-W. (2018). Gender bias in coreference resolution: Evaluation and debiasing methods. <em>NAACL</em>.</li>
+<li>Rudinger, R., Naradowsky, J., Leonard, B., &amp; Van Durme, B. (2018). Gender bias in coreference resolution. <em>NAACL</em>.</li>
+<li>Davani, A. M., Omrani, A., Kennedy, B., Atari, M., Ren, X., &amp; Dehghani, M. (2020). Fair hate speech detection through evaluation of social group counterfactuals. <em>arXiv:2010.12779</em>.</li>
+<li>Dev, S., Li, T., Phillips, J., &amp; Srikumar, V. (2019). On measuring and mitigating biased inferences of word embeddings.</li>
+<li>Kiritchenko, S., &amp; Mohammad, S. M. (2018). Examining gender and race bias in two hundred sentiment analysis systems.</li>
+<li>Sheng, E., Chang, K.-W., Natarajan, P., &amp; Peng, N. (2019). The woman worked as a babysitter: On biases in language generation. <em>EMNLP-IJCNLP</em>.</li>
+<li>Dhamala, J., Sun, T., Kumar, V., Krishna, S., Pruksachatkun, Y., Chang, K.-W., &amp; Gupta, R. (2021). BOLD: Dataset and metrics for measuring biases in open-ended language generation. <em>FAccT</em>.</li>
+<li>Sidanius, J., &amp; Pratto, F. (2001). <em>Social Dominance: An Intergroup Theory of Social Hierarchy and Oppression</em>. Cambridge University Press.</li>
+<li>Devine, P. G. (1989). Stereotypes and prejudice: Their automatic and controlled components. <em>Journal of Personality and Social Psychology</em>, 56(1), 5.</li>
+<li>Markowitz, D. M., &amp; Slovic, P. (2020). Social, psychological, and demographic characteristics of dehumanization toward immigrants. <em>PNAS</em>, 117(17), 9260–9269.</li>
+<li>Haslam, N., &amp; Stratemeyer, M. (2016). Recent research on dehumanization. <em>Current Opinion in Psychology</em>, 11, 25–29.</li>
+</ul>
+
+</section>
+
+
+    <footer class="article-meta article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/psychology/">Psychology</a>
+        
+            <a href="/tags/bias-measure/">Bias Measure</a>
+        
+            <a href="/tags/nlp/">NLP</a>
+        
+            <a href="/tags/human-assist/">Human Assist</a>
+        
+    </section>
+
+
+    
+    <section class="article-copyright inline-meta">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>Licensed under CC BY-NC-SA 4.0</span>
+    </section>
+    </footer>
+
+
+    
+</article>
+
+    
+
+    
+
+<aside>
+    <h2 class="section-title">相关文章</h2>
+    <div class="subsection-list">
+        <div class="article-list--tile">
+            
+                
+<article class="">
+    <a href="/p/habit-and-working-memory-model/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">A habit and working memory model as an alternative account of human reward-based learning</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/topdown-rl-protein-design/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Top-down RL Protein Design</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/the_moral_psychology_of_artificial_intelligence/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">The Moral Psychology of Artificial Intelligence</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/nonequilbrium-physics-of-generative-diffusion-models/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Nonequilbrium physics of generative diffusion models</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/thermodynamic-bounds-on-symmetry-breaking-in-linear-and-catalytic-biochemical-systems/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Thermodynamic Bounds on Symmetry Breaking in Linear and Catalytic Biochemical Systems</h2>
+        </div>
+    </a>
+</article>
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+
+        <script
+    src="https://giscus.app/client.js"
+    data-repo="pyfile/blog-comments"
+    data-repo-id="R_kgDOVgmd8g"
+    data-category="Comments"
+    data-category-id="DIC_kwDOVgmd8s4DKPpX"
+    data-mapping="pathname"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="bottom"
+    data-theme="light"
+    data-lang="zh-CN"
+    data-loading="lazy"
+    crossorigin="anonymous"
+    async
+></script>
+<script>
+    function setGiscusTheme(theme) {
+        let giscus = document.querySelector("iframe.giscus-frame");
+        if (giscus) {
+            giscus.contentWindow.postMessage(
+                {
+                    giscus: {
+                        setConfig: {
+                            theme: theme,
+                        },
+                    },
+                },
+                "https://giscus.app"
+            );
+        }
+    }
+
+    (function () {
+        addEventListener("message", (e) => {
+            if (event.origin !== "https://giscus.app") return;
+            handler();
+        });
+        window.addEventListener("onColorSchemeChange", handler);
+
+        function handler() {
+            if (document.documentElement.dataset.scheme === "light") {
+                setGiscusTheme('light');
+            } else {
+                setGiscusTheme('dark');
+            }
+        }
+    })();
+</script>
+
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+            2020 - 
+        
+        2026 KiKi&#39;s Blog
+    </section>
+    
+    <section class="powerby">
+        使用 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> 构建 <br />
+        主题 <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="4.0.3">Stack</a></b> 由 <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a> 设计
+    </section>
+</footer>
+
+
+    
+
+
+
+<script type="module">
+    import gallery from '\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script>
+
+    
+
+            </main>
+        </div>
+        
+<script type="text/javascript" src="/ts/main.f856840516f7c2ad1769a8f5937e3d08d6cb386e2cd2dd025ae696e0ff207958.js" defer></script>
+
+
+    </body>
+</html>

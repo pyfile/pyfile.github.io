@@ -5,11 +5,29 @@
         <description>Recent content in Tags on KiKi&#39;s Blog</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-CN</language>
-        <lastBuildDate>Tue, 01 Dec 2026 21:06:28 +0800</lastBuildDate><atom:link href="https://pyfile.github.io/tags/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Tue, 01 Dec 2026 22:27:01 +0800</lastBuildDate><atom:link href="https://pyfile.github.io/tags/index.xml" rel="self" type="application/rss+xml" /><item>
+            <title>Bias Measure</title>
+            <link>https://pyfile.github.io/tags/bias-measure/</link>
+            <pubDate>Tue, 01 Dec 2026 22:27:01 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/bias-measure/</guid>
+            <description></description>
+        </item><item>
             <title>Human Assist</title>
             <link>https://pyfile.github.io/tags/human-assist/</link>
-            <pubDate>Tue, 01 Dec 2026 21:06:28 +0800</pubDate>
+            <pubDate>Tue, 01 Dec 2026 22:27:01 +0800</pubDate>
             <guid>https://pyfile.github.io/tags/human-assist/</guid>
+            <description></description>
+        </item><item>
+            <title>NLP</title>
+            <link>https://pyfile.github.io/tags/nlp/</link>
+            <pubDate>Tue, 01 Dec 2026 22:27:01 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/nlp/</guid>
+            <description></description>
+        </item><item>
+            <title>Psychology</title>
+            <link>https://pyfile.github.io/tags/psychology/</link>
+            <pubDate>Tue, 01 Dec 2026 22:27:01 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/psychology/</guid>
             <description></description>
         </item><item>
             <title>Human Behaviour</title>
@@ -22,12 +40,6 @@
             <link>https://pyfile.github.io/tags/human-learning/</link>
             <pubDate>Tue, 01 Dec 2026 21:06:28 +0800</pubDate>
             <guid>https://pyfile.github.io/tags/human-learning/</guid>
-            <description></description>
-        </item><item>
-            <title>Psychology</title>
-            <link>https://pyfile.github.io/tags/psychology/</link>
-            <pubDate>Tue, 01 Dec 2026 21:06:28 +0800</pubDate>
-            <guid>https://pyfile.github.io/tags/psychology/</guid>
             <description></description>
         </item><item>
             <title>MCTS</title>

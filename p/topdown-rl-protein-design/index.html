@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="Paper Reading">
+<title>Top-down RL Protein Design</title>
+
+
+<link rel="canonical" href="https://pyfile.github.io/p/topdown-rl-protein-design/">
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&family=Noto+Sans+SC:wght@300;400;700&family=Noto+Serif+SC:wght@300;400;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Source+Sans+Pro&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/scss/style.min.b65d9edd8c4859e181233434b264d13201d158354fd2c046c9b8ad6377922079.css"><meta property='og:title' content="Top-down RL Protein Design">
+<meta property='og:description' content="Paper Reading">
+<meta property='og:url' content='https://pyfile.github.io/p/topdown-rl-protein-design/'>
+<meta property='og:site_name' content='KiKi&#39;s Blog'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='MCTS' /><meta property='article:tag' content='protein structure design' /><meta property='article:tag' content='top-down' /><meta property='article:tag' content='Human Assist' /><meta property='article:published_time' content='2026-12-01T17:40:39&#43;08:00'/><meta property='article:modified_time' content='2026-12-01T17:40:39&#43;08:00'/>
+<meta name="twitter:title" content="Top-down RL Protein Design">
+<meta name="twitter:description" content="Paper Reading">
+    <link rel="shortcut icon" href="/R-C.ico" />
+<style>
+    ::selection {
+    color: #fff;
+    background: #557697;
+}
+</style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-gb-web@latest/lxgwwenkaigb-regular/result.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-gb-web@latest/lxgwwenkaimonogb-regular/result.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/lxgwwenkaigbscreen/result.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/lxgwwenkaimonogbscreen/result.css" />
+<style>
+	:root {
+	  --sys-font-family: "LXGW WenKai GB", -apple-system, BlinkMacSystemFont, "Segoe UI", "Droid Sans", "Helvetica Neue";
+	  --zh-font-family: "LXGW WenKai GB", "PingFang SC", "Hiragino Sans GB", "Droid Sans Fallback", "Open Sans", "Noto Sans SC", "Noto Color Emoji", "Microsoft YaHei";
+	  --base-font-family: "LXGW WenKai GB", "Open Sans", "Noto Sans SC", "Noto Color Emoji";
+	  --code-font-family: "LXGW WenKai Mono GB", "Cascadia Code", "Source Sans Pro", Menlo, Monaco, Consolas, "Courier New", monospace;
+	  --article-font-family: "LXGW WenKai GB", "PingFang SC", "Hiragino Sans GB", "Droid Sans Fallback", "Open Sans", "Noto Sans SC", "Noto Color Emoji", "Microsoft YaHei";
+	}
+</style><script>
+    window.MathJax = {
+        tex: {
+            displayMath: [["\\[", "\\]"], ["$$", "$$"]],
+            inlineMath: [["\\(", "\\)"]]
+        }
+    };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net.cn/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        <figure class="site-avatar">
+                <a href="/">
+                    <img src="/img/avatar.png" 
+                        width="157"
+                        height="150"
+                        class="site-logo"
+                        loading="lazy"
+                        alt="Avatar">
+                </a>
+                
+            </figure>
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">KiKi&#39;s Blog</a></h1>
+            <h2 class="site-description">MD means More is Different</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='https://github.com/pyfile'
+                        
+                        title="GitHub"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <polyline points="5 12 3 12 12 3 21 12 19 12" />
+  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+</svg>
+
+
+
+                
+                <span>主页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/%E5%85%B3%E4%BA%8E/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="7" r="4" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg>
+
+
+
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/archives/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>Archives</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/search/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+                
+                <span>Search</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/links/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+                
+                <span>Links</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+                    <li id="i18n-switch">  
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 5h7" />
+  <path d="M9 3v2c0 4.418 -2.239 8 -5 8" />
+  <path d="M5 9c-.003 2.144 2.952 3.908 6.7 4" />
+  <path d="M12 20l4 -9l4 9" />
+  <path d="M19.1 18h-6.2" />
+</svg>
+
+
+
+                        <select name="language" title="language" onchange="window.location.href = this.selectedOptions[0].value">
+                            
+                                
+                                
+                                    
+                                
+                                <option value="/en/" >English</option>
+                            
+                                
+                                
+                                    
+                                        
+                                    
+                                
+                                <option value="/p/topdown-rl-protein-design/" selected>中文</option>
+                            
+                                
+                                
+                                    
+                                
+                                <option value="/ar/" >عربي</option>
+                            
+                        </select>
+                    </li>
+                
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">目录</h2>
+        
+        <div class="widget--toc">
+            <nav class="toc-nav" id="TableOfContents">
+                
+  <ol>
+    <li><a href="#一句话总结">一句话总结</a></li>
+    <li><a href="#1-问题bottom-up-的三条硬约束">1. 问题：bottom-up 的三条硬约束</a></li>
+    <li><a href="#2-核心转向把优化目标搬到整体">2. 核心转向：把优化目标搬到整体</a></li>
+    <li><a href="#3-方法拆解">3. 方法拆解</a>
+      <ol>
+        <li><a href="#31-生长语法空间收窄组合依然惊人">3.1 生长语法：空间收窄，组合依然惊人</a></li>
+        <li><a href="#32-过程剪枝尽早止损">3.2 过程剪枝：尽早止损</a></li>
+        <li><a href="#33-终态打分只在整体成形后评价">3.3 终态打分：只在“整体成形后”评价</a></li>
+        <li><a href="#34-五项如何合成一个数阈值本身也是设计参数">3.4 五项如何合成一个数：阈值本身也是设计参数</a></li>
+        <li><a href="#35-回传与收敛打分定义好回传负责找到">3.5 回传与收敛：打分定义“好”，回传负责“找到”</a></li>
+        <li><a href="#36-对称扩展界面是长出来的不是对接出来的">3.6 对称扩展：界面是“长出来的”，不是“对接出来的”</a></li>
+        <li><a href="#37-算力账用算力换设计空间">3.7 算力账：用算力换设计空间</a></li>
+      </ol>
+    </li>
+    <li><a href="#4-它落在结构空间的哪个角落">4. 它落在结构空间的哪个角落</a></li>
+    <li><a href="#5-两个任务">5. 两个任务</a>
+      <ol>
+        <li><a href="#51-任务一圆盘状纳米孔">5.1 任务一：圆盘状纳米孔</a></li>
+        <li><a href="#52-任务二超紧凑迷你二十面体">5.2 任务二：超紧凑迷你二十面体</a></li>
+      </ol>
+    </li>
+    <li><a href="#6-证据链">6. 证据链</a>
+      <ol>
+        <li><a href="#61-生化能表达能成粒还很耐热">6.1 生化：能表达、能成粒、还很耐热</a></li>
+        <li><a href="#62-结构亚纳米级的整体复现">6.2 结构：亚纳米级的整体复现</a></li>
+        <li><a href="#63-稳健性与融合兼容性">6.3 稳健性与融合兼容性</a></li>
+        <li><a href="#64-尺寸如何变成功能1013-nm-的核定位窗口">6.4 尺寸如何变成功能：10–13 nm 的核定位窗口</a></li>
+        <li><a href="#65-两个应用">6.5 两个应用</a></li>
+      </ol>
+    </li>
+    <li><a href="#7-我的几点评述">7. 我的几点评述</a>
+      <ol>
+        <li><a href="#71-一张自己算的转化漏斗">7.1 一张自己算的转化漏斗</a></li>
+        <li><a href="#72-三个值得记住的设计决策">7.2 三个值得记住的设计决策</a></li>
+        <li><a href="#73-三处局限">7.3 三处局限</a></li>
+      </ol>
+    </li>
+    <li><a href="#8-参考">8. 参考</a></li>
+  </ol>
+
+            </nav>
+        </div>
+    </section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            
+            
+            
+            <a href="/categories/paper-reading/" style="background-color: #2a9d8f; color: #fff;">
+                Paper Reading
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/p/topdown-rl-protein-design/">Top-down RL Protein Design</a>
+        </h2>
+    
+        
+        <h3 class="article-subtitle">
+            Paper Reading
+        </h3>
+        
+    </div>
+
+    
+    
+    
+    
+    
+    
+    
+    <footer class="article-meta">
+        
+            <div class="inline-meta">
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                    <time class="article-time--published" datetime='2026-12-01T17:40:39&#43;08:00'>Dec 01, 2026</time>
+                
+
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                    <time class="article-time--reading">
+                        阅读时长: 16 分钟
+                    </time>
+                
+            </div>
+        
+
+        
+
+        
+    </footer>
+    
+</div>
+
+</header>
+
+    
+    <aside class="article-toc">
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span>目录</span>
+                </div>
+            </summary>
+            <nav class="toc-nav">
+                
+  <ol>
+    <li><a href="#一句话总结">一句话总结</a></li>
+    <li><a href="#1-问题bottom-up-的三条硬约束">1. 问题：bottom-up 的三条硬约束</a></li>
+    <li><a href="#2-核心转向把优化目标搬到整体">2. 核心转向：把优化目标搬到整体</a></li>
+    <li><a href="#3-方法拆解">3. 方法拆解</a>
+      <ol>
+        <li><a href="#31-生长语法空间收窄组合依然惊人">3.1 生长语法：空间收窄，组合依然惊人</a></li>
+        <li><a href="#32-过程剪枝尽早止损">3.2 过程剪枝：尽早止损</a></li>
+        <li><a href="#33-终态打分只在整体成形后评价">3.3 终态打分：只在“整体成形后”评价</a></li>
+        <li><a href="#34-五项如何合成一个数阈值本身也是设计参数">3.4 五项如何合成一个数：阈值本身也是设计参数</a></li>
+        <li><a href="#35-回传与收敛打分定义好回传负责找到">3.5 回传与收敛：打分定义“好”，回传负责“找到”</a></li>
+        <li><a href="#36-对称扩展界面是长出来的不是对接出来的">3.6 对称扩展：界面是“长出来的”，不是“对接出来的”</a></li>
+        <li><a href="#37-算力账用算力换设计空间">3.7 算力账：用算力换设计空间</a></li>
+      </ol>
+    </li>
+    <li><a href="#4-它落在结构空间的哪个角落">4. 它落在结构空间的哪个角落</a></li>
+    <li><a href="#5-两个任务">5. 两个任务</a>
+      <ol>
+        <li><a href="#51-任务一圆盘状纳米孔">5.1 任务一：圆盘状纳米孔</a></li>
+        <li><a href="#52-任务二超紧凑迷你二十面体">5.2 任务二：超紧凑迷你二十面体</a></li>
+      </ol>
+    </li>
+    <li><a href="#6-证据链">6. 证据链</a>
+      <ol>
+        <li><a href="#61-生化能表达能成粒还很耐热">6.1 生化：能表达、能成粒、还很耐热</a></li>
+        <li><a href="#62-结构亚纳米级的整体复现">6.2 结构：亚纳米级的整体复现</a></li>
+        <li><a href="#63-稳健性与融合兼容性">6.3 稳健性与融合兼容性</a></li>
+        <li><a href="#64-尺寸如何变成功能1013-nm-的核定位窗口">6.4 尺寸如何变成功能：10–13 nm 的核定位窗口</a></li>
+        <li><a href="#65-两个应用">6.5 两个应用</a></li>
+      </ol>
+    </li>
+    <li><a href="#7-我的几点评述">7. 我的几点评述</a>
+      <ol>
+        <li><a href="#71-一张自己算的转化漏斗">7.1 一张自己算的转化漏斗</a></li>
+        <li><a href="#72-三个值得记住的设计决策">7.2 三个值得记住的设计决策</a></li>
+        <li><a href="#73-三处局限">7.3 三处局限</a></li>
+      </ol>
+    </li>
+    <li><a href="#8-参考">8. 参考</a></li>
+  </ol>
+
+            </nav>
+        </details>
+    </aside>
+    
+
+    <section class="article-content">
+    
+    
+    
+    <blockquote>
+        <p>读书笔记 · Lutz, Wang, Norn <em>et al.</em>, <em>Science</em> <strong>380</strong>, 266–273 (2023) · DOI: 10.1126/science.adf6591 · 补充材料见 <em>Science</em> 官网（Methods 1–15、figs. S1–S29、tables S1–S5）</p>
+
+    </blockquote>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>项目</th>
+					<th>内容</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>单位</td>
+					<td>David Baker 实验室（华盛顿大学）等</td>
+			</tr>
+			<tr>
+					<td>方法</td>
+					<td>蒙特卡洛树搜索（MCTS）+ 对称扩展 + 整链序列重设计</td>
+			</tr>
+			<tr>
+					<td>任务</td>
+					<td>① 双环之间的不规则空隙填充；② 极小、高堆积密度的二十面体笼</td>
+			</tr>
+			<tr>
+					<td>关键结果</td>
+					<td>圆盘状纳米孔 5.13 Å 密度图；迷你笼 2.50 / 2.93 / 3.01 Å 原子结构，全 60 聚体 RMSD 低至 1.39 Å 与 0.96 Å</td>
+			</tr>
+			<tr>
+					<td>代码数据</td>
+					<td>Zenodo 7709840（MCTS 主链生成）、7758067（笼设计流程）</td>
+			</tr>
+	</tbody>
+</table></div>
+<p><em>导读：从头设计多亚基蛋白质组装体时，传统思路是先造出稳固的零件，再想办法拼成整体。这篇工作反其道而行——在主链生长的每一步就盯着整体目标打分，把设计疆界推向了过去难啃的“短序列 + 低孔隙率”区域。</em></p>
+<h2 id="一句话总结">一句话总结
+</h2><p>过去构建蛋白质组装体，往往是先有模块再拼装（bottom-up）；这篇工作把优化对象整体上移，让搜索算法在<strong>主链生长过程中就按整体属性</strong>（对称性、孔隙率、尺寸、末端朝向）打分，从而打开了“短序列 + 低孔隙率”这一此前几乎空白的结构区间。</p>
+<h2 id="1-问题bottom-up-的三条硬约束">1. 问题：bottom-up 的三条硬约束
+</h2><p>多亚基组装体的生物学功能由<strong>整体</strong>决定：病毒衣壳靠整壳几何完成包装与释放，跨膜通道靠整体孔道完成输运，酶复合体靠亚基间的相对排布完成催化。天然界面普遍具备很高的形状互补性，本质上是由于进化筛选的始终是“整体能否完成功能”，而非“单个亚基是否足够稳定”。</p>
+<p>过去十余年，主流的从头设计大多沿袭 bottom-up 层级路线：单体 → 对称寡聚体（几何对接）→ 闭合组装体（四面体、八面体、二十面体）或开放组装体（2D 层、3D 晶体）。这条路线胜在稳妥，每一步都能独立验证——先确认寡聚体能形成，再确认组装体能拼合。</p>
+<p>但它也带来了三条硬约束：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>约束</th>
+					<th>带来的限制</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>依赖既有寡聚体模块</td>
+					<td>组装体性能被模块本身的天花板卡住</td>
+			</tr>
+			<tr>
+					<td>至少一个界面要强到能<strong>独立</strong>稳定环状寡聚体</td>
+					<td>弱界面、协同型界面被排除在设计空间之外</td>
+			</tr>
+			<tr>
+					<td>缺少对整体属性的直接优化手段</td>
+					<td>孔隙率、尺寸、末端朝向只能事后调整</td>
+			</tr>
+	</tbody>
+</table></div>
+<p><img alt="bottom-up 与 top-down 两种策略" class="gallery-image" data-flex-basis="1296px" data-flex-grow="540" height="392" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.1.png" srcset="/figure-9.1_11370650932831657810_hu_dc859053210c31d.png 800w, /figure-9.1_11370650932831657810_hu_5e7a406296141186.png 1600w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.1.png 2118w" width="2118"></p>
+<p><em>原文 Fig. 1A：左为 bottom-up（先搭模块再组装），右为 top-down（先定整体目标再边长边评）。</em></p>
+<h2 id="2-核心转向把优化目标搬到整体">2. 核心转向：把优化目标搬到整体
+</h2><p>作者的思路很直接：既然功能来自整体，那就<strong>先声明整体属性</strong>，再让主链逐步长出来，并在每一步都放在整体结构语境中评估。这背后有一个观念上的松绑——允许牺牲单体稳定性，去换取更强的亚基间相互作用与更优的整体表现。</p>
+<p>实现上分两条腿走：</p>
+<ul>
+<li><strong>生成</strong>：螺旋与 loop 交替延伸，逐步生长出单体并同步生成其对称组装体；</li>
+<li><strong>评价</strong>：过程阶段做几何剪枝（实时、廉价），终态阶段做整体打分并反向回传（稀疏、昂贵，但信息量最大）。</li>
+</ul>
+<p><img alt="方法总览" class="gallery-image" data-flex-basis="562px" data-flex-grow="234" height="903" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.2.png" srcset="/figure-9.2_8802444083519992631_hu_375a25b00fe6a579.png 800w, /figure-9.2_8802444083519992631_hu_2d44f74ba76f1c4a.png 1600w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.2.png 2118w" width="2118"></p>
+<p><em>原文 Fig. 1B：随机放置起始片段 → 交替生长与剪枝 → 终态评估与概率回传；右侧为对称算符生成邻域亚基的过程。</em></p>
+<h2 id="3-方法拆解">3. 方法拆解
+</h2><h3 id="31-生长语法空间收窄组合依然惊人">3.1 生长语法：空间收窄，组合依然惊人
+</h3><p>构建模块只有两类：</p>
+<ul>
+<li><strong>直 α-螺旋</strong>：仅用长度一个参数描述，9–22 残基，共 14 种；</li>
+<li><strong>短 loop</strong>：约 2.6 万条 3–5 残基片段，源自 de novo 四螺旋束设计库，并已按与 PDB 结构的 loop RMSD 过滤；随后用 7 个描述“后续螺旋位姿”的参数（平移 3 + 方向 3 + 相位 1）做 k-means，聚成 <strong>316 个簇</strong>，每簇 5–392 条（均值 81）。</li>
+</ul>
+<p>由此形成的决策树结构很规整：首层 14 个螺旋选项，第二层 732 个分支（316 个 loop 簇 × N/C 两端）；螺旋之后必接 loop，loop 之后必接螺旋。一条约 100 残基的主链大致对应 5 个螺旋加 4 个 loop，组合规模约 $10^{17}$——暴力穷举无望，必须靠学习与反馈引导搜索。</p>
+<p><img alt="搜索树与概率采样" class="gallery-image" data-flex-basis="305px" data-flex-grow="127" height="903" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.20.png" srcset="/figure-9.20_3436631240316823579_hu_ec0c7c5b48d51f9d.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.20.png 1150w" width="1150"></p>
+<p><em>原文 Fig. 1B 局部：节点代表生长状态，边代表“选择哪类螺旋或 loop”，每条边维护选择概率 $P_t$；一棵树的所有解都从同一个初始化点长出来（随机螺旋短柱，或像任务一那样直接给定一段已有结构）。</em></p>
+<h3 id="32-过程剪枝尽早止损">3.2 过程剪枝：尽早止损
+</h3><p>第一道关卡只处理“能提前判断”的硬约束：</p>
+<ul>
+<li><strong>原子冲突</strong>：新原子与已有原子间距须 $&gt;2.85$ Å；对称组装体还要同步检查邻近对称亚基（用变换矩阵生成，只算邻近亚基以兼顾速度）；</li>
+<li><strong>空间边界</strong>：笛卡尔禁区、最大直径，以及用 CAD 定义的体积——将体积切成 1 Å 体素并结合 winding number 建哈希表，判断新原子是否落在容器内只需查表；</li>
+<li><strong>合法步反馈</strong>：一旦通过检查，当前步与<strong>所有前序步</strong>的概率都 $+100$——某一步不仅因自身被选中而获益，也会因“帮后续步骤维持了合法性”得到正向反馈。</li>
+</ul>
+<p>终止条件同样务实：某分支点连续无效尝试超限就停止扩展（初值 4，每多一个螺旋 $+3$，因为越往后合法空间越窄）；另设一个 “no choice” 选项，达到最小螺旋数后允许提前收尾（初值 0.1，每多一个螺旋 $+0.05$）；若收尾时最后一步是 loop 则删掉，避免留下悬空尾巴。</p>
+<p><img alt="过程检查与终态评估" class="gallery-image" data-flex-basis="397px" data-flex-grow="165" height="682" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.3.png" srcset="/figure-9.3_17310394868994791781_hu_e63d7a196d9dd07b.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.3.png 1130w" width="1130"></p>
+<p><em>原文 Fig. 1C：左侧为过程级的并发检查（单体冲突、对称邻接冲突、尺寸上限），右侧为终态的五项打分（核心形成、单体可设计性、螺旋堆积、孔隙率、链间可设计性）。</em></p>
+<h3 id="33-终态打分只在整体成形后评价">3.3 终态打分：只在“整体成形后”评价
+</h3><p>打分项共五个，分属两个层级：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>层级</th>
+					<th>打分项</th>
+					<th>优化目标</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>单体</td>
+					<td>core formation</td>
+					<td>疏水核心是否成形</td>
+			</tr>
+			<tr>
+					<td>单体</td>
+					<td>monomer designability</td>
+					<td>主链能否被设计出序列</td>
+			</tr>
+			<tr>
+					<td>单体</td>
+					<td>helix packing</td>
+					<td>螺旋堆积是否合理（惩罚悬空螺旋）</td>
+			</tr>
+			<tr>
+					<td>组装体</td>
+					<td>porosity</td>
+					<td>孔隙率（致密或多孔双向可调）</td>
+			</tr>
+			<tr>
+					<td>组装体</td>
+					<td>inter-chain designability</td>
+					<td>亚基界面能否被设计</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>此外还有前置门槛（最小螺旋数、最小序列长度）与一条硬要求：<strong>至少一个末端朝外且可触及</strong>，为后续功能融合留出位点。孔隙率一项要求表面闭合，而表面闭合自然要求邻接亚基真正发生接触，等于在间接筛选界面。</p>
+<p>最关键的逻辑在于<strong>打分时机</strong>：所有评价都在完整组装体生成后才发生，这正是“委屈单体、成全整体”得以成立的结构前提。</p>
+<h3 id="34-五项如何合成一个数阈值本身也是设计参数">3.4 五项如何合成一个数：阈值本身也是设计参数
+</h3><p>每个分项先经过一个 sigmoid 函数：</p>
+$$y=\frac{m}{1+e^{-10a\,(\mathrm{score}-b)}}$$<p>其中 $b$ 是“及格线”（达到 $b$ 时输出恰为 $m/2$），$a$ 是斜率，$m$ 是该项的贡献上限。表 S1 给出了一整套参数：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>打分项</th>
+					<th>$m$</th>
+					<th>$a$</th>
+					<th>$b$</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>core formation</td>
+					<td>100</td>
+					<td>3</td>
+					<td>0.25</td>
+			</tr>
+			<tr>
+					<td>monomer designability</td>
+					<td>10</td>
+					<td>3</td>
+					<td>0.9</td>
+			</tr>
+			<tr>
+					<td>helix packing</td>
+					<td>1.1</td>
+					<td>0.5</td>
+					<td>2.1</td>
+			</tr>
+			<tr>
+					<td>porosity</td>
+					<td>100</td>
+					<td>1.8</td>
+					<td>0.61</td>
+			</tr>
+			<tr>
+					<td>interface designability</td>
+					<td>2</td>
+					<td>0.03</td>
+					<td>20</td>
+			</tr>
+			<tr>
+					<td>final（末级）</td>
+					<td>1</td>
+					<td>0.003</td>
+					<td>200</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>五项<strong>连乘</strong>、再乘 0.05，最后过一级 sigmoid 压到 $0$–$1$，乘 5000 作为回传概率增量。连乘意味着明显的短板效应：任何一项过低都会把总分拽下来。容易被忽略的一点是：<strong>这些及格线和斜率本身就是可调的设计参数</strong>，换一套阈值，搜索就会偏向另一类结构——后面“高孔隙率笼只需把 porosity 的 sigmoid 方向反过来”正是这一点的直接体现。</p>
+<h3 id="35-回传与收敛打分定义好回传负责找到">3.5 回传与收敛：打分定义“好”，回传负责“找到”
+</h3><p>一条路径评估完成后，分数沿路径反向传播，逐级调整沿途各分支点的选择概率。补充材料里有一个初始化细节值得单独留意：loop 的初始权重设为 10，螺旋则按长度归一化，使两端总权重相等。如果不这么做，由于螺旋选项少、被加权得快，螺旋的多样性会迅速塌缩。</p>
+<p>补充材料 fig. S1 给出的收敛证据（100 棵独立树、500 步滚动平均）显示：随着迭代推进，序列长度、单体分数与组装体分数同步上升。</p>
+<h3 id="36-对称扩展界面是长出来的不是对接出来的">3.6 对称扩展：界面是“长出来的”，不是“对接出来的”
+</h3><p>每一步都会对生长中的亚基套用对称变换矩阵，实时生成全部对称邻居——60 聚体用 <strong>59 个</strong>矩阵。这些邻居直接参与同一轮冲突检查，也就是说，亚基界面在<strong>主链生长过程中</strong>就被塑造，而不是先造好单体再硬对接。这一点是 top-down 与 bottom-up 最本质的区别。</p>
+<p>已验证的对称性覆盖 $C_5$–$C_{12}$、四面体、八面体、二十面体，以及高达 <strong>240 亚基</strong>的准对称二十面体。</p>
+<p><img alt="对称与几何约束库" class="gallery-image" data-flex-basis="254px" data-flex-grow="105" height="1227" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.4.png" srcset="/figure-9.4_8809380074650017949_hu_ce8587530755ded6.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.4.png 1299w" width="1299"></p>
+<p><em>补充材料 fig. S3：上排为 $C_5$–$C_{12}$ 环状对称，下排为四面体、八面体与二十面体；深灰叠加的是 AlphaFold 对单体的预测，用来确认主链自身能否折成设计构象。</em></p>
+<p>约束库的用法很“模块化”：环状对称用 CAD 圆柱体积限制（不启用 porosity 项）；笼状对称用内外半径边界（五项全开）；需要高孔隙率就把 porosity 的 sigmoid 反向；需要更大尺寸就放宽半径与序列长度上限。标准流程是每棵初始化树跑 10 000 次迭代，代表性命中再用 ProteinMPNN 设计序列、AlphaFold 复核单体折叠。</p>
+<h3 id="37-算力账用算力换设计空间">3.7 算力账：用算力换设计空间
+</h3><div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>指标</th>
+					<th>数值</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>单次迭代</td>
+					<td>约 0.045 s</td>
+			</tr>
+			<tr>
+					<td>单棵树 10 000 步</td>
+					<td>约 7.5 min</td>
+			</tr>
+			<tr>
+					<td>二十面体主链库</td>
+					<td>约 $10^6$ 条，累计约 150 万 CPU 小时</td>
+			</tr>
+			<tr>
+					<td>单树命中率</td>
+					<td>平均不足 1 条过阈值解</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>为防止过早收敛，单步最大概率设了上限：起点 0.4，每下一层 $+0.025$，封顶 0.6。整套流程能跑通，靠的是“多树广撒网”，而不是“死磕单棵树”。</p>
+<h2 id="4-它落在结构空间的哪个角落">4. 它落在结构空间的哪个角落
+</h2><p>把设计结果放回“序列长度 — 孔隙率”二维空间，三类点的分布泾渭分明：</p>
+<ul>
+<li><strong>天然衣壳</strong>（绿）：截至 2022-08-01 收录于 PDB 的全部二十面体同源六十聚体，剔除非天然与部分结构后剩 <strong>240</strong> 个；</li>
+<li><strong>de novo bottom-up</strong>（红）：IPD 数据库里仅有 <strong>3</strong> 个，普遍偏高孔隙率；</li>
+<li><strong>本文 top-down</strong>（蓝）：送样设计中随机抽取 <strong>25</strong> 个。</li>
+</ul>
+<p>本文设计的蓝色点云落在左下角——<strong>短序列 + 低孔隙率</strong>，这正是此前从头设计极少触及的区域。</p>
+<p><img alt="三类二十面体的结构空间分布" class="gallery-image" data-flex-basis="367px" data-flex-grow="153" height="632" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.5.png" srcset="/figure-9.5_9794915377271853137_hu_b1b690cd9ac2c85f.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.5.png 968w" width="968"></p>
+<p><em>原文 Fig. 1D：孔隙率由原点发射 10 000 条随机射线，统计“整条射线不进入任何原子 0.5 Å 范围内”的比例得到；作者用 $10^5$ 条射线做过对照，误差 $&lt;5\%$。</em></p>
+<h2 id="5-两个任务">5. 两个任务
+</h2><h3 id="51-任务一圆盘状纳米孔">5.1 任务一：圆盘状纳米孔
+</h3><p>问题是<strong>高约束空间填充</strong>：在两个已有的 C6 环之间填满形状不规则的空隙，同时保留中央孔道。外环选用参数化的环状重复蛋白，内环采用对称 hallucination 得到的环状结构。</p>
+<p>约束写得很紧：内外环所有主链原子均参与 $x/y$ 方向限制，$z$ 方向再叠一个锥形边界；螺旋长度 7–25 残基、至少 3 个、不设上限（因为可用空间本身已经极小）。打分函数被极度简化成<strong>只剩“序列长度”一项</strong>，引导搜索一心扑在“往空隙里尽量多塞残基”上。</p>
+<p>具体做法是固定外环，在旋转与轴向平移上扫描 2000 种内环位姿，每种位姿跑一棵 C6 树，从外环六个 N 端同步向外生长；每棵树最多取 5 条最长解，并要求新生 N 端距内环 C 端 $&lt;20$ Å，便于后续用 protein inpainting 连成单链。</p>
+<p><img alt="双环同轴排布与间隙填充" class="gallery-image" data-flex-basis="295px" data-flex-grow="123" height="965" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.6.png" srcset="/figure-9.6_1519243258729151405_hu_27afab305ec72438.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.6.png 1190w" width="1190"></p>
+<p><em>原文 Fig. 2A：外环与内环同轴定位后，用 sym-MCTS 把不规则空隙填满，最终留下中央窄孔。</em></p>
+<p>结果：经 ProteinMPNN 设计与 AlphaFold 筛选后送测 32 个，28 个可溶纯化，11 个在负染电镜下呈现预期尺寸与形貌；RNR_C6_1、RNR_C6_2 的负染三维重构与模型吻合，RNR_C6_3 则拿到了 <strong>5.13 Å</strong> 冷冻电镜密度图（C6 对称、19 418 颗粒、EMD-29939）。整体形态是“中央窄孔 + 外周致密”的圆盘，作者指出这类构型在既往设计蛋白与天然蛋白中都尚未见过。</p>
+<p><img alt="圆盘纳米孔的 5.13 Å 密度图" class="gallery-image" data-flex-basis="861px" data-flex-grow="358" height="600" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.21.png" srcset="/figure-9.21_11851155779479414798_hu_61c2895209328b3a.png 800w, /figure-9.21_11851155779479414798_hu_603cc3d5fe3dca97.png 1600w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.21.png 2153w" width="2153"></p>
+<p><em>原文 Fig. 2C：RNR_C6_3 的密度图俯视、仰视、侧视；螺旋清晰落在密度轮廓里。</em></p>
+<h3 id="52-任务二超紧凑迷你二十面体">5.2 任务二：超紧凑迷你二十面体
+</h3><p>第二个任务更加极端：极小尺寸、极高堆积密度，且至少一个末端朝外。用 59 个变换矩阵实时计算 60 亚基邻域；起始片段随机放置在半径 60 Å 的球内；每棵树先跑 500 次试探确认起点值得深挖，再正式跑 10 000 次迭代。</p>
+<p>硬约束几乎把“紧凑”写死了：螺旋 9–22 残基、螺旋总数 3–7、序列长度 50–80 残基、最大径向距离 75 Å；输出还需跨过五项分数阈值（core $\ge 0.2$、helix packing $&gt; 2.0$、monomer designability $\ge 0.9$、porosity $\ge 0.45$、interface designability $&gt; 17$），每次运行至多输出 5 条。结果是这批二十面体的主链比此前报道的都要短，孔隙率却与天然致密衣壳相当。</p>
+<p>序列设计环节与 bottom-up 有本质差别：主链是全新长出来的，<strong>整条序列都必须重设计</strong>，主链构象也要同步松弛。四步流水线如下：</p>
+<ol>
+<li>深度网络 <strong>ProteinBiRNN</strong>（卷积 + 双向 RNN + 残基级 attention，输入全部由主链 1D/2D 几何特征导出）预测各位点氨基酸分布；</li>
+<li>用这套先验偏置 Rosetta 序列设计；每条主链生成两套序列谱——单体谱（兼顾自身折叠）与非对称单元谱（兼顾界面相互作用）；</li>
+<li>五维过滤：界面接触分子表面积、形状互补性、结合能、表面疏水性、AlphaFold 一致性；</li>
+<li>Rosetta 对称松弛，协同优化刚体位姿与内部自由度。</li>
+</ol>
+<p>“设计—预测—松弛”循环共跑三轮，每轮把上一轮的 AlphaFold 单体预测映射回组装体继续优化。规模上，这条流水线共处理了 22 万条 MCTS 主链。</p>
+<p><img alt="五阶段设计流水线与阈值" class="gallery-image" data-flex-basis="293px" data-flex-grow="122" height="1061" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.7.png" srcset="/figure-9.7_5816832657585892759_hu_3be490a4892e2407.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.7.png 1299w" width="1299"></p>
+<p><em>补充材料 fig. S9：从主链生成到最终送样表达的五个阶段，每一级都标明了过滤阈值。</em></p>
+<p>筛选分两层，阈值很值得记下来：<strong>单体快筛</strong>（$&lt;2$ min/CPU）要求 Rosetta 每残基分数 $&gt;-2.7$、AlphaFold pLDDT $\ge 80$、单体 RMSD $\le 1.5$ Å，在 8 万条测试集上约 30% 能过关；<strong>强界面判据</strong>是 $\Delta\Delta G &lt; -20$、接触分子表面积 $\mathrm{cms} &gt; 180$、疏水接触 $\mathrm{cms\_apolar} &gt; 120$，且要求至少存在 2 个这样的界面来支撑组装与闭合。算力开销方面，一次对称笼的 Rosetta 设计约需 3.5 CPU 小时，而 ProteinMPNN 在 GPU 上仅需约 5 分钟。</p>
+<p><img alt="神经网络谱与传统 layer design 的对比" class="gallery-image" data-flex-basis="690px" data-flex-grow="287" height="703" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.8.png" srcset="/figure-9.8_14944201491400075224_hu_c51949a2c8ffcbee.png 800w, /figure-9.8_14944201491400075224_hu_7b0729f67ec203be.png 1600w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.8.png 2022w" width="2022"></p>
+<p><em>补充材料 fig. S14：在 2000 条主链上，用神经网络谱偏置设计出的单体，AlphaFold pLDDT 均值达 $79 \pm 10$，传统 layer design 为 $73 \pm 12$；超过 80 的比例分别是 45% 与 30%，而耗时并未增加。</em></p>
+<h2 id="6-证据链">6. 证据链
+</h2><h3 id="61-生化能表达能成粒还很耐热">6.1 生化：能表达、能成粒、还很耐热
+</h3><p>368 个送测设计中有 208 个实现可溶表达；RC_I_1 与 RC_I_2 经负染电镜确认为均一颗粒。尺寸排阻色谱（SEC）呈单峰洗脱于高聚物区，SDS-PAGE 纯度普遍 $&gt;95\%$；圆二色谱（CD）呈典型 α-螺旋特征，表观 $T_m &gt; 65\text{ }^\circ\text{C}$；更硬核的是，<strong>$95\text{ }^\circ\text{C}$ 加热 1 小时后冷却，负染电镜下颗粒形貌依然完好保持</strong>。</p>
+<p><img alt="负染电镜与二维类平均" class="gallery-image" data-flex-basis="516px" data-flex-grow="215" height="685" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.9.png" srcset="/figure-9.9_13788893976452815889_hu_d4153406763d1220.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.9.png 1473w" width="1473"></p>
+<p><em>原文 Fig. 3A–B：nsEM 显微照片与二维类平均，颗粒尺寸均一、形貌清晰。</em></p>
+<p><img alt="尺寸排阻色谱" class="gallery-image" data-flex-basis="594px" data-flex-grow="247" height="595" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.10.png" srcset="/figure-9.10_5209333814602224978_hu_907cec886109dc32.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.10.png 1473w" width="1473"></p>
+<p><em>原文 Fig. 3C–D：SEC 洗脱曲线，主峰位置对应预期的大分子量组装体。</em></p>
+<p><img alt="变温圆二色谱" class="gallery-image" data-flex-basis="391px" data-flex-grow="163" height="495" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.11.png" srcset="/figure-9.11_14063755568468654146_hu_a84a6c1bdb976e8c.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.11.png 808w" width="808"></p>
+<p><em>原文 Fig. 3F、3H：25–95 °C 的 CD 谱，热变性曲线给出表观 $T_m &gt; 65\text{ }^\circ\text{C}$。</em></p>
+<h3 id="62-结构亚纳米级的整体复现">6.2 结构：亚纳米级的整体复现
+</h3><div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>设计</th>
+					<th>分辨率</th>
+					<th>单体 RMSD</th>
+					<th>界面 RMSD</th>
+					<th>全 60 聚体 RMSD</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>RC_I_1（67 残基，Ø13 nm）</td>
+					<td>2.50 Å</td>
+					<td>0.76 Å</td>
+					<td>C2 0.34 / C5 0.91 Å</td>
+					<td>3.72 Å</td>
+			</tr>
+			<tr>
+					<td>RC_I_2（54 残基，Ø10 nm）</td>
+					<td>2.93 Å</td>
+					<td>0.59 Å</td>
+					<td>C2 0.66 / C5 0.27 Å</td>
+					<td><strong>1.39 Å</strong></td>
+			</tr>
+			<tr>
+					<td>RC_I_1-H11（<em>I</em> 对称）</td>
+					<td>3.01 Å</td>
+					<td>0.60 Å</td>
+					<td>—</td>
+					<td><strong>0.96 Å</strong></td>
+			</tr>
+	</tbody>
+</table></div>
+<p><img alt="RC_I_1 的 2.50 Å 结构与叠合" class="gallery-image" data-flex-basis="495px" data-flex-grow="206" height="1042" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.12.png" srcset="/figure-9.12_14570060907221832993_hu_e6448b761698c1ac.png 800w, /figure-9.12_14570060907221832993_hu_f895f9935435fb5e.png 1600w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.12.png 2153w" width="2153"></p>
+<p><em>原文 Fig. 4A–E：RC_I_1 的冷冻电镜结构、密度图与设计模型叠合。全笼偏差主要源自 Phe63 侧链翻转与 C 端螺旋轻微外倾引起的整体膨胀。</em></p>
+<p><img alt="RC_I_2 的 2.93 Å 结构" class="gallery-image" data-flex-basis="509px" data-flex-grow="212" height="1015" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.13.png" srcset="/figure-9.13_15183853510304815687_hu_d6f44908b76b3e0b.png 800w, /figure-9.13_15183853510304815687_hu_af6acc0834061c62.png 1600w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.13.png 2153w" width="2153"></p>
+<p><em>原文 Fig. 4F–J：RC_I_2 结构及其与设计模型的叠合，全 60 聚体 RMSD 仅 1.39 Å。</em></p>
+<p>表 S5 交代了数据质量的详细口径：三个结构的最终颗粒数分别为 678 727、325 728 与 153 765；局部分辨率核心区达 2.0–2.3 Å，外缘约 2.6 Å，末端 His 标签所在区域略低（约 3.0–3.3 Å）；结构精修链条为 Coot → ISOLDE → Rosetta → Namdinator → Phenix，clashscore 为 0–1，Ramachandran 优势区占比达 99%。坐标与密度图已存入 PDB（8F54 / 8F53 / 8F4X）与 EMDB（28860 / 28859 / 28858）。</p>
+<p>此外还有两条独立佐证：小角 X 射线散射（SAXS）的溶液散射曲线与设计模型理论计算值高度一致；$95\text{ }^\circ\text{C}$ 热处理后的负染电镜仍显示良好单分散性。</p>
+<p><img alt="SAXS 实测与模型" class="gallery-image" data-flex-basis="437px" data-flex-grow="182" height="409" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.14.png" width="745"></p>
+<p><em>补充材料 fig. S16：RC_I_1（A）与 RC_I_2（B）的 SAXS 曲线，实验实测（exp）与设计模型（model）在低 $q$ 区吻合良好。</em></p>
+<p><img alt="热处理后仍单分散" class="gallery-image" data-flex-basis="471px" data-flex-grow="196" height="661" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.15.png" srcset="/figure-9.15_1318978876343584250_hu_ee5802a8215bb9ac.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.15.png 1299w" width="1299"></p>
+<p><em>补充材料 fig. S17：$95\text{ }^\circ\text{C}$ 处理 1 h 并冷却后的负染电镜，颗粒形貌保持完整。</em></p>
+<h3 id="63-稳健性与融合兼容性">6.3 稳健性与融合兼容性
+</h3><p>用 ProteinMPNN 对 RC_I_1 主链做序列重设计，6 个变体中有 2 个（-H9、-H11）成功自组装。其中 -H11 与母本序列差异高达 46%，两个重设计之间也相差 30%，但全笼 RMSD 却低至 <strong>0.96 Å</strong>。有意思的是，母本中引发侧链冲突的 Phe63 替换为 Glu63 后，结构反而更贴近设计模型——说明此前全笼的轻微偏差来自局部侧链而非主链骨架。补充材料还提到，RC_I_2 本身就是 ProteinMPNN 重设计产物，因为原始的 Rosetta 设计表达量偏低。</p>
+<p>在 N 端通过不同长度的 $(\text{GGS})_n$ 柔性接头融合 SpyTag、SpyCatcher 或 GFP 后，依然能得到均一颗粒。</p>
+<p><img alt="序列重设计与 N 端融合" class="gallery-image" data-flex-basis="285px" data-flex-grow="118" height="1010" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.16.png" srcset="/figure-9.16_5350546279180506594_hu_cc39d8fa8f7e6a42.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.16.png 1200w" width="1200"></p>
+<p><em>原文 Fig. 5A–B：上为 RC_I_1-H11 全笼 0.96 Å 叠合；下为 SpyTag / SpyCatcher / GFP 的 N 端融合构建与负染电镜结果。</em></p>
+<h3 id="64-尺寸如何变成功能1013-nm-的核定位窗口">6.4 尺寸如何变成功能：10–13 nm 的核定位窗口
+</h3><p>将三串联核定位信号（$3\times\text{NLS}$）、eGFP 与纳米笼通过柔性接头串联，慢病毒转导 HeLa 细胞 48 小时后观察荧光分布：10–13 nm 的三个迷你笼（RC_I_2、RC_I_1、RC_I_1-H11）在细胞核内显著富集，而直径 28 nm 的 I3_01 入核信号明显弱得多。尺寸这个纯几何参数，在这里直接转化成了胞内空间分布的差异。</p>
+<p><img alt="迷你笼的核定位" class="gallery-image" data-flex-basis="354px" data-flex-grow="147" height="1452" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.17.png" srcset="/figure-9.17_11161868457188069890_hu_f4580c6ad8a5900.png 800w, /figure-9.17_11161868457188069890_hu_f81fef6f285fbdec.png 1600w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.17.png 2142w" width="2142"></p>
+<p><em>补充材料 fig. S26：四种 $3\times\text{NLS-eGFP}$ 融合构建在 HeLa 细胞中的定位（DAPI / GFP / Merge）。</em></p>
+<h3 id="65-两个应用">6.5 两个应用
+</h3><p><strong>高密度多价激动剂。</strong> 迷你笼表面积小，展示 60 或 120 拷贝时表面配体密度比既往二十面体笼高出 6 倍以上。利用 SpyTag–SpyCatcher 在笼表面偶联 60 个 Ang1 F 结构域（Fd），偶联效率 $&gt;90\%$；剂量换算上，0.16 nM 颗粒即相当于 10 nM Fd 当量。功能实验中，0.16 nM 颗粒的激活活性超过 100 nM 天然 Ang1，在等 Fd 当量条件下也优于尺寸更大的 I53-50-Fd；pAKT 滴定的 $\mathrm{EC}_{50} \approx 1.6\text{ nM}$，在 FOXO1 出核、AKT 磷酸化以及 72 小时血管网络维持上均表现优异。</p>
+<p><img alt="Ang1-Fd 的 pAKT 剂量响应与血管稳定性" class="gallery-image" data-flex-basis="448px" data-flex-grow="186" height="556" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.18.png" srcset="/figure-9.18_6374031830727907380_hu_a7a1b0b5521af497.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.18.png 1039w" width="1039"></p>
+<p><em>原文 Fig. 5D–E：pAKT 剂量响应曲线与 72 h 血管网络稳定性定量。</em></p>
+<p><strong>疫苗呈递。</strong> 将 A/Michigan/57/2015（H1N1）血凝素（HA）胞外域（带 Y98F 突变）经 $(\text{GS})_6$ 接头融合至 N 端，在哺乳动物细胞中分泌表达并自组装。生物层干涉（BLI）证实头部抗体 5J8 与茎部抗体 CR9114 均可正常结合，说明关键抗原表位保持完整。小鼠免疫实验（每组 5 只，第 0、4 周各皮下接种 1.5 μg 并加 AddaVax 佐剂，第 2、6 周采血）显示，HA 特异性抗体滴度略高于尺寸更大的 MI15-I53_dn5，且具有统计学显著性。</p>
+<p><img alt="HA 呈递颗粒、抗体结合与免疫滴度" class="gallery-image" data-flex-basis="918px" data-flex-grow="382" height="585" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.19.png" srcset="/figure-9.19_5349715730731292452_hu_fd23cd07fca21fda.png 800w, /figure-9.19_5349715730731292452_hu_94c57b0e3956514d.png 1600w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-9.19.png 2239w" width="2239"></p>
+<p><em>原文 Fig. 5F–H：MI15-RC_I_1 颗粒的负染电镜、BLI 抗体结合曲线与小鼠血清滴度。</em></p>
+<h2 id="7-我的几点评述">7. 我的几点评述
+</h2><h3 id="71-一张自己算的转化漏斗">7.1 一张自己算的转化漏斗
+</h3><p>把散落在正文与补充材料里的数字串起来，会得到一张不太好看、却把瓶颈指得非常清楚的转化漏斗：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>阶段</th>
+					<th>数量</th>
+					<th>说明</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>MCTS 二十面体主链</td>
+					<td>$\sim 10^6$</td>
+					<td>约 150 万 CPU 小时</td>
+			</tr>
+			<tr>
+					<td>进入序列设计</td>
+					<td>220 000</td>
+					<td>经快筛、界面设计与三轮迭代</td>
+			</tr>
+			<tr>
+					<td>送实验测试</td>
+					<td>368</td>
+					<td>约占 0.17%</td>
+			</tr>
+			<tr>
+					<td>可溶表达</td>
+					<td>208</td>
+					<td>57%</td>
+			</tr>
+			<tr>
+					<td>形成均一颗粒</td>
+					<td>2</td>
+					<td>RC_I_1、RC_I_2</td>
+			</tr>
+			<tr>
+					<td>解析原子结构</td>
+					<td>3</td>
+					<td>2.50 / 2.93 / 3.01 Å（含重设计变体）</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>任务一的漏斗同样陡峭：32 送测 → 28 可溶 → 11 具预期形貌 → 3 个拿到三维结构信息。</p>
+<p>我的读法是：<strong>搜索负责“生成”，打分与过滤负责“筛选”</strong>，而当前真正卡住通量的是后者。这也解释了为什么作者把未来展望指向优化目标函数，而非单纯追求更快的搜索——单步 0.045 秒已经足够快，但“什么才算好结构”这件事还远没有定义清楚。</p>
+<h3 id="72-三个值得记住的设计决策">7.2 三个值得记住的设计决策
+</h3><ol>
+<li><strong>打分只在终态做，剪枝在过程里做</strong>。昂贵的信息（整体分数）用在最关键的节点，廉价的判断（几何合法性）用在最高频的步骤，这个算力分工是整套方法得以跑通的前提。</li>
+<li><strong>界面在生长中被塑造</strong>。对称算符实时生成邻域亚基，让“界面互补性”直接参与每一步的冲突检查，而不是先造零件再事后对接补救。</li>
+<li><strong>阈值与斜率本身就是设计自由度</strong>。sigmoid 的 $a$、$b$、$m$ 决定了搜索偏好哪类结构；“要高孔隙率就把 porosity 反向”这种操作，等价于切换了一个设计目标，而底层代码几乎无需改动。</li>
+</ol>
+<h3 id="73-三处局限">7.3 三处局限
+</h3><ul>
+<li><strong>构建模块仍局限于螺旋束家族</strong>：目前只有直螺旋加短 loop，全 $\beta$ 结构与非规则拓扑均未验证。这不是工程实现细节，而是搜索空间定义本身的边界。</li>
+<li><strong>端到端产出率偏低</strong>：百万级主链换两三个原子结构，说明研发瓶颈已经从“主链生成”转移到了“打分评价与高精度过滤”。</li>
+<li><strong>证据强度不均</strong>：冷冻电镜结构表征与血管生成实验的结论非常扎实；但疫苗部分仅表现出“略优且具统计显著性”，说明方向可行，应用价值仍需更充分的体内保护实验来兑现。</li>
+</ul>
+<h2 id="8-参考">8. 参考
+</h2><ul>
+<li>原文：I. Lutz, S. Wang, C. Norn <em>et al.</em>, “Top-down design of protein architectures with reinforcement learning”, <em>Science</em> <strong>380</strong>, 266–273 (2023). DOI: 10.1126/science.adf6591</li>
+<li>补充材料：Methods 1–15、figs. S1–S29、tables S1–S5（同 DOI 下的 supplementary materials）</li>
+<li>MCTS 理论：R. Coulom, <em>Computers and Games</em> 2007；L. Kocsis &amp; C. Szepesvári, <em>ECML</em> 2006；D. Silver <em>et al.</em>, <em>Nature</em> <strong>529</strong>, 484 (2016)</li>
+<li>片段组装与序列设计：T. M. Jacobs <em>et al.</em>, <em>Science</em> <strong>352</strong>, 687 (2016)；J. Dauparas <em>et al.</em>, <em>Science</em> <strong>378</strong>, 49 (2022)</li>
+<li>结构预测与界面设计：J. Jumper <em>et al.</em>, <em>Nature</em> <strong>596</strong>, 583 (2021)；L. Cao <em>et al.</em>, <em>Nature</em> <strong>605</strong>, 551 (2022)</li>
+<li>既往组装体设计：J. B. Bale <em>et al.</em>, <em>Science</em> <strong>353</strong>, 389 (2016)；G. Ueda <em>et al.</em>, <em>eLife</em> <strong>9</strong>, e57659 (2020)；B. I. M. Wicky <em>et al.</em>, <em>Science</em> <strong>378</strong>, 56 (2022)；J. P. Hallinan <em>et al.</em>, <em>Commun. Biol.</em> <strong>4</strong>, 1240 (2021)</li>
+<li>功能化与偶联：B. Zakeri <em>et al.</em>, <em>PNAS</em> <strong>109</strong>, E690 (2012)；Y. T. Zhao <em>et al.</em>, <em>EMBO Rep.</em> <strong>22</strong>, e53471 (2021)；J. Yang <em>et al.</em>, <em>PNAS</em> <strong>117</strong>, 1496 (2020)</li>
+<li>代码与数据：Zenodo 7709840（MCTS 主链生成）、7758067（笼设计流程）；PDB 8F54 / 8F53 / 8F4X；EMDB 28860 / 28859 / 28858</li>
+</ul>
+
+</section>
+
+
+    <footer class="article-meta article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/mcts/">MCTS</a>
+        
+            <a href="/tags/protein-structure-design/">Protein Structure Design</a>
+        
+            <a href="/tags/top-down/">Top-Down</a>
+        
+            <a href="/tags/human-assist/">Human Assist</a>
+        
+    </section>
+
+
+    
+    <section class="article-copyright inline-meta">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>Licensed under CC BY-NC-SA 4.0</span>
+    </section>
+    </footer>
+
+
+    
+        <link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI&#43;WdtXRGWt2kTvGFasHpSy3SV"crossorigin="anonymous"
+            ><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG&#43;vnGctmUb0ZY0l8"crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"integrity="sha384-&#43;VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4&#43;/RRE05"crossorigin="anonymous"
+                defer
+                >
+            </script><script>
+    window.addEventListener("DOMContentLoaded", () => {
+        const elementsToRender = [".main-article", ".widget--toc"];
+
+        elementsToRender.forEach(selector => {
+            const element = document.querySelector(selector);
+            if (element) {
+                renderMathInElement(element, {
+                    delimiters: [
+                        { left: "$$", right: "$$", display: true },
+                        { left: "$", right: "$", display: false },
+                        { left: "\\(", right: "\\)", display: false },
+                        { left: "\\[", right: "\\]", display: true }
+                    ],
+                    ignoredClasses: ["gist"]
+                });
+            }
+        });
+    });
+</script>
+    
+</article>
+
+    
+
+    
+
+<aside>
+    <h2 class="section-title">相关文章</h2>
+    <div class="subsection-list">
+        <div class="article-list--tile">
+            
+                
+<article class="">
+    <a href="/p/the_moral_psychology_of_artificial_intelligence/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">The Moral Psychology of Artificial Intelligence</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/nonequilbrium-physics-of-generative-diffusion-models/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Nonequilbrium physics of generative diffusion models</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/thermodynamic-bounds-on-symmetry-breaking-in-linear-and-catalytic-biochemical-systems/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Thermodynamic Bounds on Symmetry Breaking in Linear and Catalytic Biochemical Systems</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/deep-symbolic-regression-for-physics-guided-by-units-constraints-toward-the-automated-discovery-of-physical-laws/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Deep symbolic regression for physics guided by units constraints: toward the automated discovery of physical laws</h2>
+        </div>
+    </a>
+</article>
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+
+        <script
+    src="https://giscus.app/client.js"
+    data-repo="pyfile/blog-comments"
+    data-repo-id="R_kgDOVgmd8g"
+    data-category="Comments"
+    data-category-id="DIC_kwDOVgmd8s4DKPpX"
+    data-mapping="pathname"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="bottom"
+    data-theme="light"
+    data-lang="zh-CN"
+    data-loading="lazy"
+    crossorigin="anonymous"
+    async
+></script>
+<script>
+    function setGiscusTheme(theme) {
+        let giscus = document.querySelector("iframe.giscus-frame");
+        if (giscus) {
+            giscus.contentWindow.postMessage(
+                {
+                    giscus: {
+                        setConfig: {
+                            theme: theme,
+                        },
+                    },
+                },
+                "https://giscus.app"
+            );
+        }
+    }
+
+    (function () {
+        addEventListener("message", (e) => {
+            if (event.origin !== "https://giscus.app") return;
+            handler();
+        });
+        window.addEventListener("onColorSchemeChange", handler);
+
+        function handler() {
+            if (document.documentElement.dataset.scheme === "light") {
+                setGiscusTheme('light');
+            } else {
+                setGiscusTheme('dark');
+            }
+        }
+    })();
+</script>
+
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+            2020 - 
+        
+        2026 KiKi&#39;s Blog
+    </section>
+    
+    <section class="powerby">
+        使用 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> 构建 <br />
+        主题 <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="4.0.3">Stack</a></b> 由 <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a> 设计
+    </section>
+</footer>
+
+
+    
+
+
+
+<script type="module">
+    import gallery from '\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script>
+
+    
+
+            </main>
+        </div>
+        
+<script type="text/javascript" src="/ts/main.f856840516f7c2ad1769a8f5937e3d08d6cb386e2cd2dd025ae696e0ff207958.js" defer></script>
+
+
+    </body>
+</html>

@@ -5,17 +5,53 @@
         <description>Recent content in Tags on KiKi&#39;s Blog</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-CN</language>
-        <lastBuildDate>Tue, 01 Dec 2026 22:27:01 +0800</lastBuildDate><atom:link href="https://pyfile.github.io/tags/index.xml" rel="self" type="application/rss+xml" /><item>
-            <title>Bias Measure</title>
-            <link>https://pyfile.github.io/tags/bias-measure/</link>
-            <pubDate>Tue, 01 Dec 2026 22:27:01 +0800</pubDate>
-            <guid>https://pyfile.github.io/tags/bias-measure/</guid>
+        <lastBuildDate>Thu, 03 Dec 2026 16:27:33 +0800</lastBuildDate><atom:link href="https://pyfile.github.io/tags/index.xml" rel="self" type="application/rss+xml" /><item>
+            <title>DreamCatcher1</title>
+            <link>https://pyfile.github.io/tags/dreamcatcher1/</link>
+            <pubDate>Thu, 03 Dec 2026 16:27:33 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/dreamcatcher1/</guid>
             <description></description>
         </item><item>
             <title>Human Assist</title>
             <link>https://pyfile.github.io/tags/human-assist/</link>
-            <pubDate>Tue, 01 Dec 2026 22:27:01 +0800</pubDate>
+            <pubDate>Thu, 03 Dec 2026 16:27:33 +0800</pubDate>
             <guid>https://pyfile.github.io/tags/human-assist/</guid>
+            <description></description>
+        </item><item>
+            <title>InterPLM</title>
+            <link>https://pyfile.github.io/tags/interplm/</link>
+            <pubDate>Thu, 03 Dec 2026 16:27:33 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/interplm/</guid>
+            <description></description>
+        </item><item>
+            <title>Interpretability</title>
+            <link>https://pyfile.github.io/tags/interpretability/</link>
+            <pubDate>Thu, 03 Dec 2026 16:27:33 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/interpretability/</guid>
+            <description></description>
+        </item><item>
+            <title>PLM</title>
+            <link>https://pyfile.github.io/tags/plm/</link>
+            <pubDate>Thu, 03 Dec 2026 16:27:33 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/plm/</guid>
+            <description></description>
+        </item><item>
+            <title>Protein Language Model</title>
+            <link>https://pyfile.github.io/tags/protein-language-model/</link>
+            <pubDate>Thu, 03 Dec 2026 16:27:33 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/protein-language-model/</guid>
+            <description></description>
+        </item><item>
+            <title>SAE</title>
+            <link>https://pyfile.github.io/tags/sae/</link>
+            <pubDate>Thu, 03 Dec 2026 16:27:33 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/sae/</guid>
+            <description></description>
+        </item><item>
+            <title>Bias Measure</title>
+            <link>https://pyfile.github.io/tags/bias-measure/</link>
+            <pubDate>Tue, 01 Dec 2026 22:27:01 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/bias-measure/</guid>
             <description></description>
         </item><item>
             <title>NLP</title>

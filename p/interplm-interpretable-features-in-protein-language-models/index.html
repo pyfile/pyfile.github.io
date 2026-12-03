@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="Paper Reading">
+<title>InterPLM: discovering interpretable features in protein language models via sparse autoencoders</title>
+
+
+<link rel="canonical" href="https://pyfile.github.io/p/interplm-interpretable-features-in-protein-language-models/">
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&family=Noto+Sans+SC:wght@300;400;700&family=Noto+Serif+SC:wght@300;400;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Source+Sans+Pro&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/scss/style.min.222454aba1f90ba084cc91b521b7ace9968695b92f7cab6bc947e9df33ebf83e.css"><meta property='og:title' content="InterPLM: discovering interpretable features in protein language models via sparse autoencoders">
+<meta property='og:description' content="Paper Reading">
+<meta property='og:url' content='https://pyfile.github.io/p/interplm-interpretable-features-in-protein-language-models/'>
+<meta property='og:site_name' content='KiKi&#39;s Blog'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='InterPLM' /><meta property='article:tag' content='SAE' /><meta property='article:tag' content='PLM' /><meta property='article:tag' content='Protein Language Model' /><meta property='article:tag' content='Interpretability' /><meta property='article:tag' content='Human Assist' /><meta property='article:tag' content='DreamCatcher1' /><meta property='article:published_time' content='2026-12-03T16:27:33&#43;08:00'/><meta property='article:modified_time' content='2026-12-03T16:27:33&#43;08:00'/>
+<meta name="twitter:title" content="InterPLM: discovering interpretable features in protein language models via sparse autoencoders">
+<meta name="twitter:description" content="Paper Reading">
+    <link rel="shortcut icon" href="/R-C.ico" />
+<style>
+    ::selection {
+    color: #fff;
+    background: #557697;
+}
+</style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-gb-web@latest/lxgwwenkaigb-regular/result.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-gb-web@latest/lxgwwenkaimonogb-regular/result.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/lxgwwenkaigbscreen/result.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/lxgwwenkaimonogbscreen/result.css" />
+<style>
+	:root {
+	  --sys-font-family: "LXGW WenKai GB", -apple-system, BlinkMacSystemFont, "Segoe UI", "Droid Sans", "Helvetica Neue";
+	  --zh-font-family: "LXGW WenKai GB", "PingFang SC", "Hiragino Sans GB", "Droid Sans Fallback", "Open Sans", "Noto Sans SC", "Noto Color Emoji", "Microsoft YaHei";
+	  --base-font-family: "LXGW WenKai GB", "Open Sans", "Noto Sans SC", "Noto Color Emoji";
+	  --code-font-family: "LXGW WenKai Mono GB", "Cascadia Code", "Source Sans Pro", Menlo, Monaco, Consolas, "Courier New", monospace;
+	  --article-font-family: "LXGW WenKai GB", "PingFang SC", "Hiragino Sans GB", "Droid Sans Fallback", "Open Sans", "Noto Sans SC", "Noto Color Emoji", "Microsoft YaHei";
+	}
+</style><script>
+    window.MathJax = {
+        tex: {
+            displayMath: [["\\[", "\\]"], ["$$", "$$"]],
+            inlineMath: [["\\(", "\\)"]]
+        }
+    };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net.cn/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        <figure class="site-avatar">
+                <a href="/">
+                    <img src="/img/avatar.png" 
+                        width="157"
+                        height="150"
+                        class="site-logo"
+                        loading="lazy"
+                        alt="Avatar">
+                </a>
+                
+            </figure>
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">KiKi&#39;s Blog</a></h1>
+            <h2 class="site-description">MD means More is Different</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='https://github.com/pyfile'
+                        
+                        title="GitHub"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <polyline points="5 12 3 12 12 3 21 12 19 12" />
+  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+</svg>
+
+
+
+                
+                <span>主页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/%E5%85%B3%E4%BA%8E/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="7" r="4" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg>
+
+
+
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/archives/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>Archives</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/search/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+                
+                <span>Search</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/links/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+                
+                <span>Links</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+                    <li id="i18n-switch">  
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 5h7" />
+  <path d="M9 3v2c0 4.418 -2.239 8 -5 8" />
+  <path d="M5 9c-.003 2.144 2.952 3.908 6.7 4" />
+  <path d="M12 20l4 -9l4 9" />
+  <path d="M19.1 18h-6.2" />
+</svg>
+
+
+
+                        <select name="language" title="language" onchange="window.location.href = this.selectedOptions[0].value">
+                            
+                                
+                                
+                                    
+                                
+                                <option value="/en/" >English</option>
+                            
+                                
+                                
+                                    
+                                        
+                                    
+                                
+                                <option value="/p/interplm-interpretable-features-in-protein-language-models/" selected>中文</option>
+                            
+                                
+                                
+                                    
+                                
+                                <option value="/ar/" >عربي</option>
+                            
+                        </select>
+                    </li>
+                
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">目录</h2>
+        
+        <div class="widget--toc">
+            <nav class="toc-nav" id="TableOfContents">
+                
+  <ol>
+    <li><a href="#1-论文信息">1. 论文信息</a></li>
+    <li><a href="#2-研究背景与动机">2. 研究背景与动机</a></li>
+    <li><a href="#3-核心问题与贡献">3. 核心问题与贡献</a></li>
+    <li><a href="#4-方法详解">4. 方法详解</a>
+      <ol>
+        <li><a href="#41-从稠密嵌入到稀疏特征">4.1 从稠密嵌入到稀疏特征</a></li>
+        <li><a href="#42-训练设置">4.2 训练设置</a></li>
+        <li><a href="#43-激活归一化">4.3 激活归一化</a></li>
+        <li><a href="#44-关键评估设计domain-adjusted-f1">4.4 关键评估设计：domain-adjusted F1</a></li>
+        <li><a href="#45-llm-自动解释流水线">4.5 LLM 自动解释流水线</a></li>
+        <li><a href="#46-特征引导steering">4.6 特征引导（steering）</a></li>
+      </ol>
+    </li>
+    <li><a href="#5-实验与结果">5. 实验与结果</a>
+      <ol>
+        <li><a href="#51-sae-特征远比神经元可解释">5.1 SAE 特征远比神经元可解释</a></li>
+        <li><a href="#52-规模效应与叠加态">5.2 规模效应与叠加态</a></li>
+        <li><a href="#53-特征聚类与特异性层级">5.3 特征聚类与特异性层级</a></li>
+        <li><a href="#54-llm-描述质量">5.4 LLM 描述质量</a></li>
+        <li><a href="#55-发现缺失注释">5.5 发现缺失注释</a></li>
+        <li><a href="#56-因果引导序列生成">5.6 因果引导序列生成</a></li>
+        <li><a href="#57-稳健性检验补充材料">5.7 稳健性检验（补充材料）</a></li>
+      </ol>
+    </li>
+    <li><a href="#6-源码印证">6. 源码印证</a></li>
+    <li><a href="#7-优点与局限">7. 优点与局限</a></li>
+    <li><a href="#8-个人思考与启发">8. 个人思考与启发</a></li>
+  </ol>
+
+            </nav>
+        </div>
+    </section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            
+            
+            
+            <a href="/categories/paper-reading/" style="background-color: #2a9d8f; color: #fff;">
+                Paper Reading
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/p/interplm-interpretable-features-in-protein-language-models/">InterPLM: discovering interpretable features in protein language models via sparse autoencoders</a>
+        </h2>
+    
+        
+        <h3 class="article-subtitle">
+            Paper Reading
+        </h3>
+        
+    </div>
+
+    
+    
+    
+    
+    
+    
+    
+    <footer class="article-meta">
+        
+            <div class="inline-meta">
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                    <time class="article-time--published" datetime='2026-12-03T16:27:33&#43;08:00'>Dec 03, 2026</time>
+                
+
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                    <time class="article-time--reading">
+                        阅读时长: 23 分钟
+                    </time>
+                
+            </div>
+        
+
+        
+
+        
+    </footer>
+    
+</div>
+
+</header>
+
+    
+    <aside class="article-toc">
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span>目录</span>
+                </div>
+            </summary>
+            <nav class="toc-nav">
+                
+  <ol>
+    <li><a href="#1-论文信息">1. 论文信息</a></li>
+    <li><a href="#2-研究背景与动机">2. 研究背景与动机</a></li>
+    <li><a href="#3-核心问题与贡献">3. 核心问题与贡献</a></li>
+    <li><a href="#4-方法详解">4. 方法详解</a>
+      <ol>
+        <li><a href="#41-从稠密嵌入到稀疏特征">4.1 从稠密嵌入到稀疏特征</a></li>
+        <li><a href="#42-训练设置">4.2 训练设置</a></li>
+        <li><a href="#43-激活归一化">4.3 激活归一化</a></li>
+        <li><a href="#44-关键评估设计domain-adjusted-f1">4.4 关键评估设计：domain-adjusted F1</a></li>
+        <li><a href="#45-llm-自动解释流水线">4.5 LLM 自动解释流水线</a></li>
+        <li><a href="#46-特征引导steering">4.6 特征引导（steering）</a></li>
+      </ol>
+    </li>
+    <li><a href="#5-实验与结果">5. 实验与结果</a>
+      <ol>
+        <li><a href="#51-sae-特征远比神经元可解释">5.1 SAE 特征远比神经元可解释</a></li>
+        <li><a href="#52-规模效应与叠加态">5.2 规模效应与叠加态</a></li>
+        <li><a href="#53-特征聚类与特异性层级">5.3 特征聚类与特异性层级</a></li>
+        <li><a href="#54-llm-描述质量">5.4 LLM 描述质量</a></li>
+        <li><a href="#55-发现缺失注释">5.5 发现缺失注释</a></li>
+        <li><a href="#56-因果引导序列生成">5.6 因果引导序列生成</a></li>
+        <li><a href="#57-稳健性检验补充材料">5.7 稳健性检验（补充材料）</a></li>
+      </ol>
+    </li>
+    <li><a href="#6-源码印证">6. 源码印证</a></li>
+    <li><a href="#7-优点与局限">7. 优点与局限</a></li>
+    <li><a href="#8-个人思考与启发">8. 个人思考与启发</a></li>
+  </ol>
+
+            </nav>
+        </details>
+    </aside>
+    
+
+    <section class="article-content">
+    
+    
+    
+    <blockquote>
+        <p><strong>TL;DR</strong>：InterPLM 把稀疏自编码器（SAE）架在 ESM-2 的氨基酸表示上，将稠密向量分解成上万个稀疏、可解释的「特征」，揭示了蛋白质语言模型以<strong>叠加态</strong>编码生物概念的机制。这些特征不仅能定量对齐 Swiss-Prot 注释、借助大模型自动生成描述，还能揪出数据库里漏标的注释，甚至因果地引导序列生成。这是把机制可解释性（mechanistic interpretability）从语言模型系统性迁移到科学模型的一次漂亮示范。</p>
+
+    </blockquote>
+<h2 id="1-论文信息">1. 论文信息
+</h2><ul>
+<li><strong>标题</strong>：InterPLM: discovering interpretable features in protein language models via sparse autoencoders</li>
+<li><strong>作者 / 机构</strong>：Elana Simon、James Zou（Stanford University）</li>
+<li><strong>发表</strong>：<em>Nature Methods</em>, Vol. 22, October 2025, pp. 2107–2117（2024-11-26 投稿，2025-08-20 接收，2025-09-29 在线发表）</li>
+<li><strong>DOI</strong>：<a class="link" href="https://doi.org/10.1038/s41592-025-02836-7"  target="_blank" rel="noopener"
+    >10.1038/s41592-025-02836-7</a></li>
+<li><strong>相关资源</strong>：交互平台 <a class="link" href="https://InterPLM.ai"  target="_blank" rel="noopener"
+    >https://InterPLM.ai</a> ｜ 代码 <a class="link" href="https://github.com/ElanaPearl/interPLM"  target="_blank" rel="noopener"
+    >https://github.com/ElanaPearl/interPLM</a> ｜ SAE 权重 <a class="link" href="https://huggingface.co/Elana/InterPLM"  target="_blank" rel="noopener"
+    >https://huggingface.co/Elana/InterPLM</a></li>
+<li><strong>关键词</strong>：蛋白质语言模型、稀疏自编码器、机制可解释性、叠加态、特征引导、自动注释</li>
+</ul>
+
+    <blockquote>
+        <p><strong>阅读说明</strong>：本文为读书笔记，主线以论文正文为准；源码细节均经 subagent 核实并标注 <code>文件:行号</code>；论文前后口径不一之处，以及源码中未确认的设定，均已明确标注「待核实 / 源码未确认」。文中插图提取自论文 PDF，出处见各图注。</p>
+
+    </blockquote>
+<h2 id="2-研究背景与动机">2. 研究背景与动机
+</h2><p>蛋白质语言模型（protein language model, PLM）把氨基酸当作 token，通过自监督学习（多为掩码语言建模，masked language modeling, MLM）在海量进化序列上训练，如今已广泛应用于结构预测、功能预测与蛋白质设计。但模型内部究竟<strong>学到了什么</strong>，依然像黑箱一样难以捉摸。作者指出，拆解内部机制不只是出于好奇心，至少有三个现实驱动力（引言, p.2107）：</p>
+<ol>
+<li><strong>模型开发</strong>：看清真正驱动预测的特征，才能发现虚假相关、评估泛化能力、改进归纳偏置，而不是只盯着指标调参。</li>
+<li><strong>生物发现</strong>：模型可能捕捉到人类尚未总结的规律，解读这些特征有助于提出可供实验验证的新假设。</li>
+<li><strong>可靠性</strong>：判断模型学到的是真实的物理化学规律，还是仅仅记住了结构模体（motif）。</li>
+</ol>
+<p>现有的可解释手段各有侧重：探测（probing）隐状态能读出二级结构，注意力图能反映残基接触与结合口袋，积分梯度（integrated gradients）则可定位活性位点与跨膜区（Related works, p.2108）。不过已有研究表明，PLM 很大程度上依赖<strong>共进化统计</strong>（coevolutionary statistics）——即进化中保守的耦合序列模式——而非第一性原理。即便如此，「模型如何从单条序列识别保守模体、学到的特征里有多大比例真正聚焦在这些模体上」等机制问题，仍缺乏清晰答案。</p>
+<p>在方法路线上，作者延续了语言模型可解释性的核心洞见：<strong>神经元往往是多义的（polysemantic）</strong>，多个互不相关的概念会以<strong>叠加态（superposition）<strong>挤在同一批神经元里，因此直接观察单个神经元很难看懂。稀疏自编码器（sparse autoencoder, SAE）是一种字典学习方法，它把神经元激活映射到一个</strong>维度更高、激活更稀疏</strong>的隐层，期望每个隐层单元都能对应一个单义（monosemantic）概念。这套思路虽然已在 LLM 和视觉模型上得到验证（如 Anthropic、OpenAI 等工作），但<strong>评估</strong>一直是难点——重构误差和稀疏度容易算，「可解释性」却很难客观衡量。棋类模型（chess/Othello）能用棋盘状态做客观标注，而蛋白质恰好拥有丰富的结构与功能注释，可以充当类似的「客观 ground truth」，只是需要领域知识来衔接。InterPLM 正是抓住了这一点，把 SAE 的可解释性评估锚定在 Swiss-Prot 生物注释上。</p>
+<h2 id="3-核心问题与贡献">3. 核心问题与贡献
+</h2><p>论文围绕一个核心问题展开：<strong>PLM 的内部表示能否被拆解为可解释的特征，这些特征又是否真实、有用？</strong> 主要有三项贡献：</p>
+<ol>
+<li><strong>SAE 框架与生物概念定量评估</strong>：在 ESM-2 各层训练 SAE，提出 <code>domain-adjusted F1</code> 等评估指标，定量证明 SAE 特征比原始神经元对应到多得多的已知生物概念，且叠加态会随模型规模持续存在（Results, p.2108–2111）。</li>
+<li><strong>LLM 自动解释与缺失注释发现</strong>：借助 Claude-3.5 Sonnet 自动生成特征描述，并用「预测激活值」来检验描述质量；进一步发现特征的「假阳性」激活往往对应数据库<strong>缺失的注释</strong>，甚至能跨进化距离揭示功能相似性（Results, p.2113–2114）。</li>
+<li><strong>可解释的特征引导（steering）</strong>：对特定特征做局部干预，能以可预测的方式改变模型输出，甚至波及未被干预的氨基酸位置，说明特征具有因果作用（Results, p.2114–2115）。</li>
+</ol>
+<h2 id="4-方法详解">4. 方法详解
+</h2><h3 id="41-从稠密嵌入到稀疏特征">4.1 从稠密嵌入到稀疏特征
+</h3><p>SAE 的核心思路，是将某个氨基酸位置的嵌入向量 $x$ 重构为一组稀疏特征的加权组合：</p>
+$$x \approx b + \sum_{i=1}^{d_{\text{dict}}} f_i(x)\, d_i$$<p>其中，$d_i$ 是第 $i$ 个特征的<strong>字典向量</strong>（dictionary vector，即解码器矩阵的一行，位于原嵌入空间），$f_i(x)$ 是它的<strong>激活值</strong>（activation value），$b$ 为偏置项，$d_{\text{dict}}$ 为字典大小。理想情况下，每个 $f_i$ 对应一个清晰概念，原本复杂的神经元激活则被拆解成若干可解释特征的组合（正文 p.2108；补充材料 Fig.1 展示了分解与架构示意）。</p>
+<p><img alt="SAE 流程与代表性特征" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-11.1.png"></p>
+<p><em>图 1｜SAE 流水线与代表性特征。a：提取 PLM 氨基酸嵌入 → 经 SAE 展开为稀疏特征 → 联合优化重构精度与 L1 稀疏度 → 开展特征分析。b–d：ESM-2-8M 中具有可解释激活模式的特征示例（涵盖结构邻近、序列邻近、结合域、翻译后修饰、二硫键等）。（来源：论文 Figure 1, p.2109）</em></p>
+<p>训练目标是平衡「重构精度」与「特征稀疏度」。论文与补充材料将其表述为 MSE 重构项加上 L1 正则项；但<strong>开源代码中的重构项实际是未平方的 L2 范数均值</strong>，即 $\mathcal{L}=\overline{\|x-\hat{x}\|_2}+\lambda(t)\,\overline{\|f(x)\|_1}$（详见 §6，<code>interplm/train/trainers/relu.py:127-139</code>）。补充材料还引入了两个常用诊断指标：$L_0$（每个 token 的平均非零特征数）与 <strong>% Loss Recovered</strong>（用 SAE 重构替换该层嵌入后，模型交叉熵相对「将该层置零」所能恢复的比例）：</p>
+$$\%\,\text{Loss Recovered}=\Big(1-\frac{CE_{\text{recon}}-CE_{\text{orig}}}{CE_{\text{zero}}-CE_{\text{orig}}}\Big)\times 100$$<p>这里有一个值得注意的取舍：作者在<strong>初筛超参时参考 $L_0$ 和 % Loss Recovered，但最终选模型时优先看生物可解释性（与 Swiss-Prot 概念的关联），而非单纯追求稀疏度</strong>（补充材料 B.1.1）。这相当于把「可解释性」本身纳入了模型选择标准。</p>
+<h3 id="42-训练设置">4.2 训练设置
+</h3><ul>
+<li><strong>训练数据</strong>：从 UniRef50（ESM-2 的训练集）中随机抽取 500 万条序列，提取各 transformer block 后的隐表示并剔除 <code>&lt;cls&gt;</code> 与 <code>&lt;eos&gt;</code>。ESM-2-8M-UR50D 提取第 1–6 层；ESM-2-650M-UR50D 提取第 <strong>[1, 9, 18, 24, 30, 33]</strong> 层（Methods 正文误写为含第 28 层，但源码、Fig.2c 与补充表 1 均证实为第 18 层，见 §6）。数据按每 1,000 条蛋白分片，片内打乱 token 顺序。</li>
+<li><strong>模型规模与调度</strong>：8M 模型采用 32× 扩展（320 → <strong>10,240</strong> 个特征），650M 模型采用 8× 扩展（1280 → <strong>10,240</strong> 个特征）——两者字典规模恰好一致。每层训练 20 个 SAE；8M 训练 500k 步，650M 训练 200k 步；学习率与 L1 系数均从 0 线性 warmup，学习率在前 5% 步数内升至峰值（Methods · SAEs training）。论文记载 batch size 为 2048，但仓库默认值为 512（源码未确认论文该数值，见 §6）。</li>
+<li><strong>网络结构</strong>：沿用 Bricken et al. (2023) 的 ReLU SAE 设计。源码显示其结构为「带 bias 的线性 encoder + ReLU + 无 bias 的线性 decoder，decoder 列向量归一化为单位范数，encoder 与 decoder 权重不共享」，并包含一对先减后加的 pre-encoding bias（§6）。</li>
+</ul>
+<h3 id="43-激活归一化">4.3 激活归一化
+</h3><p>不同特征的激活量纲和幅度并不一致，直接比较容易失真。作者扫描约 5 万条 Swiss-Prot 蛋白，统计每个特征的最大激活值，随后对 encoder 和 decoder 权重做<strong>互反缩放</strong>（encoder 除以最大值、decoder 乘以最大值），把特征激活压到 0–1 区间，同时<strong>保持重构输出不变</strong>（Methods · Feature normalization）。首发版代码正是按此方式直接修改权重；当前的 v1.0.0 重构版则改为保存缩放因子 buffer，并在推理时按需除法（§6 将详述两个版本的差异）。</p>
+<h3 id="44-关键评估设计domain-adjusted-f1">4.4 关键评估设计：domain-adjusted F1
+</h3><p>这部分是全文方法论上最值得借鉴的设计。核心痛点在于<strong>特征粒度往往比注释更细</strong>：Swiss-Prot 的一个结构域（domain）注释动辄覆盖上百个氨基酸，而某个特征可能只点亮其中 2 个关键残基。如果直接按残基级别算 recall，这种「精准但局部」的特征会被严重低估。</p>
+<p>为此，作者提出<strong>精度按残基计算、召回按结构域计算</strong>：</p>
+$$\text{Precision}=\frac{TP}{TP+FP}\ (\text{残基级}),\qquad \text{Recall}_{\text{domain}}=\frac{\text{含至少一个 TP 残基的 domain 数}}{\text{该概念的 domain 总数}}$$$$F_1=2\cdot\frac{\text{Precision}\cdot\text{Recall}_{\text{domain}}}{\text{Precision}+\text{Recall}_{\text{domain}}}$$<p>举个例子：特征 <code>f/7653</code> 只激活酪氨酸重组酶结构域中 2 个保守位点，它在测试集 45 个重组酶上的残基级 precision 为 1.0，但残基级 recall 只有 0.011；改成 domain 级 recall 后则达到 1.0——因为它在每个结构域里都至少命中了一个正确残基（Results, p.2111）。若是单氨基酸类概念（如「某类氨基酸」），domain 级 recall 则退化为常规残基级 recall（源码已确认，§6）。</p>
+<p>具体评估流程如下：先将 5 万条 Swiss-Prot（长度 <code>&lt;1024</code> aa）的蛋白级注释映射为氨基酸级二值标签，再平分为验证集与测试集各 2.5 万条；保留在验证集中出现于 <code>&gt;10</code> 个独立 domain 或 <code>&gt;1,500</code> 个氨基酸的概念，最终共评估 <strong>433 个概念</strong>。针对每对「特征–概念」，在阈值 <code>[0, 0.15, 0.5, 0.6, 0.8]</code> 下二值化激活值，取 F1 最高的阈值作为结果。<strong>模型选择</strong>时，先在 20% 验证子集上为每个概念挑出 F1 最高的特征，再对这些最高 F1 取均值，从而为每层选出最佳 SAE（8M 共 6 个，用于后续分析与交互界面）。<strong>对照基线</strong>包括：① 随机权重 ESM-2-8M（打乱各权重/偏置内部数值后走相同流程）；② 神经元基线——将神经元激活缩放到 0–1 后输入一个 1× 扩展、encoder/decoder 为单位矩阵的「恒等 SAE」，保证分析口径一致（Methods · Swiss-prot concept evaluation）。</p>
+<h3 id="45-llm-自动解释流水线">4.5 LLM 自动解释流水线
+</h3><p>Swiss-Prot 只能标注不到 20% 的特征，其余大量特征仍需其他解读手段。作者随机抽取 1,240 个特征（约占 10%），针对每个特征执行如下流程：在 5 万条 Swiss-Prot 蛋白上按最大激活值分箱（每 0.1 一档），每箱抽取 2 条、最高箱抽取 10 条，再补充 10 条零激活负例，整理成附带元数据的样本表；交由 <strong>Claude-3.5 Sonnet (new)</strong> 生成「详细描述 + 一句话总结」。<strong>验证方式相当巧妙</strong>：把生成的描述和另一组独立蛋白的元数据（隐藏激活信息）交给 Claude，让它<strong>预测</strong>这些蛋白的最大激活值，再计算预测值与实测值的 Pearson 相关系数（Methods · LLM feature annotation；补充材料 E.1 附有完整 prompt）。描述是否准确，不依赖人工主观打分，而是用预测能力说话。</p>
+<h3 id="46-特征引导steering">4.6 特征引导（steering）
+</h3><p>为检验特征是否具备「因果效力」，作者设计了干预实验：提取指定层嵌入 → 分解为 SAE 重构项与误差项（$error=x-\hat{x}$）→ 将目标特征 clamp 到设定值 → 把修改后的重构项与原误差项相加 → 让模型继续前向传播 → 对比 logits 与 softmax 分布变化。实验基于 NNsight 实现（Methods · Steering experiments）。<strong>需要注意的是</strong>：公开仓库仅提供了 NNsight 干预原语和 fidelity 评估，完整的 clamp 加误差项 steering 实验代码并未随仓库发布（源码未确认，§6）。与 LLM 中「整条序列 clamp」的做法不同，蛋白质特征很少在整个结构域上持续激活，因此作者刻意测试了<strong>仅在单个氨基酸位点做干预</strong>能否波及远处残基。</p>
+<h2 id="5-实验与结果">5. 实验与结果
+</h2><h3 id="51-sae-特征远比神经元可解释">5.1 SAE 特征远比神经元可解释
+</h3><p>在 ESM-2-8M 上，单个神经元每层最多只有 46 个清晰的概念关联，全程仅覆盖 <strong>15 个</strong>不同概念；而 SAE 每层最多拥有 <strong>2,309 个</strong> <code>F1 &gt; 0.5</code> 的特征，累计覆盖 <strong>143 个</strong>概念（Results, p.2111；Fig.2）。从 F1 分布来看，训练后的 SAE 特征 &gt; 原始神经元 &gt; 随机权重 SAE（Fig.2a）。随机权重对照尤为关键：它<strong>一个 Swiss-Prot 生物概念都提取不出来</strong>，却依然有数百个特征强烈对应单个氨基酸类型（补充 Fig.5b）——这说明「识别氨基酸种类」可能源于数据分布本身，而「识别高级生物概念」则必须依赖模型学到的权重。</p>
+<p><img alt="SAE 特征 vs 神经元的概念关联" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-11.2.png"></p>
+<p><em>图 2｜SAE 特征比 ESM 神经元更强地关联 Swiss-Prot 概念。a：8M 各层 F1 分布（粉=训练 SAE，蓝=神经元，绿=随机权重 SAE）。b：F1 &gt; 0.5 的特征数随层数递增，第 5 层达到峰值 2,309。c：650M 六层中 SAE 最高 F1 达 0.95–1.0，神经元仅 0.6–0.7。d：650M 在全部 14 类概念上均领先 8M。（来源：论文 Figure 2, p.2110）</em></p>
+<h3 id="52-规模效应与叠加态">5.2 规模效应与叠加态
+</h3><p>650M 模型（嵌入维度 1280，为 8M 的 4 倍）的 SAE 特征概念检测精度持续高于神经元（Fig.2c），表明<strong>即便模型容量增大，神经元依然保持多义性</strong>。650M 仅采样 6 层就识别出 <strong>427 个</strong>概念，而 8M 全部 6 层为 <strong>143 个</strong>（约 3 倍），尤其在酶活性、核酸互作、结构元件等类别上扩张最为显著（Fig.2d）。作者据此得出结论：PLM 扩容并不是把概念「解耦」进单义神经元，而是<strong>维持分布式叠加编码，同时容纳更多概念</strong>。</p>
+
+    <blockquote>
+        <p>⚠️ <strong>数字口径说明（待核实）</strong>：正文 Results 写 650M 比 8M「over 1.7× more concepts (427 versus 143)」，但 427/143 ≈ 3.0；Discussion 又概括为「SAE 提取的概念是 8M 神经元的 3×、650M 神经元的 7×」，与 Results 中的 15 → 143（≈ 9.5×）也存在出入。由于倍数表述与具体计数不一致，本文一律采用具体计数。此外，Results 两处写为「10,420 latent features」，而 Methods 与源码均为 <strong>10,240</strong>（32×320、8×1280），前者应为笔误。</p>
+
+    </blockquote>
+<h3 id="53-特征聚类与特异性层级">5.3 特征聚类与特异性层级
+</h3><p>对字典向量做 UMAP 降维与 HDBSCAN 聚类，可以观察到按功能聚集、且特化程度分层的特征簇（Fig.3）：</p>
+<ul>
+<li><strong>激酶结合位点簇</strong>：<code>f/9853</code>、<code>f/8704</code>、<code>f/3281</code> 三个特征均识别激酶，但空间偏好各有侧重——有的专盯催化环前的保守 $\alpha\text{e}/\text{VI}$，有的聚焦催化环附近的不同区域；各自在最大激活样本上的激活值均超过 0.8（Fig.3d,e）。</li>
+<li><strong>TBDR β-桶簇</strong>：三个特征虽然都与 TonB 依赖受体（TBDR）β-桶相关，但特异性呈现明显的层级梯度——<code>f/1503</code> 是高纯度的 TBDR 检测器（F1 = 0.998，P = R = 1.0）；<code>f/2469</code>（F1 = 0.793）识别跨膜糖通道 β-桶；<code>f/9564</code>（F1 = 0.611）则响应更泛化的 β-桶结构。这体现了嵌入空间中「特化检测器」与「通用检测器」并存的自然层级（Fig.3f,g）。</li>
+</ul>
+<p><img alt="特征聚类与特异性" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-11.3.png"></p>
+<p><em>图 3｜特征激活模式多样、按功能聚类且特异性分层。a：蛋白组覆盖度 × 蛋白内激活强度的分布；b：结构聚类 vs 序列聚类的效应量；c：字典向量 UMAP 聚类；d–e：激酶簇；f–g：TBDR β-桶簇的特异性梯度。（来源：论文 Figure 3, 图注 p.2111 / 面板 p.2112）</em></p>
+<p>作者还通过比较「结构邻近 vs 序列邻近」来刻画特征的激活几何：以最大激活位点为中心，分别统计序列上 $\pm 2$ 位以及三维空间中 $C_\alpha$ 距离 $\le 6\,\text{\AA}$ 邻居的平均激活值，相对随机置换做配对 $t$ 检验与 Cohen&rsquo;s $d$，经 Bonferroni 校正后划分出「结构型 / 序列型 / 兼具」三种模式（Methods · Feature analysis）。补充表 2 显示，结构型特征数量随网络加深而增加（L1 129 → L6 359），典型代表包括半胱氨酸对、亮氨酸富集重复、锌指、ANK 重复等。</p>
+<h3 id="54-llm-描述质量">5.4 LLM 描述质量
+</h3><p>在 1,240 个抽样特征上，LLM 预测激活与实测激活的 <strong>Pearson $r$ 中位数达到 0.72</strong>（Fig.4b）。高相关代表如 <code>f/7404</code>（$r = 0.99$，识别 HTH tetR 型转录调控因子的 DNA 识别螺旋）、<code>f/10091</code>（$r = 0.83$，N-乙酰转移酶催化区的保守疏水残基 V/I/L）；相关度略低的 <code>f/8386</code>（$r = 0.73$）识别的是<strong>尚无 Swiss-Prot 注释</strong>的六肽重复转移酶结构模体，由于它横跨功能各异的蛋白家族，蛋白级激活自然更难预测（Fig.4c）。值得注意的是，特征的「Swiss-Prot 概念可预测性」与「LLM 描述准确性」之间仅存在微弱相关（$r = 0.11$）——这说明 LLM 描述能够有效刻画许多<strong>现有数据库注释尚未覆盖</strong>的特征（补充 Fig.6）。</p>
+<p><img alt="LLM 自动解释" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-11.4.png"></p>
+<p><em>图 4｜LLM 自动生成并验证特征描述。a：生成—预测—对比实测的验证闭环；b：1,240 个特征的 Pearson $r$ 分布；c：三个不同质量档位的描述示例与最大激活蛋白。（来源：论文 Figure 4, p.2113）</em></p>
+<h3 id="55-发现缺失注释">5.5 发现缺失注释
+</h3><p>一个颇具启发性的发现是：强概念关联特征的「假阳性」激活，往往并非模型判断失误，而是<strong>数据库本身漏标了注释</strong>（Fig.5）：</p>
+<ul>
+<li><strong><code>f/939</code>（Nudix box 金属结合残基）</strong>：高激活蛋白 <code>B2GFH1</code> 在 Swiss-Prot 中没有 Nudix 标注，但其激活区域与已知 Nudix 模体高度吻合，InterPro 数据库也独立确认了该蛋白确实含有 Nudix 模体。</li>
+<li><strong><code>f/436</code>（丝氨酸蛋白酶二硫键附近疏水残基）</strong>：<code>Q7JIG6</code> 虽被 Swiss-Prot 正确归类为丝氨酸蛋白酶，却缺少更精细的 <code>peptidase S1</code> 结构域标签，InterPro 证实了该 S1 域的存在。</li>
+<li><strong><code>f/9047</code>（细菌糖基转移酶核苷酸糖 + $\text{Mg}^{2+}$ 结合位点）</strong>：最具代表性的案例——高激活蛋白 <code>O05083</code> 已知具有糖基转移酶活性，却<strong>没有任何结合位点注释</strong>；前 10 个高激活蛋白彼此序列相似度仅 11–22%，但三维结构高度保守（TM-score 0.74–0.78），结构比对清晰揭示了保守的结合位点架构。这表明 SAE 特征能够<strong>跨越遥远的进化距离</strong>，捕捉传统序列比对容易漏掉的功能相似性。</li>
+</ul>
+<p><img alt="缺失注释发现" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-11.5.png"></p>
+<p><em>图 5｜特征激活可识别缺失/新注释。a：<code>f/939</code> 找出 <code>B2GFH1</code> 缺失的 Nudix 标注；b：<code>f/436</code> 找出 <code>Q7JIG6</code> 缺失的 peptidase S1 域；c：<code>f/9047</code> 提示 <code>O05083</code> 缺失的核苷酸糖结合位点。（来源：论文 Figure 5, p.2114）</em></p>
+<p>作者也严谨地指出，这类由模型提示的「新注释」最终仍需湿实验加以验证。</p>
+<h3 id="56-因果引导序列生成">5.6 因果引导序列生成
+</h3><p>为了验证特征的因果作用，作者挑选了一个直观可测的体系：<strong>胶原样结构域中的周期性甘氨酸重复（<code>GXXGXX</code>）</strong>。给定输入序列 <code>MGPP&lt;mask&gt;PP</code>，仅在第一个（未掩码的）<code>G</code> 位置上调高周期甘氨酸特征（<code>f/4616</code>、<code>f/4970</code>、<code>f/10003</code>）的激活值，结果<strong>该位点以及远处被掩码位点的甘氨酸预测概率同步上升</strong>，完全符合周期性序列模式的预期（Fig.6a）。作为对照，高甘氨酸特异性但<strong>不具周期性</strong>的特征（<code>f/6581</code>、<code>f/781</code>、<code>f/5381</code>，F1 = 0.995 / 0.990 / 0.86）仅影响被直接干预的单个位点（Fig.6b）。进一步测试表明，周期特征还能将影响传递到后续多个周期重复位点且强度逐级递减（补充 Fig.8，大约在第 5 个掩码位衰减殆尽）。这证明 SAE 特征不只是统计相关，而是<strong>因果地</strong>参与了模型对高阶序列规律的推理。</p>
+<p><img alt="甘氨酸 steering" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-11.6.png"></p>
+<p><em>图 6｜单点干预周期甘氨酸特征可解释地影响邻近位置的生成。a：周期特征使被干预的 <code>G</code> 与掩码位 $p(\text{G})$ 同步上升；b：非周期甘氨酸特征仅影响被干预位。干预倍数为相对该特征最大观测激活的倍数。（来源：论文 Figure 6, p.2115）</em></p>
+<h3 id="57-稳健性检验补充材料">5.7 稳健性检验（补充材料）
+</h3><ul>
+<li><strong>对突变的稳健性</strong>：在 24 项蛋白稳定性深度突变扫描（deep mutational scanning, DMS）实验、共计 14,940 个氨基酸位点上，良性突变引起的特征激活平均变化为 <strong>6.03%</strong>，致病突变则为 <strong>8.63%</strong>——说明特征既保持了基本稳定性，又能区分突变致病性；且这种区分度依赖于底层 PLM 预测致病性的能力（ESM-2-8M 预测越准的实验，两者差异越明显，Welch $t$ 检验 $p = 0.081$）（补充 C.4, Fig.4）。</li>
+<li><strong>对重训练的稳健性</strong>：在 3 个不同的 UniRef50 随机子集（各 100 万条序列）上独立重训 SAE，提取出的可解释特征数量相近（98 / 98 / 103），约 91% 的概念其最高 F1 差异 <code>&lt; 0.25</code>；不过只有 75% 的特征能在三个模型中同时跨过 <code>F1 &gt; 0.5</code> 阈值——整体「特征景观」相当稳定，但具体哪些特征压线过关会随训练数据采样而波动（补充 C.3）。</li>
+</ul>
+<h2 id="6-源码印证">6. 源码印证
+</h2><p><strong>架构与训练（已确认）</strong></p>
+<ul>
+<li><strong>ReLU SAE 结构</strong>：encoder 为带 bias 线性层 + ReLU，decoder 为无 bias 线性层、列向量保持单位范数（由 <code>ConstrainedAdam</code> 每步维护），encoder 与 decoder <strong>不共享权重</strong>；另有一对先减后加的 pre-encoding bias。见 <code>interplm/sae/dictionary.py:146-171,177,183</code>；<code>interplm/train/trainers/common.py:24-40</code>。</li>
+<li><strong>损失函数</strong>：实际为<strong>未平方的 L2 范数均值 + $\lambda \cdot$ L1 均值</strong>，与论文及补充材料中的「MSE」表述不一致。见 <code>interplm/train/trainers/relu.py:127-139</code>。</li>
+<li><strong>字典规模与层号</strong>：字典大小确认为 <strong>10,240</strong>（8M 32×320、650M 8×1280）；650M 采样层号确认为 <strong>[1, 9, 18, 24, 30, 33]</strong>。见 <code>interplm/sae/migration/dummy_config_esm2-8m.yaml:9-12</code>、<code>dummy_config_esm2-650m.yaml:9-12</code>；<code>interplm/sae/inference.py:24-27</code>。</li>
+<li><strong>学习率调度</strong>：LR 与 L1 默认在前 5% 步数线性 warmup（与论文一致）；代码中还包含「从 <code>steps // 2</code> 起线性衰减 LR」的默认策略，论文未提及。见 <code>interplm/train/trainers/base_trainer.py:56-59</code>；<code>common.py:81-89,131</code>。</li>
+<li><strong>Dead-feature 重采样</strong>：代码中<strong>存在该机制但默认关闭</strong>；论文未说明实际训练时是否开启（待核实）。见 <code>base_trainer.py:19</code>；<code>relu.py:177-219</code>。</li>
+</ul>
+<p><strong>评估与归一化（已确认）</strong></p>
+<ul>
+<li><strong>评估指标</strong>：精度按残基计算、召回按 domain 计算（单氨基酸概念退化为残基级）；阈值列表为 <code>[0, 0.15, 0.5, 0.6, 0.8]</code>、采用严格大于二值化、每对取 F1 最高的阈值。见 <code>interplm/analysis/concepts/calculate_f1.py:63-87</code>；<code>compare_activations.py:108,325</code>；<code>report_metrics.py:55-60</code>。</li>
+<li><strong>激活归一化</strong>：初始版 <code>e868c76</code> 确为「encoder 除 max、decoder 乘 max」的互反缩放（<code>interplm/sae/normalize.py:93-99</code>）；HEAD 版本改为保存缩放因子 buffer 并在推理时可选除法（<code>normalize.py:107-132</code>；<code>dictionary.py:176-180</code>）。subagent 观察到当前概念评估路径默认未开启该除法，疑似重构引入的 bug（个人观察，供参考）。</li>
+<li><strong>最佳模型筛选</strong>：代码中有「每概念最高 F1 求平均」的指标计算函数（<code>report_metrics.py:148</code>），但<strong>未发现</strong>自动遍历各层多个 SAE 挑选最优模型的脚本，该步骤应是在流程外手动或通过外部脚本完成的（未找到依据）。</li>
+</ul>
+<p><strong>未确认 / 论文独有数值（源码未确认）</strong></p>
+<ul>
+<li><strong>训练超参细节</strong>：batch size 2048、训练步数 500k / 200k、归一化扫描「5 万条蛋白」等设定在仓库中无对应配置（默认 batch 为 512、示例脚本为 128/256；步数无固定默认值），均属论文记录数值，<strong>源码未确认</strong>。</li>
+<li><strong>Steering 完整实验</strong>：公开仓库仅包含 NNsight 干预原语（<code>interplm/sae/intervention.py:38-70</code>，依赖 <code>nnsight 0.5.7</code>）与 fidelity 评估（零消融 / SAE 重构替换，<code>interplm/train/fidelity.py:156-207</code>），<strong>并未发布</strong> steering 实验脚本；全库（含 git 历史）均无 <code>f/4616</code> 等特征编号及 <code>MGPP</code> 序列。因此 §4.6 与 §5.6 的流程描述均以论文 Methods 为准，<strong>源码未确认</strong>。</li>
+</ul>
+<h2 id="7-优点与局限">7. 优点与局限
+</h2><p><strong>亮点与优势（作者自述 + 个人评价）</strong></p>
+<ul>
+<li><strong>方法论贡献</strong>：作者将 SAE 可解释性从「主观看图」推进到了「可定量、可复现」的阶段——<code>domain-adjusted F1</code> 利用生物注释建立客观锚点，LLM 自动解释则借助「预测激活」构建验证闭环，这两套设计都具备很强的跨领域迁移价值。</li>
+<li><strong>实用视角反转</strong>：最令人眼前一亮的是作者把「假阳性」重新定义为「数据库缺失注释」，让可解释性工具瞬间拥有了实际应用价值（辅助数据库注释质控），而不局限于事后解释。此外，跨进化距离识别功能相似性（如 <code>f/9047</code> 案例）也展现出超越传统序列比对的潜力。</li>
+</ul>
+<p><strong>研究局限（作者自述，Discussion · Limitations, p.2116）</strong></p>
+<ul>
+<li><strong>相关性局限</strong>：该方法本质上仍基于相关性——特征激活与已知属性相关并不足以确立因果关系，且高度依赖现有的局部化注释；因果验证目前仅在周期性甘氨酸这类简单模式上完成。</li>
+<li><strong>知识边界与事后合理化</strong>：LLM 解释受限于人类现有的生物学知识框架，难以描述真正「全新」的规律；作者也反思道：我们究竟是在理解模型内部机制，还是在为激活模式寻找<strong>事后合理化</strong>（post hoc explanation）？</li>
+<li><strong>模型架构限制</strong>：ESM-2 本质是掩码语言模型，并非专为自回归序列生成设计，因此 steering 的普适性与潜在副作用评估均受限；同时，目前仅分析了未掩码 token，掩码位与特殊 token 中蕴含的信息尚待探索。</li>
+<li><strong>策略占比未知</strong>：「学到的特征里究竟有多大比例属于模体记忆，又有多少对应其他计算策略」目前仍无定论。</li>
+</ul>
+<p><strong>个人补充的几点保留</strong></p>
+<ul>
+<li><strong>评估锚点偏差</strong>：将评估锚定在 Swiss-Prot 上，意味着「可解释性」在操作层面上被等价为「与现有注释对齐」，这对处于注释盲区的特征天然不利（尽管作者用 LLM 描述作了部分弥补，但两者之间 $r = 0.11$ 的弱相关也说明两套评估口径并不等价）。</li>
+<li><strong>代码与论文口径差</strong>：源码与论文在损失函数形式、batch size、训练步数以及 steering 代码开源度上存在若干差异，后续复现时需以论文参数为准并自行补全配置。</li>
+</ul>
+<h2 id="8-个人思考与启发">8. 个人思考与启发
+</h2><ol>
+<li>
+<p><strong>科学模型是可解释性研究的「理想试验场」</strong>。LLM 可解释性常苦于缺乏客观 ground truth，只能借助棋类游戏、人工标注或 LLM 自评；而蛋白质天然拥有 Swiss-Prot、InterPro 这类高质量的残基级注释，相当于自带判断「特征对不对」的客观裁判。InterPLM 的 <code>domain-adjusted F1</code> 给我们一个重要启示：<strong>为可解释性寻找一个领域内客观、可量化的锚点</strong>，有时比设计更复杂的 SAE 变体更关键。这一思路完全可以推广到基因组、材料科学、小分子等同样拥有结构化数据库的科学模型中。</p>
+</li>
+<li>
+<p><strong>「特征比注释更细」是普遍存在的粒度失配问题</strong>。数据库注释往往是粗粒度的区域或结构域，而模型特征则对应细粒度的关键位点或模体，直接套用标准分类指标会系统性地惩罚那些精准但局部的特征。按 domain 计算 recall 的处理方式简洁却切中要害，值得在任何「细粒度预测 vs 粗粒度标签」的评估场景中借鉴。</p>
+</li>
+<li>
+<p><strong>叠加态随模型规模持续存在，是一个富有信息量的「负面结果」</strong>。更大的模型并没有把概念自动解耦进单义神经元，而是选择容纳更多概念、继续维持分布式表示。这与「模型容量越大越容易直接看懂」的朴素直觉恰恰相反，也解释了为什么神经元级解读在 PLM 上始终捉襟见肘——SAE 这类「特征展开」手段不是锦上添花，而是刚需。</p>
+</li>
+<li>
+<p><strong>从相关走向因果，仍有很长的路要走</strong>。周期性甘氨酸 steering 是一个漂亮的 proof-of-concept，但它刻意挑选了最简单、可直接通过序列验证的模式。真正的考验在于能否引导「结合特异性」「溶解度」这类难以仅凭序列验证的功能属性——作者也将其列为未来方向，并点名了 ProGen2、ESM-3 等具备复杂序列设计能力的生成模型。我认为下一步的关键，是将 SAE 特征与注意力头或电路分析（circuit analysis）结合起来，厘清多个特征如何组合成<strong>可解释电路</strong>以完成具体任务（如接触预测、结合位点识别），而不仅仅停留在单个特征的层面。</p>
+</li>
+<li>
+<p><strong>近期最可落地的价值：常数时间内的功能注释初筛</strong>。作者指出，特征聚类与描述均支持预计算，面对一条新蛋白序列，只需一次前向传播加查表即可获得功能线索，省去了扫描数千个 HMM 或执行昂贵序列/结构比对的开销。作为传统生物信息学注释流程的<strong>快速前置补充</strong>（而非替代），这是当下最具有实用价值的落地点。</p>
+</li>
+<li>
+<p><strong>方法学上的改进空间</strong>：本文采用的是较为基础的 ReLU SAE；补充材料中也提到了 JumpReLU、TopK、transcoder 等前沿变体。未来若能结合更先进的字典学习架构，并对「不可解释特征」做系统性拆解（区分「受限于人类现有认知」「受限于方法瓶颈」与「本质上不可解释」三类），将会是非常值得深挖的研究方向。</p>
+</li>
+</ol>
+
+</section>
+
+
+    <footer class="article-meta article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/interplm/">InterPLM</a>
+        
+            <a href="/tags/sae/">SAE</a>
+        
+            <a href="/tags/plm/">PLM</a>
+        
+            <a href="/tags/protein-language-model/">Protein Language Model</a>
+        
+            <a href="/tags/interpretability/">Interpretability</a>
+        
+            <a href="/tags/human-assist/">Human Assist</a>
+        
+            <a href="/tags/dreamcatcher1/">DreamCatcher1</a>
+        
+    </section>
+
+
+    
+    <section class="article-copyright inline-meta">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>Licensed under CC BY-NC-SA 4.0</span>
+    </section>
+    </footer>
+
+
+    
+        <link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI&#43;WdtXRGWt2kTvGFasHpSy3SV"crossorigin="anonymous"
+            ><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG&#43;vnGctmUb0ZY0l8"crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"integrity="sha384-&#43;VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4&#43;/RRE05"crossorigin="anonymous"
+                defer
+                >
+            </script><script>
+    window.addEventListener("DOMContentLoaded", () => {
+        const elementsToRender = [".main-article", ".widget--toc"];
+
+        elementsToRender.forEach(selector => {
+            const element = document.querySelector(selector);
+            if (element) {
+                renderMathInElement(element, {
+                    delimiters: [
+                        { left: "$$", right: "$$", display: true },
+                        { left: "$", right: "$", display: false },
+                        { left: "\\(", right: "\\)", display: false },
+                        { left: "\\[", right: "\\]", display: true }
+                    ],
+                    ignoredClasses: ["gist"]
+                });
+            }
+        });
+    });
+</script>
+    
+</article>
+
+    
+
+    
+
+<aside>
+    <h2 class="section-title">相关文章</h2>
+    <div class="subsection-list">
+        <div class="article-list--tile">
+            
+                
+<article class="">
+    <a href="/p/on_measures_of_biases/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">On Measures of Biases and Harms in NLP</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/habit-and-working-memory-model/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">A habit and working memory model as an alternative account of human reward-based learning</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/topdown-rl-protein-design/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Top-down RL Protein Design</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/the_moral_psychology_of_artificial_intelligence/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">The Moral Psychology of Artificial Intelligence</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/nonequilbrium-physics-of-generative-diffusion-models/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Nonequilbrium physics of generative diffusion models</h2>
+        </div>
+    </a>
+</article>
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+
+        <script
+    src="https://giscus.app/client.js"
+    data-repo="pyfile/blog-comments"
+    data-repo-id="R_kgDOVgmd8g"
+    data-category="Comments"
+    data-category-id="DIC_kwDOVgmd8s4DKPpX"
+    data-mapping="pathname"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="bottom"
+    data-theme="light"
+    data-lang="zh-CN"
+    data-loading="lazy"
+    crossorigin="anonymous"
+    async
+></script>
+<script>
+    function setGiscusTheme(theme) {
+        let giscus = document.querySelector("iframe.giscus-frame");
+        if (giscus) {
+            giscus.contentWindow.postMessage(
+                {
+                    giscus: {
+                        setConfig: {
+                            theme: theme,
+                        },
+                    },
+                },
+                "https://giscus.app"
+            );
+        }
+    }
+
+    (function () {
+        addEventListener("message", (e) => {
+            if (event.origin !== "https://giscus.app") return;
+            handler();
+        });
+        window.addEventListener("onColorSchemeChange", handler);
+
+        function handler() {
+            if (document.documentElement.dataset.scheme === "light") {
+                setGiscusTheme('light');
+            } else {
+                setGiscusTheme('dark');
+            }
+        }
+    })();
+</script>
+
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+            2020 - 
+        
+        2026 KiKi&#39;s Blog
+    </section>
+    
+    <section class="powerby">
+        使用 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> 构建 <br />
+        主题 <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="4.0.3">Stack</a></b> 由 <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a> 设计
+    </section>
+</footer>
+
+
+    
+
+
+
+<script type="module">
+    import gallery from '\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script>
+
+    
+
+            </main>
+        </div>
+        
+<script type="text/javascript" src="/ts/main.f856840516f7c2ad1769a8f5937e3d08d6cb386e2cd2dd025ae696e0ff207958.js" defer></script>
+
+
+    </body>
+</html>

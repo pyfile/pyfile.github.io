@@ -3,7 +3,7 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://pyfile.github.io/</loc>
-    <lastmod>2026-12-03T16:27:33+08:00</lastmod>
+    <lastmod>2026-12-06T02:45:50+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en-US"
@@ -21,7 +21,7 @@
                 />
   </url><url>
     <loc>https://pyfile.github.io/categories/</loc>
-    <lastmod>2026-12-03T16:27:33+08:00</lastmod>
+    <lastmod>2026-12-06T02:45:50+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en-US"
@@ -39,37 +39,28 @@
                 />
   </url><url>
     <loc>https://pyfile.github.io/tags/dreamcatcher1/</loc>
-    <lastmod>2026-12-03T16:27:33+08:00</lastmod>
+    <lastmod>2026-12-06T02:45:50+08:00</lastmod>
+  </url><url>
+    <loc>https://pyfile.github.io/p/foldsae/</loc>
+    <lastmod>2026-12-06T02:45:50+08:00</lastmod>
   </url><url>
     <loc>https://pyfile.github.io/tags/human-assist/</loc>
-    <lastmod>2026-12-03T16:27:33+08:00</lastmod>
-  </url><url>
-    <loc>https://pyfile.github.io/tags/interplm/</loc>
-    <lastmod>2026-12-03T16:27:33+08:00</lastmod>
-  </url><url>
-    <loc>https://pyfile.github.io/p/interplm-interpretable-features-in-protein-language-models/</loc>
-    <lastmod>2026-12-03T16:27:33+08:00</lastmod>
-  </url><url>
-    <loc>https://pyfile.github.io/tags/interpretability/</loc>
-    <lastmod>2026-12-03T16:27:33+08:00</lastmod>
+    <lastmod>2026-12-06T02:45:50+08:00</lastmod>
   </url><url>
     <loc>https://pyfile.github.io/categories/paper-reading/</loc>
-    <lastmod>2026-12-03T16:27:33+08:00</lastmod>
-  </url><url>
-    <loc>https://pyfile.github.io/tags/plm/</loc>
-    <lastmod>2026-12-03T16:27:33+08:00</lastmod>
+    <lastmod>2026-12-06T02:45:50+08:00</lastmod>
   </url><url>
     <loc>https://pyfile.github.io/post/</loc>
-    <lastmod>2026-12-03T16:27:33+08:00</lastmod>
+    <lastmod>2026-12-06T02:45:50+08:00</lastmod>
   </url><url>
-    <loc>https://pyfile.github.io/tags/protein-language-model/</loc>
-    <lastmod>2026-12-03T16:27:33+08:00</lastmod>
+    <loc>https://pyfile.github.io/tags/rfdiffusion/</loc>
+    <lastmod>2026-12-06T02:45:50+08:00</lastmod>
   </url><url>
     <loc>https://pyfile.github.io/tags/sae/</loc>
-    <lastmod>2026-12-03T16:27:33+08:00</lastmod>
+    <lastmod>2026-12-06T02:45:50+08:00</lastmod>
   </url><url>
     <loc>https://pyfile.github.io/tags/</loc>
-    <lastmod>2026-12-03T16:27:33+08:00</lastmod>
+    <lastmod>2026-12-06T02:45:50+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en-US"
@@ -85,6 +76,21 @@
                 hreflang="ar"
                 href="https://pyfile.github.io/ar/tags/"
                 />
+  </url><url>
+    <loc>https://pyfile.github.io/tags/interplm/</loc>
+    <lastmod>2026-12-03T16:27:33+08:00</lastmod>
+  </url><url>
+    <loc>https://pyfile.github.io/p/interplm-interpretable-features-in-protein-language-models/</loc>
+    <lastmod>2026-12-03T16:27:33+08:00</lastmod>
+  </url><url>
+    <loc>https://pyfile.github.io/tags/interpretability/</loc>
+    <lastmod>2026-12-03T16:27:33+08:00</lastmod>
+  </url><url>
+    <loc>https://pyfile.github.io/tags/plm/</loc>
+    <lastmod>2026-12-03T16:27:33+08:00</lastmod>
+  </url><url>
+    <loc>https://pyfile.github.io/tags/protein-language-model/</loc>
+    <lastmod>2026-12-03T16:27:33+08:00</lastmod>
   </url><url>
     <loc>https://pyfile.github.io/tags/bias-measure/</loc>
     <lastmod>2026-12-01T22:27:01+08:00</lastmod>

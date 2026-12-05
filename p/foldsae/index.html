@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="Paper Reading">
+<title>FoldSAE: Learning to Steer Protein Folding Through Sparse Representations</title>
+
+
+<link rel="canonical" href="https://pyfile.github.io/p/foldsae/">
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&family=Noto+Sans+SC:wght@300;400;700&family=Noto+Serif+SC:wght@300;400;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Source+Sans+Pro&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/scss/style.min.222454aba1f90ba084cc91b521b7ace9968695b92f7cab6bc947e9df33ebf83e.css"><meta property='og:title' content="FoldSAE: Learning to Steer Protein Folding Through Sparse Representations">
+<meta property='og:description' content="Paper Reading">
+<meta property='og:url' content='https://pyfile.github.io/p/foldsae/'>
+<meta property='og:site_name' content='KiKi&#39;s Blog'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='SAE' /><meta property='article:tag' content='RFdiffusion' /><meta property='article:tag' content='Human Assist' /><meta property='article:tag' content='DreamCatcher1' /><meta property='article:published_time' content='2026-12-06T02:45:50&#43;08:00'/><meta property='article:modified_time' content='2026-12-06T02:45:50&#43;08:00'/>
+<meta name="twitter:title" content="FoldSAE: Learning to Steer Protein Folding Through Sparse Representations">
+<meta name="twitter:description" content="Paper Reading">
+    <link rel="shortcut icon" href="/R-C.ico" />
+<style>
+    ::selection {
+    color: #fff;
+    background: #557697;
+}
+</style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-gb-web@latest/lxgwwenkaigb-regular/result.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-gb-web@latest/lxgwwenkaimonogb-regular/result.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/lxgwwenkaigbscreen/result.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/lxgwwenkaimonogbscreen/result.css" />
+<style>
+	:root {
+	  --sys-font-family: "LXGW WenKai GB", -apple-system, BlinkMacSystemFont, "Segoe UI", "Droid Sans", "Helvetica Neue";
+	  --zh-font-family: "LXGW WenKai GB", "PingFang SC", "Hiragino Sans GB", "Droid Sans Fallback", "Open Sans", "Noto Sans SC", "Noto Color Emoji", "Microsoft YaHei";
+	  --base-font-family: "LXGW WenKai GB", "Open Sans", "Noto Sans SC", "Noto Color Emoji";
+	  --code-font-family: "LXGW WenKai Mono GB", "Cascadia Code", "Source Sans Pro", Menlo, Monaco, Consolas, "Courier New", monospace;
+	  --article-font-family: "LXGW WenKai GB", "PingFang SC", "Hiragino Sans GB", "Droid Sans Fallback", "Open Sans", "Noto Sans SC", "Noto Color Emoji", "Microsoft YaHei";
+	}
+</style><script>
+    window.MathJax = {
+        tex: {
+            displayMath: [["\\[", "\\]"], ["$$", "$$"]],
+            inlineMath: [["\\(", "\\)"]]
+        }
+    };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net.cn/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        <figure class="site-avatar">
+                <a href="/">
+                    <img src="/img/avatar.png" 
+                        width="157"
+                        height="150"
+                        class="site-logo"
+                        loading="lazy"
+                        alt="Avatar">
+                </a>
+                
+            </figure>
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">KiKi&#39;s Blog</a></h1>
+            <h2 class="site-description">MD means More is Different</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='https://github.com/pyfile'
+                        
+                        title="GitHub"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <polyline points="5 12 3 12 12 3 21 12 19 12" />
+  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+</svg>
+
+
+
+                
+                <span>主页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/%E5%85%B3%E4%BA%8E/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="7" r="4" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg>
+
+
+
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/archives/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>Archives</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/search/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+                
+                <span>Search</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/links/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+                
+                <span>Links</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+                    <li id="i18n-switch">  
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 5h7" />
+  <path d="M9 3v2c0 4.418 -2.239 8 -5 8" />
+  <path d="M5 9c-.003 2.144 2.952 3.908 6.7 4" />
+  <path d="M12 20l4 -9l4 9" />
+  <path d="M19.1 18h-6.2" />
+</svg>
+
+
+
+                        <select name="language" title="language" onchange="window.location.href = this.selectedOptions[0].value">
+                            
+                                
+                                
+                                    
+                                
+                                <option value="/en/" >English</option>
+                            
+                                
+                                
+                                    
+                                        
+                                    
+                                
+                                <option value="/p/foldsae/" selected>中文</option>
+                            
+                                
+                                
+                                    
+                                
+                                <option value="/ar/" >عربي</option>
+                            
+                        </select>
+                    </li>
+                
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">目录</h2>
+        
+        <div class="widget--toc">
+            <nav class="toc-nav" id="TableOfContents">
+                
+  <ol>
+    <li><a href="#一句话概括">一句话概括</a></li>
+    <li><a href="#要解决的问题">要解决的问题</a></li>
+    <li><a href="#背景速览">背景速览</a></li>
+    <li><a href="#方法定位解释干预">方法：定位、解释、干预</a>
+      <ol>
+        <li><a href="#定位逐个-block-消融">定位：逐个 block 消融</a></li>
+        <li><a href="#解释在-block-输出上训-sae">解释：在 block 输出上训 SAE</a></li>
+        <li><a href="#干预按--缩放特征">干预：按 $\lambda$ 缩放特征</a></li>
+      </ol>
+    </li>
+    <li><a href="#结果">结果</a>
+      <ol>
+        <li><a href="#二级结构可控但需注意批次差异">二级结构可控，但需注意批次差异</a></li>
+        <li><a href="#sasa-也能调但基本只能往上推">SASA 也能调，但基本只能“往上推”</a></li>
+        <li><a href="#结构保真度与有效区间">结构保真度与有效区间</a></li>
+      </ol>
+    </li>
+    <li><a href="#代码与-readme-里值得留意的细节">代码与 README 里值得留意的细节</a></li>
+    <li><a href="#思考与疑问">思考与疑问</a></li>
+    <li><a href="#速查表">速查表</a></li>
+  </ol>
+
+            </nav>
+        </div>
+    </section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            
+            
+            
+            <a href="/categories/paper-reading/" style="background-color: #2a9d8f; color: #fff;">
+                Paper Reading
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/p/foldsae/">FoldSAE: Learning to Steer Protein Folding Through Sparse Representations</a>
+        </h2>
+    
+        
+        <h3 class="article-subtitle">
+            Paper Reading
+        </h3>
+        
+    </div>
+
+    
+    
+    
+    
+    
+    
+    
+    <footer class="article-meta">
+        
+            <div class="inline-meta">
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                    <time class="article-time--published" datetime='2026-12-06T02:45:50&#43;08:00'>Dec 06, 2026</time>
+                
+
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                    <time class="article-time--reading">
+                        阅读时长: 14 分钟
+                    </time>
+                
+            </div>
+        
+
+        
+
+        
+    </footer>
+    
+</div>
+
+</header>
+
+    
+    <aside class="article-toc">
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span>目录</span>
+                </div>
+            </summary>
+            <nav class="toc-nav">
+                
+  <ol>
+    <li><a href="#一句话概括">一句话概括</a></li>
+    <li><a href="#要解决的问题">要解决的问题</a></li>
+    <li><a href="#背景速览">背景速览</a></li>
+    <li><a href="#方法定位解释干预">方法：定位、解释、干预</a>
+      <ol>
+        <li><a href="#定位逐个-block-消融">定位：逐个 block 消融</a></li>
+        <li><a href="#解释在-block-输出上训-sae">解释：在 block 输出上训 SAE</a></li>
+        <li><a href="#干预按--缩放特征">干预：按 $\lambda$ 缩放特征</a></li>
+      </ol>
+    </li>
+    <li><a href="#结果">结果</a>
+      <ol>
+        <li><a href="#二级结构可控但需注意批次差异">二级结构可控，但需注意批次差异</a></li>
+        <li><a href="#sasa-也能调但基本只能往上推">SASA 也能调，但基本只能“往上推”</a></li>
+        <li><a href="#结构保真度与有效区间">结构保真度与有效区间</a></li>
+      </ol>
+    </li>
+    <li><a href="#代码与-readme-里值得留意的细节">代码与 README 里值得留意的细节</a></li>
+    <li><a href="#思考与疑问">思考与疑问</a></li>
+    <li><a href="#速查表">速查表</a></li>
+  </ol>
+
+            </nav>
+        </details>
+    </aside>
+    
+
+    <section class="article-content">
+    
+    
+    <ul>
+<li><strong>论文</strong>：<em>FoldSAE: Learning to Steer Protein Folding Through Sparse Representations</em></li>
+<li><strong>作者</strong>：Wojciech Zarzecki、Paulina Szymczak（通讯）、Ewa Szczurek、Kamil Deja（华沙大学 / 慕尼黑 Helmholtz / 华沙理工大学）</li>
+<li><strong>发表与版本</strong>：ICLR 2026 GEM workshop；arXiv:2511.22519v2（2026-06-07）</li>
+<li><strong>代码与权重</strong>：<a class="link" href="https://github.com/wz7475/SAEtoRuleRFDiffusion"  target="_blank" rel="noopener"
+    >github.com/wz7475/SAEtoRuleRFDiffusion</a>（SAE 权重链接见仓库 README）</li>
+<li><strong>说明</strong>：本文基于论文 v2 与代码仓库整理，配图来自论文（仓库 <code>figs/</code> 目录下为同一版本）</li>
+</ul>
+<h2 id="一句话概括">一句话概括
+</h2><p>在 RFdiffusion 的第 5 个 main block 上，按残基切分激活并训练 TopK 稀疏自编码器（SAE），再用线性探针从 4736 个特征中筛出与 $\alpha$-螺旋、$\beta$-折叠和溶剂可及性（SASA）相关的特征；去噪时按系数 $\lambda$ 放大或抑制这些特征，就能调整生成骨架的二级结构组成与表面暴露程度，同时在中等 $\lambda$ 下保持结构接近天然分布。</p>
+<h2 id="要解决的问题">要解决的问题
+</h2><p>RFdiffusion 已经能生成全新的蛋白质骨架，但它的内部机制仍像个黑盒。论文开篇直指痛点：由于缺乏可解释性与可控性，我们既没法调试和验证生成过程，也难以按需定向设计，蛋白质生成在很大程度上仍是“先采样、再筛选”。</p>
+<p>为此，作者引入了<strong>稀疏自编码器（Sparse Autoencoder，SAE）</strong>。SAE 能把网络某一层的稠密激活拆解成稀疏、且更偏向“单语义”的特征：在 LLM 机械可解释性中它已是常见工具，在图像扩散模型里也已被用于概念级控制（如 SAEuron、Revelio 等）；而在蛋白质领域，InterProt 和 InterPLM 主要聚焦于 ESM2 等序列表示，<strong>结构生成模型上的 SAE 探索仍属空白</strong>。FoldSAE 切入的正是这一块。</p>
+<h2 id="背景速览">背景速览
+</h2><ul>
+<li><strong>RFdiffusion 在去噪什么</strong>：每个残基被建模为一个刚体（$C_\alpha$ 坐标 + 旋转矩阵）。全网共有 36 个 block（4 个 extra block + 32 个 main block，<code>config/base.yaml</code> 中 <code>n_extra_block: 4</code>），每个 block 并行更新 1D（MSA / state）、2D（pair）和 3D（坐标与旋转）三条 track。模型输出仅为全甘氨酸骨架，序列仍需交由 ProteinMPNN 等工具逆折叠设计。</li>
+<li><strong>TopK SAE</strong>：编码器为 $z = \text{TopK}(\text{ReLU}(W_{\text{enc}}(x - b)))$，解码器为 $\hat{x} = W_{\text{dec}} z + b$，以重构均方误差为训练目标。TopK 只保留最大的 $k$ 个潜变量、其余置零；解码器的每一列可视为一个“特征”，训练完成后可直接对特定特征做干预。</li>
+<li><strong>两类评估性质</strong>：
+<ol>
+<li><strong>二级结构</strong>：用 STRIDE 标注后，按 Rost &amp; Sander 归类方案将 8 态合并为 helix（H/G/I）、strand（E/B）与 coil 三类，统计各占残基总数的比例。</li>
+<li><strong>SASA</strong>：使用 FreeSASA 的 Shrake–Rupley 算法仅按骨架原子计算；训练探针时使用<strong>逐残基 SASA</strong>，评估整体生成效果时则看<strong>整条骨架的总 SASA</strong>。</li>
+</ol>
+</li>
+</ul>
+<h2 id="方法定位解释干预">方法：定位、解释、干预
+</h2><p>整个工作流分为<strong>定位、解释、干预</strong>三步，Fig. 1 展示的是第三步的干预机制。</p>
+<p><img alt="方法总览" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.1.png"></p>
+<p><em>Fig. 1：从目标 block 提取激活并经 SAE 编码为稀疏特征；与目标正相关的特征乘 $(1+\lambda)$，负相关的乘 $(1-\lambda)$，其余保持不变，随后解码回注网络。</em></p>
+<h3 id="定位逐个-block-消融">定位：逐个 block 消融
+</h3><p>所谓对第 $n$ 个 block 做消融，就是直接用第 $n-1$ 个 block 的输出替代其输出（沿用 SAEuron 的思路）。逐一消融各 block 并采样骨架，寻找让目标性质统计量偏离最大的 block：</p>
+$$m^* = \arg\max_m \left| S(M_{\text{orig}}) - S(M_{\setminus m}) \right|$$<p>最终锁定的是 <strong><code>main_04</code></strong>：消融它之后几乎不再生成 $\alpha$-螺旋（Fig. 10 中 helix score 从基线约 0.44 跌至约 0.03），同时 SASA 分布的偏离度在所有 block 中也最大（见论文 Fig. 11）。后续实验均固定在该 block 上展开。</p>
+<p><img alt="block 消融" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.2.png"></p>
+<p><em>Fig. 10：逐 block 消融后的 helix score。<code>main_04</code> 是唯一将螺旋比例压至接近 0 的 block。</em></p>
+<p>这张图有两个细节值得留意：</p>
+<ol>
+<li>消融 <code>main_02</code>、<code>main_06</code>、<code>main_14</code> 反而推高了螺旋比例（例如 <code>main_02</code> 达到约 0.71），说明这些 block 在一定程度上会把生成往非螺旋方向拉。</li>
+<li>最右侧 <code>main_32</code> 的柱高与 <code>none</code> 基线几乎一致。论文说明 main block 共 32 个（合法索引为 <code>0–31</code>），而 <code>ablations.sh</code> 的循环上界由命令行参数控制，因此我推测 <code>x=32</code> 这次并未实际消融任何 block，相当于重跑了一遍基线（该推测不影响 <code>main_04</code> 的核心结论）。</li>
+</ol>
+<p>此外，索引命名容易混淆：论文里的 <code>main_04</code> 对应配置中的 <code>simulator.main_block.4</code>，即<strong>第 5 个 main block</strong>；算上前面的 extra block，它在整个网络中是<strong>第 9 个 block</strong>。</p>
+<h3 id="解释在-block-输出上训-sae">解释：在 block 输出上训 SAE
+</h3><ul>
+<li><strong>采样与切分</strong>：无条件生成 1200 条骨架，在每个去噪时间步采集 block 4 的输出，按残基切分为 patch，以单个残基作为训练样本。</li>
+<li><strong>实际切分的是哪部分（代码细节）</strong>：论文表述为“把 block 输出展平成 $l$ 段，每个残基的嵌入作为一个 patch”，但落到代码（<code>blockoutputtransformation.py</code>）时还多了一层拆分。block 输出包含 6 个张量：MSA（256 维/残基）、pair（128 维/残基对）、旋转矩阵（$3\times 3$）、平移（3）、state（8）和 torsion（$10\times 2$）。代码将它们拆成 <code>pair</code> 与 <code>non-pair</code>（256 + 9 + 3 + 8 + 20 = 296 维）两类；虽然仓库预留了双路训练与 hook 接口，但论文实验仅启用了 <code>non-pair</code>（<code>block4.yaml</code> 中 <code>sae_pair_path: null</code>），2D 的 pair track 原样直通。读到正文“所有激活过自编码器”时，需要知道这个前提。</li>
+<li><strong>超参数与网格搜索</strong>：将 296 维扩展 16 倍得到 <strong>4736 个特征</strong>，设 $k=64$、学习率 <code>1e-4</code>、训练 50,000 步、batch size 为 4096，最终 explained variance 达到 <strong>99.1%</strong>。作者将激活频率 <code>&lt; 1e-6</code> 的定义为死特征，频率 <code>&gt; 1e-2</code> 的定义为高频特征（这类特征往往混杂多种语义，见附录 Fig. 9）。Table 1 在扩展倍数（2–32）、$k$（32–512）与学习率（5 档）上做了网格搜索，最终选型兼顾了重构解释度、死特征比例与高频特征比例。</li>
+<li><strong>线性探针</strong>：另行生成 10,000 个蛋白，缓存 SAE 编码器激活并与 STRIDE 二级结构标注对齐（Fig. 12），在固定特征上训练逻辑回归分类器。二级结构采用 one-vs-rest（helix vs. rest、strand vs. rest）并按类别加权缓解不平衡；SASA 则按 25% 与 75% 分位数划分为高、低两类。</li>
+</ul>
+<p><img alt="探针数据集构建" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.3.png"></p>
+<p><em>Fig. 12：生成蛋白并缓存各时间步的 block 激活、按残基切分；经 SAE 编码器提取残基级特征，并与 STRIDE 二级结构标注对齐。</em></p>
+<p>时间无关探针（混合所有时间步训练）在 AUC 上分别达到：helix <strong>94.1%</strong>、strand <strong>93.3%</strong>、高 SASA <strong>81.78%</strong>、低 SASA <strong>78.86%</strong>；README 给出的平衡准确率（balanced accuracy）则为 helix <strong>84.1%</strong>、strand <strong>83.0%</strong>。</p>
+<p><img alt="探针精度随时间步变化" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.4.png"></p>
+<p><em>Fig. 13：按单一时间步分别训练的探针表现（横轴从 $t=50$ 到 $t=1$），菱形标记为时间无关探针。</em></p>
+<p>Fig. 13 是整篇论文里信息量很足的一张图：在 $t=50$ 到 $40$ 的去噪早期，探针平衡准确率仅约 <code>0.52–0.6</code>，接近随机猜测；到 $t \approx 30$ 跃升至 <code>0.9</code> 以上，后半段逼近 <code>0.99</code>。这说明去噪早期 SAE 特征中几乎还不存在可线性读取的二级结构信息，相关结构信号是在去噪中后期逐步“长出来”的。论文将其概括为时间无关探针“表现稳健”，更贴切地说，它更像是落在两端极端之间的折中结果（平衡准确率约 0.83）。</p>
+<ul>
+<li><strong>特征筛选</strong>：仅保留在两个相关分类器（如 helix 与 strand）上权重均超过阈值、且<strong>符号相反</strong>的特征。Fig. 15 能直观看到这种对称性：权重绝对值较大的位置，蓝橙两色常成对出现、方向相反。论文正文未写明最终阈值，干预脚本将其设为 sweep 超参之一（Fig. 16 展示了阈值从 <code>0.05</code> 到 <code>0.35</code> 时剩余特征数的变化）。</li>
+</ul>
+<p><img alt="探针系数" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.5.png"></p>
+<p><em>Fig. 15：helix（蓝）与 strand（橙）探针在各特征上的权重分布；$|w| \ge 0.1$ 以实线绘制，其余为虚线。</em></p>
+<h3 id="干预按--缩放特征">干预：按 $\lambda$ 缩放特征
+</h3><p>选定目标特征集后，前向传播时激活先过 SAE 编码器，再按规则缩放潜变量后解码：与目标正相关的特征乘 $(1+\lambda)$，负相关的乘 $(1-\lambda)$，其余不变。$\lambda = 0$ 为不干预，$\lambda > 0$ 推向目标，$\lambda < 0$ 推离目标。</p>
+<ul>
+<li><strong>门控机制</strong>：正文提到干预前会用探针判断残基是否已具备目标属性，仅对尚不具备的残基施加强度缩放。代码实现更细：<code>interventionhook.py</code> 中 $\lambda > 0$ 时仅干预“尚未属于目标类”的残基，$\lambda < 0$ 时则仅干预“已属于目标类”的残基；缩放后还会再过一层 <code>ReLU</code>，避免 $\lambda > 1$ 时被抑制特征翻转为负值。</li>
+<li><strong>重建误差补偿与代码差异</strong>：附录 D 提到，直接用 SAE 重建替换原激活会引入重构误差并在后续层累积。补偿思路是先不干预跑一次重构拿到误差，再把带干预的重建结果加上误差，使最终输出等价于“原始激活 + 干预增量”（代价是每个时间步需跑两次 SAE 前向）。
+<ul>
+<li><strong>注意论文与代码符号不一致</strong>：附录 D 写成 $E = \hat{\Gamma} - \Gamma$ 并返回 $\hat{\Gamma}' + E$，这会让误差翻倍而非抵消；而 <code>interventionhook.py</code> 实际写的是 <code>e = x - x2</code> 并返回 <code>x3 + e</code>（即 $\hat{\Gamma}' + (\Gamma - \hat{\Gamma})$）。<strong>以代码实现为准</strong>。</li>
+</ul>
+</li>
+<li><strong>Hook 注册方式</strong>：<code>HookedRoseTTAFoldModel.py</code> 支持按时间步分别注册独立 hook，或单一 hook 跨所有时间步生效。仓库自带的 <code>block4.yaml</code> 采用前者，键 <code>1–13</code> 即对应时间步。</li>
+</ul>
+<h2 id="结果">结果
+</h2><h3 id="二级结构可控但需注意批次差异">二级结构可控，但需注意批次差异
+</h3><p><img alt="转向曲线" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.6.png"></p>
+<p><em>Fig. 2：左图为朝 helix 转向时各二级结构占比随 $\lambda$ 的变化；右图为朝高 SASA 转向时骨架总 SASA 随 $\lambda$ 的变化。</em></p>
+<p>在朝 helix 转向的实验中（Fig. 2 左），当 $\lambda$ 从 <code>-0.5</code> 升至 <code>0.5</code>，helix 占比从约 <code>0.3</code> 升至约 <code>0.75</code>，strand 从约 <code>0.47</code> 降至 <code>0.1</code> 以下，coil 从约 <code>0.23</code> 微降至约 <code>0.17</code>，整体呈近似单调变化。附录 Fig. 6 补充了朝 strand 转向的反向趋势：strand 占比从约 <code>0.04</code> 升至约 <code>0.40</code>，helix 则从约 <code>0.81</code> 降至约 <code>0.30</code>。</p>
+<p>看图时有个小提醒：两组实验的 $\lambda=0$ 似乎是独立采样的批次，初始组成并不相同（helix 占比分别在 <code>0.65</code> 和 <code>0.48</code> 附近），批次间本身的波动也不小，因此<strong>看整体趋势比抠单个数据点更可靠</strong>。</p>
+<p><img alt="定性结构" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.7.png"></p>
+<p><em>Fig. 3(a)：同一随机种子在 $\lambda \in \{-0.5, -0.25, 0, 0.25, 0.5\}$ 下生成的骨架。</em></p>
+<p>Fig. 3(a) 展示了单条骨架上的定性变化：$\lambda$ 越大螺旋越明显，负向干预则显著减少螺旋。</p>
+<h3 id="sasa-也能调但基本只能往上推">SASA 也能调，但基本只能“往上推”
+</h3><p>朝高 SASA 转向时（Fig. 2 右及附录 Fig. 6 右），$\lambda \le 0.4$ 时相对基线的变化在 <code>-20</code> 到 <code>+40 Å²</code> 之间波动；$\lambda \ge 0.6$ 后逐步升至 <code>+100 Å²</code> 以上，在 $\lambda = 1.0$ 时约为 <code>+185 Å²</code>。相比约 <code>8050 Å²</code> 的基线，整体变化幅度仅约 <strong>1%–2%</strong>；而往负方向几乎压不下去。作者解释称，训练分布本身偏向紧凑的天然折叠，SASA 已处于较低水平，向上拓展空间有限，向下压缩余地更小。</p>
+<p><img alt="SASA 转向的定性结构" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.8.png"></p>
+<p><em>Fig. 3(b)：$\lambda \in \{-0.15, 0, 0.15, 0.3, 0.45\}$ 下按表面静电势着色的生成骨架。</em></p>
+<p>Fig. 3(b) 的表面着色图在视觉上差异并不显著，这一组结论主要还是依赖定量统计。</p>
+<h3 id="结构保真度与有效区间">结构保真度与有效区间
+</h3><p>作者使用 ESM3 提取骨架嵌入，并用 FBD（<em>seqme</em> 为蛋白质适配的 Fréchet 距离）衡量生成分布与参考集的差异。这里有一个很讲究的评估细节：参考蛋白会按当前生成批次的 helix/strand 比例（或 SASA）做<strong>重加权</strong>，从而剥离“螺旋变多”这类符合预期转向的组成变化，让 FBD 更纯粹地反映结构分布偏离。</p>
+<p><img alt="二级结构干预的 FBD" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.9.png"></p>
+<p><em>Fig. 4(a)：二级结构干预下 FBD（实线，左轴）和 design success ratio（虚线，右轴）随 $\lambda$ 的变化。</em></p>
+<p><img alt="SASA 干预的 FBD" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.10.png"></p>
+<p><em>Fig. 4(b)：SASA 干预下的对应指标变化。</em></p>
+<ul>
+<li><strong>二级结构干预（Fig. 4a）</strong>：在 $\lambda \in [-0.35, 0.15]$ 区间内 FBD 相对平稳（约 <code>0.6–0.9 × 10⁶</code>）；当 $\lambda > 0.3$ 时 FBD 升至 <code>2–3.6 × 10⁶</code>，成功率从约 <code>0.97</code> 降至 <code>0.85–0.9</code>；当 $\lambda = -0.5$ 时 FBD 也升至约 <code>3 × 10⁶</code>，但成功率仍维持在 <code>0.97</code> 左右。</li>
+<li><strong>SASA 干预（Fig. 4b）</strong>：从 $\lambda \approx 0.4$ 起 FBD 陡增（<code>0.4</code> 时约 <code>2.1 × 10⁶</code>，<code>0.45</code> 时约 <code>4.0 × 10⁶</code>，<code>0.75</code> 时约 <code>6.7 × 10⁶</code>），$\lambda \ge 0.4$ 后成功率在 <code>0.72–0.93</code> 波动。</li>
+</ul>
+<p>论文得出的大致安全区间是 <strong>$|\lambda| \lesssim 0.4$</strong>，超出后结构质量开始明显退化，且 SASA 可控窗口比二级结构更窄。不过，论文与仓库均未明确给出 <code>design success ratio</code> 的具体判定标准，现有仓库流水线中也主要看到 ProteinMPNN 逆折叠环节（<code>protein-struct-pipe</code> 子模块未检出）。</p>
+<h2 id="代码与-readme-里值得留意的细节">代码与 README 里值得留意的细节
+</h2><p>按 README 的梳理，完整复现链路大致分为四步：</p>
+<ol>
+<li><strong>消融定位</strong>：<code>scripts/ablations/ablations.sh</code></li>
+<li><strong>采集激活并训 SAE</strong>：<code>collect_activations.sh</code>、<code>train.py</code></li>
+<li><strong>构建探针数据、训练探针与选特征</strong>：<code>probes_ds_from_block_act.sh</code>、<code>probes_sweep.sh</code>、<code>coefs_visualization.ipynb</code></li>
+<li><strong>运行干预与评估</strong>：<code>sweep_structure_interventions.sh</code>、<code>eval_pipeline.sh</code>、<code>validate_structure.sh</code></li>
+</ol>
+<p>实际翻代码和配置时，有几个坑值得提前避开：</p>
+<ul>
+<li><strong>遗留路径坑</strong>：<code>config/saeinterventions/block4.yaml</code> 中 <code>intervention_indices_for_non_pair</code> 指向 <code>Cytoplasm_*_indices.pt</code>，这是作者另一项亚细胞定位干预实验（<code>scripts/subcellular_interventions/</code>）遗留的配置，复现结构干预时需替换为自己的特征索引文件。</li>
+<li><strong>README 与论文 v2 口径不同</strong>：README 展示的图使用 $\lambda \in [-5, 5]$ 与 ESM2 + FBD/MMD，各 $\lambda$ 下 FBD 均在 <code>92</code> 左右并得出“非零 $\lambda$ 无显著偏离”的结论；而论文 v2 使用 $\lambda \in [-0.5, 0.5]$（SASA 至 <code>1.0</code>）、ESM3 + 重加权 FBD，并明确指出 $|\lambda| > 0.4$ 会退化。<strong>阅读与复现请以论文 v2 为准</strong>。</li>
+<li><strong>SAE 实现扩展性</strong>：<code>universaldiffsae/universalsae.py</code> 实现了 PatchTopK、BatchTopK、SampleTopK 与 AuxK 损失，默认按 patch 取 top-k。</li>
+<li><strong>结构速查</strong>：仓库中的 <code>notes/breaking-down-code.md</code> 对 RFdiffusion 代码结构与三轨注意力融合位置做了清晰梳理，适合快速上手。</li>
+</ul>
+<h2 id="思考与疑问">思考与疑问
+</h2>
+    <blockquote>
+        <p>这一节记录的是我个人的观察与质疑，不代表论文结论。</p>
+
+    </blockquote>
+<ol>
+<li><strong>定位方式偏启发式，且漏掉了 2D pair track</strong>：单 block 消融影响最大，不代表相关语义“只驻留于此”。更关键的是，目前只对 <code>non-pair</code> 训了 SAE，而 pair track 正是 RFdiffusion 融合与传递成对空间/几何信息的核心通道，缺席这块解释会让 3D 几何机制的拼图少一块。</li>
+<li><strong>去噪早期的干预可能像“盲调”</strong>：Fig. 13 显示 $t > 40$ 时探针几乎接近随机，但门控逻辑却依赖探针判定，这会导致早期大量残基被判为“尚未具备目标属性”而持续被改写。代码已支持按时间步注册 hook，如果只在中后期时间步施加干预，效果与保真度会不会更好？论文暂未做这组消融。</li>
+<li><strong>特征阈值缺乏量化准则</strong>：探针系数的筛选阈值如何设定尚无明确规则，Fig. 16 仅展示了不同阈值下的剩余特征数量。</li>
+<li><strong>缺少与原生可控手段的直接对比</strong>：RFdiffusion 本身支持 fold conditioning（如二级结构/邻接信息）和 guiding potentials。相比这些既有方法，SAE steering 在可控粒度、泛化性或工程成本上的优势与边界究竟在哪里，这是我认为最值得补的对比实验。</li>
+<li><strong>评估仍停留在较粗粒度的统计量</strong>：二级结构比例与 SASA 属于宏观属性，尚缺少完整的自洽性验证（如 ProteinMPNN 逆折叠后再用结构预测模型回测 scTM/scRMSD），同时 <code>design success</code> 的定义也需进一步明确。</li>
+<li><strong>仅骨架表征限制了 SASA 的真实性</strong>：不含侧链时计算的 SASA 偏低且偏离真实物理表面。作者在结论中也坦承了这一点，并指出该框架具备模型无关性，未来可向全原子结构生成模型迁移。</li>
+<li><strong>摘要与正文实验范围存在落差</strong>：摘要提及在 <em>de novo</em> 与 <em>analogue</em> 生成上均做验证，但正文实验集中在无条件生成，缺少 partial diffusion 相关结果；另外 v2 附录 F 残留了一句作者批注，摘要中也有 <code>anlogue</code> 拼写笔误，阅读时不必过度纠结。</li>
+</ol>
+<h2 id="速查表">速查表
+</h2><div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th>项目</th>
+					<th>关键信息</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>干预目标层</td>
+					<td><code>simulator.main_block.4</code>（第 5 个 main block，全网第 9 个 block）</td>
+			</tr>
+			<tr>
+					<td>残基级特征维度</td>
+					<td>296（MSA 256 + 旋转 9 + 平移 3 + state 8 + torsion 20）</td>
+			</tr>
+			<tr>
+					<td>SAE 结构</td>
+					<td>TopK，16 倍扩张至 <strong>4736</strong> 特征，$k = 64$</td>
+			</tr>
+			<tr>
+					<td>SAE 训练配置</td>
+					<td>1200 条无条件骨架全时间步；50k 步，batch 4096，lr <code>1e-4</code>；explained variance <strong>99.1%</strong></td>
+			</tr>
+			<tr>
+					<td>线性探针表现</td>
+					<td>10,000 蛋白 one-vs-rest 逻辑回归；AUC：helix <strong>94.1%</strong>、strand <strong>93.3%</strong>、高 SASA <strong>81.78%</strong>、低 SASA <strong>78.86%</strong></td>
+			</tr>
+			<tr>
+					<td>$\lambda$ 有效区间</td>
+					<td>二级结构约 $</td>
+			</tr>
+			<tr>
+					<td>分布评估指标</td>
+					<td>ESM3 嵌入 + FBD（参考集按 helix/strand 比例或 SASA 重加权）</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>文中涉及的关键参考文献：RFdiffusion（Watson et al., 2023）、SAEuron（Cywiński &amp; Deja, 2025）、InterProt（Adams et al., 2025）、InterPLM（Simon &amp; Zou, 2025）、seqme（Møller-Larsen et al., 2025）。</p>
+
+</section>
+
+
+    <footer class="article-meta article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/sae/">SAE</a>
+        
+            <a href="/tags/rfdiffusion/">RFdiffusion</a>
+        
+            <a href="/tags/human-assist/">Human Assist</a>
+        
+            <a href="/tags/dreamcatcher1/">DreamCatcher1</a>
+        
+    </section>
+
+
+    
+    <section class="article-copyright inline-meta">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>Licensed under CC BY-NC-SA 4.0</span>
+    </section>
+    </footer>
+
+
+    
+        <link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI&#43;WdtXRGWt2kTvGFasHpSy3SV"crossorigin="anonymous"
+            ><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG&#43;vnGctmUb0ZY0l8"crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"integrity="sha384-&#43;VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4&#43;/RRE05"crossorigin="anonymous"
+                defer
+                >
+            </script><script>
+    window.addEventListener("DOMContentLoaded", () => {
+        const elementsToRender = [".main-article", ".widget--toc"];
+
+        elementsToRender.forEach(selector => {
+            const element = document.querySelector(selector);
+            if (element) {
+                renderMathInElement(element, {
+                    delimiters: [
+                        { left: "$$", right: "$$", display: true },
+                        { left: "$", right: "$", display: false },
+                        { left: "\\(", right: "\\)", display: false },
+                        { left: "\\[", right: "\\]", display: true }
+                    ],
+                    ignoredClasses: ["gist"]
+                });
+            }
+        });
+    });
+</script>
+    
+</article>
+
+    
+
+    
+
+<aside>
+    <h2 class="section-title">相关文章</h2>
+    <div class="subsection-list">
+        <div class="article-list--tile">
+            
+                
+<article class="">
+    <a href="/p/interplm-interpretable-features-in-protein-language-models/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">InterPLM: discovering interpretable features in protein language models via sparse autoencoders</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/on_measures_of_biases/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">On Measures of Biases and Harms in NLP</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/habit-and-working-memory-model/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">A habit and working memory model as an alternative account of human reward-based learning</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/topdown-rl-protein-design/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Top-down RL Protein Design</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/the_moral_psychology_of_artificial_intelligence/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">The Moral Psychology of Artificial Intelligence</h2>
+        </div>
+    </a>
+</article>
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+
+        <script
+    src="https://giscus.app/client.js"
+    data-repo="pyfile/blog-comments"
+    data-repo-id="R_kgDOVgmd8g"
+    data-category="Comments"
+    data-category-id="DIC_kwDOVgmd8s4DKPpX"
+    data-mapping="pathname"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="bottom"
+    data-theme="light"
+    data-lang="zh-CN"
+    data-loading="lazy"
+    crossorigin="anonymous"
+    async
+></script>
+<script>
+    function setGiscusTheme(theme) {
+        let giscus = document.querySelector("iframe.giscus-frame");
+        if (giscus) {
+            giscus.contentWindow.postMessage(
+                {
+                    giscus: {
+                        setConfig: {
+                            theme: theme,
+                        },
+                    },
+                },
+                "https://giscus.app"
+            );
+        }
+    }
+
+    (function () {
+        addEventListener("message", (e) => {
+            if (event.origin !== "https://giscus.app") return;
+            handler();
+        });
+        window.addEventListener("onColorSchemeChange", handler);
+
+        function handler() {
+            if (document.documentElement.dataset.scheme === "light") {
+                setGiscusTheme('light');
+            } else {
+                setGiscusTheme('dark');
+            }
+        }
+    })();
+</script>
+
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+            2020 - 
+        
+        2026 KiKi&#39;s Blog
+    </section>
+    
+    <section class="powerby">
+        使用 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> 构建 <br />
+        主题 <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="4.0.3">Stack</a></b> 由 <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a> 设计
+    </section>
+</footer>
+
+
+    
+
+
+
+<script type="module">
+    import gallery from '\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script>
+
+    
+
+            </main>
+        </div>
+        
+<script type="text/javascript" src="/ts/main.f856840516f7c2ad1769a8f5937e3d08d6cb386e2cd2dd025ae696e0ff207958.js" defer></script>
+
+
+    </body>
+</html>

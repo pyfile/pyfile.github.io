@@ -5,17 +5,35 @@
         <description>Recent content in Tags on KiKi&#39;s Blog</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-CN</language>
-        <lastBuildDate>Mon, 07 Dec 2026 17:03:48 +0800</lastBuildDate><atom:link href="https://pyfile.github.io/tags/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Mon, 07 Dec 2026 19:23:29 +0800</lastBuildDate><atom:link href="https://pyfile.github.io/tags/index.xml" rel="self" type="application/rss+xml" /><item>
+            <title>DPO</title>
+            <link>https://pyfile.github.io/tags/dpo/</link>
+            <pubDate>Mon, 07 Dec 2026 19:23:29 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/dpo/</guid>
+            <description></description>
+        </item><item>
             <title>DreamCatcher1</title>
             <link>https://pyfile.github.io/tags/dreamcatcher1/</link>
-            <pubDate>Mon, 07 Dec 2026 17:03:48 +0800</pubDate>
+            <pubDate>Mon, 07 Dec 2026 19:23:29 +0800</pubDate>
             <guid>https://pyfile.github.io/tags/dreamcatcher1/</guid>
             <description></description>
         </item><item>
             <title>Human Assist</title>
             <link>https://pyfile.github.io/tags/human-assist/</link>
-            <pubDate>Mon, 07 Dec 2026 17:03:48 +0800</pubDate>
+            <pubDate>Mon, 07 Dec 2026 19:23:29 +0800</pubDate>
             <guid>https://pyfile.github.io/tags/human-assist/</guid>
+            <description></description>
+        </item><item>
+            <title>Physio-DPO</title>
+            <link>https://pyfile.github.io/tags/physio-dpo/</link>
+            <pubDate>Mon, 07 Dec 2026 19:23:29 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/physio-dpo/</guid>
+            <description></description>
+        </item><item>
+            <title>Test: Kimi-K3.1-Pro</title>
+            <link>https://pyfile.github.io/tags/test-kimi-k3.1-pro/</link>
+            <pubDate>Mon, 07 Dec 2026 19:23:29 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/test-kimi-k3.1-pro/</guid>
             <description></description>
         </item><item>
             <title>PLM</title>
@@ -30,10 +48,22 @@
             <guid>https://pyfile.github.io/tags/sae/</guid>
             <description></description>
         </item><item>
+            <title>Test: DeepSeekV4Pro</title>
+            <link>https://pyfile.github.io/tags/test-deepseekv4pro/</link>
+            <pubDate>Mon, 07 Dec 2026 17:03:48 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/test-deepseekv4pro/</guid>
+            <description></description>
+        </item><item>
             <title>RFdiffusion</title>
             <link>https://pyfile.github.io/tags/rfdiffusion/</link>
             <pubDate>Sun, 06 Dec 2026 02:45:50 +0800</pubDate>
             <guid>https://pyfile.github.io/tags/rfdiffusion/</guid>
+            <description></description>
+        </item><item>
+            <title>Test: GLM-5.4</title>
+            <link>https://pyfile.github.io/tags/test-glm-5.4/</link>
+            <pubDate>Sun, 06 Dec 2026 02:45:50 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/test-glm-5.4/</guid>
             <description></description>
         </item><item>
             <title>InterPLM</title>
@@ -54,6 +84,12 @@
             <guid>https://pyfile.github.io/tags/protein-language-model/</guid>
             <description></description>
         </item><item>
+            <title>Test: Qwen4-Max</title>
+            <link>https://pyfile.github.io/tags/test-qwen4-max/</link>
+            <pubDate>Thu, 03 Dec 2026 16:27:33 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/test-qwen4-max/</guid>
+            <description></description>
+        </item><item>
             <title>Bias Measure</title>
             <link>https://pyfile.github.io/tags/bias-measure/</link>
             <pubDate>Tue, 01 Dec 2026 22:27:01 +0800</pubDate>
@@ -70,6 +106,12 @@
             <link>https://pyfile.github.io/tags/psychology/</link>
             <pubDate>Tue, 01 Dec 2026 22:27:01 +0800</pubDate>
             <guid>https://pyfile.github.io/tags/psychology/</guid>
+            <description></description>
+        </item><item>
+            <title>Test: DeepSeek Flash</title>
+            <link>https://pyfile.github.io/tags/test-deepseek-flash/</link>
+            <pubDate>Tue, 01 Dec 2026 22:27:01 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/test-deepseek-flash/</guid>
             <description></description>
         </item><item>
             <title>Human Behaviour</title>

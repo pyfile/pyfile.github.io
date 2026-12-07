@@ -543,7 +543,7 @@ $$\text{Precision}=\frac{TP}{TP+FP}\ (\text{残基级}),\qquad \text{Recall}_{\t
 <h2 id="5-实验与结果">5. 实验与结果
 </h2><h3 id="51-sae-特征远比神经元可解释">5.1 SAE 特征远比神经元可解释
 </h3><p>在 ESM-2-8M 上，单个神经元每层最多只有 46 个清晰的概念关联，全程仅覆盖 <strong>15 个</strong>不同概念；而 SAE 每层最多拥有 <strong>2,309 个</strong> <code>F1 &gt; 0.5</code> 的特征，累计覆盖 <strong>143 个</strong>概念（Results, p.2111；Fig.2）。从 F1 分布来看，训练后的 SAE 特征 &gt; 原始神经元 &gt; 随机权重 SAE（Fig.2a）。随机权重对照尤为关键：它<strong>一个 Swiss-Prot 生物概念都提取不出来</strong>，却依然有数百个特征强烈对应单个氨基酸类型（补充 Fig.5b）——这说明「识别氨基酸种类」可能源于数据分布本身，而「识别高级生物概念」则必须依赖模型学到的权重。</p>
-<p><img alt="SAE 特征 vs 神经元的概念关联" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-11.2.png"></p>
+<p><img alt="SAE 特征 vs 神经元的概念关联" class="gallery-image" data-flex-basis="397px" data-flex-grow="165" height="889" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-11.2.png" srcset="/figure-11.2_2775832926233867201_hu_92dfc21018001827.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-11.2.png 1472w" width="1472"></p>
 <p><em>图 2｜SAE 特征比 ESM 神经元更强地关联 Swiss-Prot 概念。a：8M 各层 F1 分布（粉=训练 SAE，蓝=神经元，绿=随机权重 SAE）。b：F1 &gt; 0.5 的特征数随层数递增，第 5 层达到峰值 2,309。c：650M 六层中 SAE 最高 F1 达 0.95–1.0，神经元仅 0.6–0.7。d：650M 在全部 14 类概念上均领先 8M。（来源：论文 Figure 2, p.2110）</em></p>
 <h3 id="52-规模效应与叠加态">5.2 规模效应与叠加态
 </h3><p>650M 模型（嵌入维度 1280，为 8M 的 4 倍）的 SAE 特征概念检测精度持续高于神经元（Fig.2c），表明<strong>即便模型容量增大，神经元依然保持多义性</strong>。650M 仅采样 6 层就识别出 <strong>427 个</strong>概念，而 8M 全部 6 层为 <strong>143 个</strong>（约 3 倍），尤其在酶活性、核酸互作、结构元件等类别上扩张最为显著（Fig.2d）。作者据此得出结论：PLM 扩容并不是把概念「解耦」进单义神经元，而是<strong>维持分布式叠加编码，同时容纳更多概念</strong>。</p>
@@ -558,12 +558,12 @@ $$\text{Precision}=\frac{TP}{TP+FP}\ (\text{残基级}),\qquad \text{Recall}_{\t
 <li><strong>激酶结合位点簇</strong>：<code>f/9853</code>、<code>f/8704</code>、<code>f/3281</code> 三个特征均识别激酶，但空间偏好各有侧重——有的专盯催化环前的保守 $\alpha\text{e}/\text{VI}$，有的聚焦催化环附近的不同区域；各自在最大激活样本上的激活值均超过 0.8（Fig.3d,e）。</li>
 <li><strong>TBDR β-桶簇</strong>：三个特征虽然都与 TonB 依赖受体（TBDR）β-桶相关，但特异性呈现明显的层级梯度——<code>f/1503</code> 是高纯度的 TBDR 检测器（F1 = 0.998，P = R = 1.0）；<code>f/2469</code>（F1 = 0.793）识别跨膜糖通道 β-桶；<code>f/9564</code>（F1 = 0.611）则响应更泛化的 β-桶结构。这体现了嵌入空间中「特化检测器」与「通用检测器」并存的自然层级（Fig.3f,g）。</li>
 </ul>
-<p><img alt="特征聚类与特异性" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-11.3.png"></p>
+<p><img alt="特征聚类与特异性" class="gallery-image" data-flex-basis="193px" data-flex-grow="80" height="1828" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-11.3.png" srcset="/figure-11.3_868243270564067861_hu_4d8b6cf1943fddfe.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-11.3.png 1472w" width="1472"></p>
 <p><em>图 3｜特征激活模式多样、按功能聚类且特异性分层。a：蛋白组覆盖度 × 蛋白内激活强度的分布；b：结构聚类 vs 序列聚类的效应量；c：字典向量 UMAP 聚类；d–e：激酶簇；f–g：TBDR β-桶簇的特异性梯度。（来源：论文 Figure 3, 图注 p.2111 / 面板 p.2112）</em></p>
 <p>作者还通过比较「结构邻近 vs 序列邻近」来刻画特征的激活几何：以最大激活位点为中心，分别统计序列上 $\pm 2$ 位以及三维空间中 $C_\alpha$ 距离 $\le 6\,\text{\AA}$ 邻居的平均激活值，相对随机置换做配对 $t$ 检验与 Cohen&rsquo;s $d$，经 Bonferroni 校正后划分出「结构型 / 序列型 / 兼具」三种模式（Methods · Feature analysis）。补充表 2 显示，结构型特征数量随网络加深而增加（L1 129 → L6 359），典型代表包括半胱氨酸对、亮氨酸富集重复、锌指、ANK 重复等。</p>
 <h3 id="54-llm-描述质量">5.4 LLM 描述质量
 </h3><p>在 1,240 个抽样特征上，LLM 预测激活与实测激活的 <strong>Pearson $r$ 中位数达到 0.72</strong>（Fig.4b）。高相关代表如 <code>f/7404</code>（$r = 0.99$，识别 HTH tetR 型转录调控因子的 DNA 识别螺旋）、<code>f/10091</code>（$r = 0.83$，N-乙酰转移酶催化区的保守疏水残基 V/I/L）；相关度略低的 <code>f/8386</code>（$r = 0.73$）识别的是<strong>尚无 Swiss-Prot 注释</strong>的六肽重复转移酶结构模体，由于它横跨功能各异的蛋白家族，蛋白级激活自然更难预测（Fig.4c）。值得注意的是，特征的「Swiss-Prot 概念可预测性」与「LLM 描述准确性」之间仅存在微弱相关（$r = 0.11$）——这说明 LLM 描述能够有效刻画许多<strong>现有数据库注释尚未覆盖</strong>的特征（补充 Fig.6）。</p>
-<p><img alt="LLM 自动解释" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-11.4.png"></p>
+<p><img alt="LLM 自动解释" class="gallery-image" data-flex-basis="363px" data-flex-grow="151" height="972" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-11.4.png" srcset="/figure-11.4_4659167519445656837_hu_7aba88bf96d6f6e.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-11.4.png 1472w" width="1472"></p>
 <p><em>图 4｜LLM 自动生成并验证特征描述。a：生成—预测—对比实测的验证闭环；b：1,240 个特征的 Pearson $r$ 分布；c：三个不同质量档位的描述示例与最大激活蛋白。（来源：论文 Figure 4, p.2113）</em></p>
 <h3 id="55-发现缺失注释">5.5 发现缺失注释
 </h3><p>一个颇具启发性的发现是：强概念关联特征的「假阳性」激活，往往并非模型判断失误，而是<strong>数据库本身漏标了注释</strong>（Fig.5）：</p>
@@ -572,12 +572,12 @@ $$\text{Precision}=\frac{TP}{TP+FP}\ (\text{残基级}),\qquad \text{Recall}_{\t
 <li><strong><code>f/436</code>（丝氨酸蛋白酶二硫键附近疏水残基）</strong>：<code>Q7JIG6</code> 虽被 Swiss-Prot 正确归类为丝氨酸蛋白酶，却缺少更精细的 <code>peptidase S1</code> 结构域标签，InterPro 证实了该 S1 域的存在。</li>
 <li><strong><code>f/9047</code>（细菌糖基转移酶核苷酸糖 + $\text{Mg}^{2+}$ 结合位点）</strong>：最具代表性的案例——高激活蛋白 <code>O05083</code> 已知具有糖基转移酶活性，却<strong>没有任何结合位点注释</strong>；前 10 个高激活蛋白彼此序列相似度仅 11–22%，但三维结构高度保守（TM-score 0.74–0.78），结构比对清晰揭示了保守的结合位点架构。这表明 SAE 特征能够<strong>跨越遥远的进化距离</strong>，捕捉传统序列比对容易漏掉的功能相似性。</li>
 </ul>
-<p><img alt="缺失注释发现" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-11.5.png"></p>
+<p><img alt="缺失注释发现" class="gallery-image" data-flex-basis="594px" data-flex-grow="247" height="594" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-11.5.png" srcset="/figure-11.5_17835856057756780531_hu_938ff494b28a01c1.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-11.5.png 1472w" width="1472"></p>
 <p><em>图 5｜特征激活可识别缺失/新注释。a：<code>f/939</code> 找出 <code>B2GFH1</code> 缺失的 Nudix 标注；b：<code>f/436</code> 找出 <code>Q7JIG6</code> 缺失的 peptidase S1 域；c：<code>f/9047</code> 提示 <code>O05083</code> 缺失的核苷酸糖结合位点。（来源：论文 Figure 5, p.2114）</em></p>
 <p>作者也严谨地指出，这类由模型提示的「新注释」最终仍需湿实验加以验证。</p>
 <h3 id="56-因果引导序列生成">5.6 因果引导序列生成
 </h3><p>为了验证特征的因果作用，作者挑选了一个直观可测的体系：<strong>胶原样结构域中的周期性甘氨酸重复（<code>GXXGXX</code>）</strong>。给定输入序列 <code>MGPP&lt;mask&gt;PP</code>，仅在第一个（未掩码的）<code>G</code> 位置上调高周期甘氨酸特征（<code>f/4616</code>、<code>f/4970</code>、<code>f/10003</code>）的激活值，结果<strong>该位点以及远处被掩码位点的甘氨酸预测概率同步上升</strong>，完全符合周期性序列模式的预期（Fig.6a）。作为对照，高甘氨酸特异性但<strong>不具周期性</strong>的特征（<code>f/6581</code>、<code>f/781</code>、<code>f/5381</code>，F1 = 0.995 / 0.990 / 0.86）仅影响被直接干预的单个位点（Fig.6b）。进一步测试表明，周期特征还能将影响传递到后续多个周期重复位点且强度逐级递减（补充 Fig.8，大约在第 5 个掩码位衰减殆尽）。这证明 SAE 特征不只是统计相关，而是<strong>因果地</strong>参与了模型对高阶序列规律的推理。</p>
-<p><img alt="甘氨酸 steering" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-11.6.png"></p>
+<p><img alt="甘氨酸 steering" class="gallery-image" data-flex-basis="578px" data-flex-grow="240" height="611" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-11.6.png" srcset="/figure-11.6_13606174364603705328_hu_dd6accedffd60d9b.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-11.6.png 1472w" width="1472"></p>
 <p><em>图 6｜单点干预周期甘氨酸特征可解释地影响邻近位置的生成。a：周期特征使被干预的 <code>G</code> 与掩码位 $p(\text{G})$ 同步上升；b：非周期甘氨酸特征仅影响被干预位。干预倍数为相对该特征最大观测激活的倍数。（来源：论文 Figure 6, p.2115）</em></p>
 <h3 id="57-稳健性检验补充材料">5.7 稳健性检验（补充材料）
 </h3><ul>
@@ -729,6 +729,17 @@ $$\text{Precision}=\frac{TP}{TP+FP}\ (\text{残基级}),\qquad \text{Recall}_{\t
             
                 
 <article class="">
+    <a href="/p/protsae/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">ProtSAE: Disentangling and Interpreting Protein Language Models via Semantically-Guided Sparse Autoencoders</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
     <a href="/p/foldsae/">
         
 
@@ -767,17 +778,6 @@ $$\text{Precision}=\frac{TP}{TP+FP}\ (\text{残基级}),\qquad \text{Recall}_{\t
 
         <div class="article-details">
             <h2 class="article-title">Top-down RL Protein Design</h2>
-        </div>
-    </a>
-</article>
-            
-                
-<article class="">
-    <a href="/p/the_moral_psychology_of_artificial_intelligence/">
-        
-
-        <div class="article-details">
-            <h2 class="article-title">The Moral Psychology of Artificial Intelligence</h2>
         </div>
     </a>
 </article>

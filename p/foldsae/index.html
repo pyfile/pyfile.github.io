@@ -488,12 +488,12 @@
 </ul>
 <h2 id="方法定位解释干预">方法：定位、解释、干预
 </h2><p>整个工作流分为<strong>定位、解释、干预</strong>三步，Fig. 1 展示的是第三步的干预机制。</p>
-<p><img alt="方法总览" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.1.png"></p>
+<p><img alt="方法总览" class="gallery-image" data-flex-basis="474px" data-flex-grow="197" height="643" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.1.png" srcset="/figure-12.1_3405956320452246904_hu_a8355717afa0ab3e.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.1.png 1271w" width="1271"></p>
 <p><em>Fig. 1：从目标 block 提取激活并经 SAE 编码为稀疏特征；与目标正相关的特征乘 $(1+\lambda)$，负相关的乘 $(1-\lambda)$，其余保持不变，随后解码回注网络。</em></p>
 <h3 id="定位逐个-block-消融">定位：逐个 block 消融
 </h3><p>所谓对第 $n$ 个 block 做消融，就是直接用第 $n-1$ 个 block 的输出替代其输出（沿用 SAEuron 的思路）。逐一消融各 block 并采样骨架，寻找让目标性质统计量偏离最大的 block：</p>
 $$m^* = \arg\max_m \left| S(M_{\text{orig}}) - S(M_{\setminus m}) \right|$$<p>最终锁定的是 <strong><code>main_04</code></strong>：消融它之后几乎不再生成 $\alpha$-螺旋（Fig. 10 中 helix score 从基线约 0.44 跌至约 0.03），同时 SASA 分布的偏离度在所有 block 中也最大（见论文 Fig. 11）。后续实验均固定在该 block 上展开。</p>
-<p><img alt="block 消融" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.2.png"></p>
+<p><img alt="block 消融" class="gallery-image" data-flex-basis="888px" data-flex-grow="370" height="782" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.2.png" srcset="/figure-12.2_6936310959081126316_hu_ed08eeba483c9a70.png 800w, /figure-12.2_6936310959081126316_hu_f0482bd654f8faf1.png 1600w, /figure-12.2_6936310959081126316_hu_2154fceaa6561128.png 2400w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.2.png 2896w" width="2896"></p>
 <p><em>Fig. 10：逐 block 消融后的 helix score。<code>main_04</code> 是唯一将螺旋比例压至接近 0 的 block。</em></p>
 <p>这张图有两个细节值得留意：</p>
 <ol>
@@ -508,16 +508,16 @@ $$m^* = \arg\max_m \left| S(M_{\text{orig}}) - S(M_{\setminus m}) \right|$$<p>�
 <li><strong>超参数与网格搜索</strong>：将 296 维扩展 16 倍得到 <strong>4736 个特征</strong>，设 $k=64$、学习率 <code>1e-4</code>、训练 50,000 步、batch size 为 4096，最终 explained variance 达到 <strong>99.1%</strong>。作者将激活频率 <code>&lt; 1e-6</code> 的定义为死特征，频率 <code>&gt; 1e-2</code> 的定义为高频特征（这类特征往往混杂多种语义，见附录 Fig. 9）。Table 1 在扩展倍数（2–32）、$k$（32–512）与学习率（5 档）上做了网格搜索，最终选型兼顾了重构解释度、死特征比例与高频特征比例。</li>
 <li><strong>线性探针</strong>：另行生成 10,000 个蛋白，缓存 SAE 编码器激活并与 STRIDE 二级结构标注对齐（Fig. 12），在固定特征上训练逻辑回归分类器。二级结构采用 one-vs-rest（helix vs. rest、strand vs. rest）并按类别加权缓解不平衡；SASA 则按 25% 与 75% 分位数划分为高、低两类。</li>
 </ul>
-<p><img alt="探针数据集构建" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.3.png"></p>
+<p><img alt="探针数据集构建" class="gallery-image" data-flex-basis="596px" data-flex-grow="248" height="497" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.3.png" srcset="/figure-12.3_7950587222013292243_hu_8a894607bce15427.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.3.png 1235w" width="1235"></p>
 <p><em>Fig. 12：生成蛋白并缓存各时间步的 block 激活、按残基切分；经 SAE 编码器提取残基级特征，并与 STRIDE 二级结构标注对齐。</em></p>
 <p>时间无关探针（混合所有时间步训练）在 AUC 上分别达到：helix <strong>94.1%</strong>、strand <strong>93.3%</strong>、高 SASA <strong>81.78%</strong>、低 SASA <strong>78.86%</strong>；README 给出的平衡准确率（balanced accuracy）则为 helix <strong>84.1%</strong>、strand <strong>83.0%</strong>。</p>
-<p><img alt="探针精度随时间步变化" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.4.png"></p>
+<p><img alt="探针精度随时间步变化" class="gallery-image" data-flex-basis="652px" data-flex-grow="271" height="584" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.4.png" srcset="/figure-12.4_11837566517368788948_hu_f8f3de268743ff7d.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.4.png 1587w" width="1587"></p>
 <p><em>Fig. 13：按单一时间步分别训练的探针表现（横轴从 $t=50$ 到 $t=1$），菱形标记为时间无关探针。</em></p>
 <p>Fig. 13 是整篇论文里信息量很足的一张图：在 $t=50$ 到 $40$ 的去噪早期，探针平衡准确率仅约 <code>0.52–0.6</code>，接近随机猜测；到 $t \approx 30$ 跃升至 <code>0.9</code> 以上，后半段逼近 <code>0.99</code>。这说明去噪早期 SAE 特征中几乎还不存在可线性读取的二级结构信息，相关结构信号是在去噪中后期逐步“长出来”的。论文将其概括为时间无关探针“表现稳健”，更贴切地说，它更像是落在两端极端之间的折中结果（平衡准确率约 0.83）。</p>
 <ul>
 <li><strong>特征筛选</strong>：仅保留在两个相关分类器（如 helix 与 strand）上权重均超过阈值、且<strong>符号相反</strong>的特征。Fig. 15 能直观看到这种对称性：权重绝对值较大的位置，蓝橙两色常成对出现、方向相反。论文正文未写明最终阈值，干预脚本将其设为 sweep 超参之一（Fig. 16 展示了阈值从 <code>0.05</code> 到 <code>0.35</code> 时剩余特征数的变化）。</li>
 </ul>
-<p><img alt="探针系数" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.5.png"></p>
+<p><img alt="探针系数" class="gallery-image" data-flex-basis="867px" data-flex-grow="361" height="383" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.5.png" srcset="/figure-12.5_6482102810788862604_hu_b7788bfbeb98aa72.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.5.png 1385w" width="1385"></p>
 <p><em>Fig. 15：helix（蓝）与 strand（橙）探针在各特征上的权重分布；$|w| \ge 0.1$ 以实线绘制，其余为虚线。</em></p>
 <h3 id="干预按--缩放特征">干预：按 $\lambda$ 缩放特征
 </h3><p>选定目标特征集后，前向传播时激活先过 SAE 编码器，再按规则缩放潜变量后解码：与目标正相关的特征乘 $(1+\lambda)$，负相关的乘 $(1-\lambda)$，其余不变。$\lambda = 0$ 为不干预，$\lambda > 0$ 推向目标，$\lambda < 0$ 推离目标。</p>
@@ -532,23 +532,23 @@ $$m^* = \arg\max_m \left| S(M_{\text{orig}}) - S(M_{\setminus m}) \right|$$<p>�
 </ul>
 <h2 id="结果">结果
 </h2><h3 id="二级结构可控但需注意批次差异">二级结构可控，但需注意批次差异
-</h3><p><img alt="转向曲线" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.6.png"></p>
+</h3><p><img alt="转向曲线" class="gallery-image" data-flex-basis="592px" data-flex-grow="246" height="849" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.6.png" srcset="/figure-12.6_4307792028576143007_hu_949ef3fb13db5427.png 800w, /figure-12.6_4307792028576143007_hu_cbc2a4cb51bd8980.png 1600w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.6.png 2097w" width="2097"></p>
 <p><em>Fig. 2：左图为朝 helix 转向时各二级结构占比随 $\lambda$ 的变化；右图为朝高 SASA 转向时骨架总 SASA 随 $\lambda$ 的变化。</em></p>
 <p>在朝 helix 转向的实验中（Fig. 2 左），当 $\lambda$ 从 <code>-0.5</code> 升至 <code>0.5</code>，helix 占比从约 <code>0.3</code> 升至约 <code>0.75</code>，strand 从约 <code>0.47</code> 降至 <code>0.1</code> 以下，coil 从约 <code>0.23</code> 微降至约 <code>0.17</code>，整体呈近似单调变化。附录 Fig. 6 补充了朝 strand 转向的反向趋势：strand 占比从约 <code>0.04</code> 升至约 <code>0.40</code>，helix 则从约 <code>0.81</code> 降至约 <code>0.30</code>。</p>
 <p>看图时有个小提醒：两组实验的 $\lambda=0$ 似乎是独立采样的批次，初始组成并不相同（helix 占比分别在 <code>0.65</code> 和 <code>0.48</code> 附近），批次间本身的波动也不小，因此<strong>看整体趋势比抠单个数据点更可靠</strong>。</p>
-<p><img alt="定性结构" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.7.png"></p>
+<p><img alt="定性结构" class="gallery-image" data-flex-basis="1020px" data-flex-grow="425" height="205" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.7.png" srcset="/figure-12.7_9568115369799839143_hu_7aec646cf81c840a.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.7.png 872w" width="872"></p>
 <p><em>Fig. 3(a)：同一随机种子在 $\lambda \in \{-0.5, -0.25, 0, 0.25, 0.5\}$ 下生成的骨架。</em></p>
 <p>Fig. 3(a) 展示了单条骨架上的定性变化：$\lambda$ 越大螺旋越明显，负向干预则显著减少螺旋。</p>
 <h3 id="sasa-也能调但基本只能往上推">SASA 也能调，但基本只能“往上推”
 </h3><p>朝高 SASA 转向时（Fig. 2 右及附录 Fig. 6 右），$\lambda \le 0.4$ 时相对基线的变化在 <code>-20</code> 到 <code>+40 Å²</code> 之间波动；$\lambda \ge 0.6$ 后逐步升至 <code>+100 Å²</code> 以上，在 $\lambda = 1.0$ 时约为 <code>+185 Å²</code>。相比约 <code>8050 Å²</code> 的基线，整体变化幅度仅约 <strong>1%–2%</strong>；而往负方向几乎压不下去。作者解释称，训练分布本身偏向紧凑的天然折叠，SASA 已处于较低水平，向上拓展空间有限，向下压缩余地更小。</p>
-<p><img alt="SASA 转向的定性结构" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.8.png"></p>
+<p><img alt="SASA 转向的定性结构" class="gallery-image" data-flex-basis="1020px" data-flex-grow="425" height="205" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.8.png" srcset="/figure-12.8_780398217993849477_hu_bd67ff046064644c.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.8.png 872w" width="872"></p>
 <p><em>Fig. 3(b)：$\lambda \in \{-0.15, 0, 0.15, 0.3, 0.45\}$ 下按表面静电势着色的生成骨架。</em></p>
 <p>Fig. 3(b) 的表面着色图在视觉上差异并不显著，这一组结论主要还是依赖定量统计。</p>
 <h3 id="结构保真度与有效区间">结构保真度与有效区间
 </h3><p>作者使用 ESM3 提取骨架嵌入，并用 FBD（<em>seqme</em> 为蛋白质适配的 Fréchet 距离）衡量生成分布与参考集的差异。这里有一个很讲究的评估细节：参考蛋白会按当前生成批次的 helix/strand 比例（或 SASA）做<strong>重加权</strong>，从而剥离“螺旋变多”这类符合预期转向的组成变化，让 FBD 更纯粹地反映结构分布偏离。</p>
-<p><img alt="二级结构干预的 FBD" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.9.png"></p>
+<p><img alt="二级结构干预的 FBD" class="gallery-image" data-flex-basis="475px" data-flex-grow="198" height="649" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.9.png" srcset="/figure-12.9_13682499517746558638_hu_935c23fbccdad8f6.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.9.png 1287w" width="1287"></p>
 <p><em>Fig. 4(a)：二级结构干预下 FBD（实线，左轴）和 design success ratio（虚线，右轴）随 $\lambda$ 的变化。</em></p>
-<p><img alt="SASA 干预的 FBD" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.10.png"></p>
+<p><img alt="SASA 干预的 FBD" class="gallery-image" data-flex-basis="475px" data-flex-grow="198" height="649" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.10.png" srcset="/figure-12.10_10021253401319715464_hu_869a87f4164bf933.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-12.10.png 1286w" width="1286"></p>
 <p><em>Fig. 4(b)：SASA 干预下的对应指标变化。</em></p>
 <ul>
 <li><strong>二级结构干预（Fig. 4a）</strong>：在 $\lambda \in [-0.35, 0.15]$ 区间内 FBD 相对平稳（约 <code>0.6–0.9 × 10⁶</code>）；当 $\lambda > 0.3$ 时 FBD 升至 <code>2–3.6 × 10⁶</code>，成功率从约 <code>0.97</code> 降至 <code>0.85–0.9</code>；当 $\lambda = -0.5$ 时 FBD 也升至约 <code>3 × 10⁶</code>，但成功率仍维持在 <code>0.97</code> 左右。</li>
@@ -705,6 +705,17 @@ $$m^* = \arg\max_m \left| S(M_{\text{orig}}) - S(M_{\setminus m}) \right|$$<p>�
             
                 
 <article class="">
+    <a href="/p/protsae/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">ProtSAE: Disentangling and Interpreting Protein Language Models via Semantically-Guided Sparse Autoencoders</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
     <a href="/p/interplm-interpretable-features-in-protein-language-models/">
         
 
@@ -743,17 +754,6 @@ $$m^* = \arg\max_m \left| S(M_{\text{orig}}) - S(M_{\setminus m}) \right|$$<p>�
 
         <div class="article-details">
             <h2 class="article-title">Top-down RL Protein Design</h2>
-        </div>
-    </a>
-</article>
-            
-                
-<article class="">
-    <a href="/p/the_moral_psychology_of_artificial_intelligence/">
-        
-
-        <div class="article-details">
-            <h2 class="article-title">The Moral Psychology of Artificial Intelligence</h2>
         </div>
     </a>
 </article>

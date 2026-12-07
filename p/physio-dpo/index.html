@@ -530,7 +530,7 @@
 </ul>
 <p>在优化过程中，损失函数不仅要求模型提升 $y_w$ 的相对偏好，还会根据能量差动态调整更新步长。同时，冻结的参考模型通过 DPO 的隐式 KL 散度约束持续提供进化分布先验，防止模型为了单纯追求低能量而发生模式坍缩或遗忘进化规律。</p>
 <h3 id="physiopref-1m难负样本从哪里来">PhysioPref-1M：难负样本从哪里来？
-</h3><p><img alt="PhysioPref-1M 构建流程" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-14.2.png">
+</h3><p><img alt="PhysioPref-1M 构建流程" class="gallery-image" data-flex-basis="300px" data-flex-grow="125" height="1068" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-14.2.png" srcset="/figure-14.2_8899824126731115401_hu_2cd759cb4235efe2.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-14.2.png 1335w" width="1335">
 <em>图 2：PhysioPref-1M 的五阶段构建流程，涵盖序列生成、结构预测、打分与筛选、偏好对构建以及专家盲评。</em></p>
 <p>数据构建流水线首先利用参考语言模型无条件生成海量序列，随后调用结构预测器进行折叠，并结合结构置信度（pLDDT）与 Rosetta 物理能量进行联合筛选：</p>
 <ul>
@@ -735,6 +735,17 @@ $$<p>这一目标实现了<strong>双重梯度调制</strong>：标准 DPO 的 S
             
                 
 <article class="">
+    <a href="/p/already-clean/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Neural Networks Are Already Clean</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
     <a href="/p/physsae/">
         
 
@@ -773,17 +784,6 @@ $$<p>这一目标实现了<strong>双重梯度调制</strong>：标准 DPO 的 S
 
         <div class="article-details">
             <h2 class="article-title">InterPLM: discovering interpretable features in protein language models via sparse autoencoders</h2>
-        </div>
-    </a>
-</article>
-            
-                
-<article class="">
-    <a href="/p/on_measures_of_biases/">
-        
-
-        <div class="article-details">
-            <h2 class="article-title">On Measures of Biases and Harms in NLP</h2>
         </div>
     </a>
 </article>

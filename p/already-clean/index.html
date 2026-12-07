@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="Paper Reading">
+<title>Neural Networks Are Already Clean</title>
+
+
+<link rel="canonical" href="https://pyfile.github.io/p/already-clean/">
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&family=Noto+Sans+SC:wght@300;400;700&family=Noto+Serif+SC:wght@300;400;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Source+Sans+Pro&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/scss/style.min.222454aba1f90ba084cc91b521b7ace9968695b92f7cab6bc947e9df33ebf83e.css"><meta property='og:title' content="Neural Networks Are Already Clean">
+<meta property='og:description' content="Paper Reading">
+<meta property='og:url' content='https://pyfile.github.io/p/already-clean/'>
+<meta property='og:site_name' content='KiKi&#39;s Blog'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='Interpretability' /><meta property='article:tag' content='Superposition' /><meta property='article:tag' content='Human Assist' /><meta property='article:tag' content='DreamCatcher1' /><meta property='article:tag' content='Test: Step-5' /><meta property='article:published_time' content='2026-12-07T21:09:48&#43;08:00'/><meta property='article:modified_time' content='2026-12-07T21:09:48&#43;08:00'/>
+<meta name="twitter:title" content="Neural Networks Are Already Clean">
+<meta name="twitter:description" content="Paper Reading">
+    <link rel="shortcut icon" href="/R-C.ico" />
+<style>
+    ::selection {
+    color: #fff;
+    background: #557697;
+}
+</style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-gb-web@latest/lxgwwenkaigb-regular/result.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-gb-web@latest/lxgwwenkaimonogb-regular/result.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/lxgwwenkaigbscreen/result.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/lxgwwenkaimonogbscreen/result.css" />
+<style>
+	:root {
+	  --sys-font-family: "LXGW WenKai GB", -apple-system, BlinkMacSystemFont, "Segoe UI", "Droid Sans", "Helvetica Neue";
+	  --zh-font-family: "LXGW WenKai GB", "PingFang SC", "Hiragino Sans GB", "Droid Sans Fallback", "Open Sans", "Noto Sans SC", "Noto Color Emoji", "Microsoft YaHei";
+	  --base-font-family: "LXGW WenKai GB", "Open Sans", "Noto Sans SC", "Noto Color Emoji";
+	  --code-font-family: "LXGW WenKai Mono GB", "Cascadia Code", "Source Sans Pro", Menlo, Monaco, Consolas, "Courier New", monospace;
+	  --article-font-family: "LXGW WenKai GB", "PingFang SC", "Hiragino Sans GB", "Droid Sans Fallback", "Open Sans", "Noto Sans SC", "Noto Color Emoji", "Microsoft YaHei";
+	}
+</style><script>
+    window.MathJax = {
+        tex: {
+            displayMath: [["\\[", "\\]"], ["$$", "$$"]],
+            inlineMath: [["\\(", "\\)"]]
+        }
+    };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net.cn/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        <figure class="site-avatar">
+                <a href="/">
+                    <img src="/img/avatar.png" 
+                        width="157"
+                        height="150"
+                        class="site-logo"
+                        loading="lazy"
+                        alt="Avatar">
+                </a>
+                
+            </figure>
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">KiKi&#39;s Blog</a></h1>
+            <h2 class="site-description">MD means More is Different</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='https://github.com/pyfile'
+                        
+                        title="GitHub"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <polyline points="5 12 3 12 12 3 21 12 19 12" />
+  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+</svg>
+
+
+
+                
+                <span>主页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/%E5%85%B3%E4%BA%8E/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="7" r="4" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg>
+
+
+
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/archives/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>Archives</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/search/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+                
+                <span>Search</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/links/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+                
+                <span>Links</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+                    <li id="i18n-switch">  
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 5h7" />
+  <path d="M9 3v2c0 4.418 -2.239 8 -5 8" />
+  <path d="M5 9c-.003 2.144 2.952 3.908 6.7 4" />
+  <path d="M12 20l4 -9l4 9" />
+  <path d="M19.1 18h-6.2" />
+</svg>
+
+
+
+                        <select name="language" title="language" onchange="window.location.href = this.selectedOptions[0].value">
+                            
+                                
+                                
+                                    
+                                
+                                <option value="/en/" >English</option>
+                            
+                                
+                                
+                                    
+                                        
+                                    
+                                
+                                <option value="/p/already-clean/" selected>中文</option>
+                            
+                                
+                                
+                                    
+                                
+                                <option value="/ar/" >عربي</option>
+                            
+                        </select>
+                    </li>
+                
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">目录</h2>
+        
+        <div class="widget--toc">
+            <nav class="toc-nav" id="TableOfContents">
+                
+  <ol>
+    <li><a href="#为什么读这篇论文">为什么读这篇论文？</a></li>
+    <li><a href="#它试图解决什么核心问题">它试图解决什么核心问题？</a></li>
+    <li><a href="#核心论证从经典反例出发回归网络本身">核心论证：从经典反例出发，回归网络本身</a>
+      <ol>
+        <li><a href="#猫与汽车并不一定意味着任意混合">“猫与汽车”并不一定意味着任意混合</a></li>
+        <li><a href="#递归泛化多义性或许有着清晰的发育史">递归泛化：多义性或许有着清晰的“发育史”</a></li>
+        <li><a href="#容量压缩实验并未出现预期的强叠加">容量压缩实验：并未出现预期的“强叠加”</a></li>
+        <li><a href="#语言模型比预想中更干净但工具陷阱也更多">语言模型：比预想中更干净，但工具陷阱也更多</a></li>
+        <li><a href="#范式转移从枚举特征走向探索机制">范式转移：从“枚举特征”走向“探索机制”</a></li>
+      </ol>
+    </li>
+    <li><a href="#实验与证据盘点哪些结果最具分量">实验与证据盘点：哪些结果最具分量？</a></li>
+    <li><a href="#我的思考与批判性评价">我的思考与批判性评价</a>
+      <ol>
+        <li><a href="#最具启发性的亮点">最具启发性的亮点</a></li>
+        <li><a href="#我依然保留的怀疑">我依然保留的怀疑</a></li>
+        <li><a href="#对我个人研究习惯的启发">对我个人研究习惯的启发</a></li>
+      </ol>
+    </li>
+    <li><a href="#延伸阅读与参考文献">延伸阅读与参考文献</a></li>
+  </ol>
+
+            </nav>
+        </div>
+    </section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            
+            
+            
+            <a href="/categories/paper-reading/" style="background-color: #2a9d8f; color: #fff;">
+                Paper Reading
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/p/already-clean/">Neural Networks Are Already Clean</a>
+        </h2>
+    
+        
+        <h3 class="article-subtitle">
+            Paper Reading
+        </h3>
+        
+    </div>
+
+    
+    
+    
+    
+    
+    
+    
+    <footer class="article-meta">
+        
+            <div class="inline-meta">
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                    <time class="article-time--published" datetime='2026-12-07T21:09:48&#43;08:00'>Dec 07, 2026</time>
+                
+
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                    <time class="article-time--reading">
+                        阅读时长: 14 分钟
+                    </time>
+                
+            </div>
+        
+
+        
+
+        
+    </footer>
+    
+</div>
+
+</header>
+
+    
+    <aside class="article-toc">
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span>目录</span>
+                </div>
+            </summary>
+            <nav class="toc-nav">
+                
+  <ol>
+    <li><a href="#为什么读这篇论文">为什么读这篇论文？</a></li>
+    <li><a href="#它试图解决什么核心问题">它试图解决什么核心问题？</a></li>
+    <li><a href="#核心论证从经典反例出发回归网络本身">核心论证：从经典反例出发，回归网络本身</a>
+      <ol>
+        <li><a href="#猫与汽车并不一定意味着任意混合">“猫与汽车”并不一定意味着任意混合</a></li>
+        <li><a href="#递归泛化多义性或许有着清晰的发育史">递归泛化：多义性或许有着清晰的“发育史”</a></li>
+        <li><a href="#容量压缩实验并未出现预期的强叠加">容量压缩实验：并未出现预期的“强叠加”</a></li>
+        <li><a href="#语言模型比预想中更干净但工具陷阱也更多">语言模型：比预想中更干净，但工具陷阱也更多</a></li>
+        <li><a href="#范式转移从枚举特征走向探索机制">范式转移：从“枚举特征”走向“探索机制”</a></li>
+      </ol>
+    </li>
+    <li><a href="#实验与证据盘点哪些结果最具分量">实验与证据盘点：哪些结果最具分量？</a></li>
+    <li><a href="#我的思考与批判性评价">我的思考与批判性评价</a>
+      <ol>
+        <li><a href="#最具启发性的亮点">最具启发性的亮点</a></li>
+        <li><a href="#我依然保留的怀疑">我依然保留的怀疑</a></li>
+        <li><a href="#对我个人研究习惯的启发">对我个人研究习惯的启发</a></li>
+      </ol>
+    </li>
+    <li><a href="#延伸阅读与参考文献">延伸阅读与参考文献</a></li>
+  </ol>
+
+            </nav>
+        </details>
+    </aside>
+    
+
+    <section class="article-content">
+    
+    
+    
+    <blockquote>
+        <p><strong>论文信息</strong>：Nick Cammarata / Goodfire / 2026 / <a class="link" href="https://already-clean.goodfire.com/"  target="_blank" rel="noopener"
+    >论文与交互图表</a><br>
+<strong>一句话总结</strong>：早期模型中那些看似“任意打包”的多义神经元，很大程度上可能是观察工具、模型架构与训练策略共同制造的假象；真正普遍存在的底层机制，或许是可追踪、可预测的“递归泛化”（Recursive Generalization）。<br>
+<strong>阅读定位</strong>：本文原作是一篇非正式的研究随笔与工作假设（working hypothesis），而非完整的同行评审论文。文中的语言模型审计大多仍处于初步阶段，作者也坦承尚未对整个网络进行逐神经元的穷尽式审计。</p>
+
+    </blockquote>
+<h2 id="为什么读这篇论文">为什么读这篇论文？
+</h2><p>在机制可解释性（Mechanistic Interpretability）领域，长期弥漫着一种令人沮丧的直觉：神经网络内部就像一团无法直接解开的“死结”。单个神经元似乎会同时响应风马牛不相及的概念，电路也仿佛把信息拆散、折叠后再于别处重组。</p>
+<p>基于这种直觉，研究路径逐渐分化为两派：一派坚持直接解剖网络原有的神经元与电路；另一派则主张先借助稀疏自编码器（Sparse Autoencoder，SAE）等字典学习工具，将网络重构为一组更易命名的“单义特征”，再在此基础上展开研究。</p>
+<p>而这篇论文恰恰挑战了后一条路径背后的核心前提。作者 Nick Cammarata 重新审视了领域内最负盛名的几个“叠加”（Superposition）经典案例——甚至包括他本人曾参与发现的 <em>Zoom In</em> 电路。他给出了一个相当尖锐的结论：<strong>这些案例在很大程度上并非网络真的将无关概念任意打包，而是我们“看错了”。</strong></p>
+<p>我更愿意将这篇文章当作一次“研究视角的刷新”，而非盖棺定论的最终定理。它最有价值的地方，不在于刷出一个更高的“神经元清洁度分数”，而在于重塑我们提问的方式：当我们看到一个神经元同时响应“猫”和“汽车”时，究竟应该立刻断定网络不可直视、必须强行拆解，还是应该先追问一句——<strong>它学到了什么共享的底层结构？又是如何在训练中一步步长成这样的？</strong></p>
+<h2 id="它试图解决什么核心问题">它试图解决什么核心问题？
+</h2><p>论文聚焦的核心对象是<strong>多义神经元（Polysemantic Neuron）</strong>——即单个神经元表面上同时承担着多个看似毫无关联的任务。例如，InceptionV1 中著名的 <code>4e:55</code> 神经元会同时响应“猫脸”和“汽车前脸”，长期以来，它一直被奉为神经网络内部存在“任意叠加”的铁证。</p>
+<p>对此，作者尖锐地提出了两种截然不同的解释路径：</p>
+<ul>
+<li><strong>强叠加假说（Superposition）</strong>：当模型容量捉襟见肘时，网络为了节省空间，会将极少同时出现、因此不易互相干扰的无关概念硬塞进同一个神经元。按照这种观点，同一神经元内的概念缺乏有意义的共同来源，研究前必须先用外力将其“展开”。</li>
+<li><strong>递归泛化（Recursive Generalization）</strong>：神经元依然遵循最朴素的泛化法则，将相似的模式归拢在一起；但这种泛化会沿着多个方向持续生长，如同树枝分叉一般长出相关联的分支，而分支之上还能继续分叉。最终，一个神经元往往拥有一个核心主干任务，同时伴随着若干较弱、但通常存在内在关联的“旁支”。</li>
+</ul>
+<p>这两种解释的差异，绝不仅仅是“概念打包得漂不漂亮”。<strong>叠加意味着分组本身毫无信息量；而递归泛化则意味着分组本身就是破案线索</strong>——只要顺着训练动态与局部语义脉络向上追踪，我们完全能解释它为何会出现在这里。</p>
+
+    <blockquote>
+        <p><strong>概念澄清</strong>：作者主要反驳的是“无关概念仅因互不干扰而任意共享神经元”这一<strong>强版本叠加假说</strong>，而非否定“低维空间表达高维特征”的数学事实。特征组合（Composition）本就可以用有限维度表达远超维度数量的模式。论文真正担忧的是：将这两者混为一谈，会诱导可解释性研究过早转向“重构特征词典”，从而错失网络自身已经演化出的清晰结构。</p>
+
+    </blockquote>
+<h2 id="核心论证从经典反例出发回归网络本身">核心论证：从经典反例出发，回归网络本身
+</h2><h3 id="猫与汽车并不一定意味着任意混合">“猫与汽车”并不一定意味着任意混合
+</h3><p>在重新审视 <code>4e:55</code> 神经元时，作者没有盲从“猫 OR 汽车”的既有标签，而是换了一个问题：<strong>如果剥夺使用人类名词的权利，这个神经元到底在区分什么视觉特征？</strong></p>
+<p>答案是一个<strong>V 形结构</strong>，即双侧尖形（Bilateral Pointed Shape）。无论是猫脸、狐狸口鼻、汽车前脸，还是台球桌一角、子弹头列车，在特定视角下都能呈现出这种高度一致的几何结构。</p>
+<p>如图 1 所示，该神经元的正极附近聚集着 V 形火焰，负极附近则是圆形物体。如果它真是一个“猫与汽车的任意混合体”，实在没有理由与火焰产生如此强烈的连接。作者进一步对输入图像进行聚类，并对交集部分做特征可视化，结果依然精准地指向了这种尖形结构。</p>
+<p><img alt="图 1：猫与汽车共用的 V 形神经元，以及它的正负极读者" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-16.1.png"></p>
+<p>这当然不是说该神经元完全不含猫或汽车的语义——它确实从上游的猫、狐狸和汽车检测器中接收信号。作者真正想点破的是：<strong>这些对象之所以被归为一类，并非因为它们作为名词毫无交集，而是因为它们共享了一个可复用的局部几何模式。</strong></p>
+<p>第二个经典案例，是当年那条被解读为“汽车被藏进狗神经元”的著名电路。作者复查后发现，汽车与狗共享的其实是<strong>姿态（Pose）</strong>，而非被编码进了某种诡谲的高维隐蔽空间。InceptionV1 中存在上百个广义姿态神经元，各自负责捕捉跨物种、跨物体的通用姿态；直到更深层，网络才将它们逐步分化为更具体的汽车检测器和更精细的姿势特征。</p>
+<p><img alt="图 2：同一电路在旧解释与新解释下的对比" class="gallery-image" data-flex-basis="995px" data-flex-grow="414" height="434" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-16.2.png" srcset="/figure-16.2_14573059268096269797_hu_4ec7d7892bb3d758.png 800w, /figure-16.2_14573059268096269797_hu_2b055cc75ce0b480.png 1600w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-16.2.png 1800w" width="1800"></p>
+<p>图 2 左侧是当年的旧解释（汽车仿佛被藏匿在狗群之中）；右侧则是新还原的图景：居中的两个单元负责检测“汽车与狗共享的姿态”，两侧才是真正的汽车专用单元。</p>
+<p>更值得警惕的是，作者指出了深层特征可视化中普遍存在的**奖励黑客（Reward Hacking）**现象：优化器为了最大化激活值，往往会走捷径，去利用训练数据中最容易触发高响应的路径——在 InceptionV1 中，这条捷径恰好常常是“狗”。只要稍微将优化方向拉回真实图像经过的数据流形，可视化结果大多便会乖乖变回汽车。</p>
+<p>在我看来，这两个反例最大的意义在于将**“网络本身的混乱”与“观察工具的混乱”剥离开来**。网络固然可能学到人类陌生的特征模式，但如果我们不先排除观测仪器的系统性偏差，就很容易把“陌生”误判为“任意”。</p>
+<h3 id="递归泛化多义性或许有着清晰的发育史">递归泛化：多义性或许有着清晰的“发育史”
+</h3><p>作者并未止步于静态的个案翻案，而是选择重新训练 InceptionV1，动态追踪神经元在整个训练周期中的演变轨迹。图 3 对比了两个同样以“油菜花田”为起点的神经元：在 InceptionV1 中，该神经元随训练推进，逐渐向网球、苹果、狗乃至西兰花扩张；而在引入了残差连接与层归一化（LayerNorm）的现代架构 ConvNeXt 中，神经元则更早稳定在“田野”相关语义上，旁支并未发生无节制的蔓延。</p>
+<p><img alt="图 3：InceptionV1 与 ConvNeXt 神经元在训练中的生长轨迹" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-16.3.png"></p>
+<p>这张轨迹图直观地揭示了“递归泛化”的解释力。它并非断言每个神经元永远只有一个绝对纯净的标签，而是告诉我们：<strong>即便神经元最终呈现出多个旁支，这些旁支也往往拥有局部、连续且可追踪的发育源头。</strong> 相比于“容量不够所以随便乱塞”的假说，这显然是一个更具可证伪性的科学解释。</p>
+<p>语言模型中的案例则更为一目了然。某个神经元最初只响应词形片段 <code>iy</code>（例如 <code>Miyazaki</code> 中的片段），随后泛化至 <code>diy</code>，最终进一步扩展到短语 <code>do it yourself</code>——而此时，触发它的文本中甚至已经不再包含 <code>iy</code> 这个字面片段了。图 4 生动记录了这种从字面碎片向抽象语义跃迁的递归生长过程。</p>
+<p><img alt="图 4：iy → diy → do it yourself 的递归泛化示意" class="gallery-image" data-flex-basis="962px" data-flex-grow="401" height="334" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-16.4.png" srcset="/figure-16.4_13662160951124640452_hu_3d180de46654616e.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-16.4.png 1340w" width="1340"></p>
+<p>作者认为，泛化本身就具有分形（Fractal）特质：从单一基础模式出发，可以沿着不同维度不断生发细化。因此，我们对模型的解释也应当采取同样的“分形策略”——先锚定主干语义，再按需放大局部旁支。如此一来，可解释性研究便不再需要以“每个神经元都必须绝对单义”作为苛刻的前提。</p>
+<h3 id="容量压缩实验并未出现预期的强叠加">容量压缩实验：并未出现预期的“强叠加”
+</h3><p>顺着“强叠加假说”的逻辑推演：如果多义性主要源于模型容量不足，那么当我们强行压缩某一层的维度时，理应看到大量无关特征以叠加态疯狂挤在一起。为此，作者做了一个极具破坏性的实验：将 InceptionV1 的 <code>3b</code> 层从 480 个神经元狠心压缩至 10 个，并切断所有旁路连接后重新训练。</p>
+<p>然而，实验结果并未出现无关特征的强行叠加，反而呈现出了<strong>更粗糙的泛化（Coarser Generalization）</strong>：原本精细的十个曲线检测器，合并成了宽泛的“曲线与环”检测器；多种圆形特征也归并成了寥寥几个通用圆形神经元。随后，作者尝试训练 SAE 来“展开”这些被压缩的曲线，但 SAE 找到的最近匹配依然宽泛而拥挤，并未能还原出十个干净独立的曲线检测器。</p>
+<p><img alt="图 5：层压缩后，SAE 未能恢复出独立的曲线检测器" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-16.5.png"></p>
+<p>这一受控实验虽不足以推广至所有模型，却提供了一个极具说服力的反例：至少在此类设定下，极端的容量压力并没有将网络逼向“强叠加”，而是促使其选择了特征合并。类似的规律也在 ConvNeXt 的末层压缩及小型玩具模型中得到了印证。</p>
+<h3 id="语言模型比预想中更干净但工具陷阱也更多">语言模型：比预想中更干净，但工具陷阱也更多
+</h3><p>在对大语言模型 Qwen3-32B 的初步审计中，作者给出了一个令人振奋的粗略估计：<strong>约 90% 的神经元极点都拥有单一的核心任务</strong>（常伴随微小的相关旁支）；约 7% 承担着两个相关任务；仅有约 2%–4% 尚无法理解。作者也审慎地提醒，这些比例高度依赖“如何界定单一任务”“激活阈值设多低”等操作定义，因此仅宜作为定性路标，而非精确统计。</p>
+<p>图 6 展示了 Titanic、Baroque、Christmas、Rainbow 等五个代表性神经元。随着激活强度从峰值向外递减，它们的语义范围虽然逐渐拓宽，但绝大多数依然沿着相关性脉络向外辐射，极少发生向无关领域的突兀跳跃。</p>
+<p><img alt="图 6：Qwen3-32B 中五个神经元的强激活语义范围" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-16.6.png"></p>
+<p>此外，论文在语言模型部分还揭示了三个极易误导研究者的“工具陷阱”：</p>
+<ol>
+<li><strong>忽视负极点（Negative Pole）的代价</strong>：以标准神经元的前向传播为例，预激活值可表示为 $z = w^\top h + b$，输出为 $a = \phi(z)$。即便 ReLU 等激活函数会截断负值，负向权重投票依然深刻塑造了该神经元在电路中“允许什么、排斥什么”。如果只盯着正激活看，极易将“负责抑制某类输出”的神经元误标为其他无关概念。</li>
+<li><strong>SwiGLU 的“双负回声”假象</strong>：在现代大模型广泛使用的 SwiGLU 激活函数中，当门控项（Gate）与值项（Value）同时为负时，负负得正的乘积会产生正激活。这使得部分看似来自正极的强激活，实则是负极点的“回声”。作者估算，约 4% 的神经元在其最强的 top-$k$ 激活中主要由这种效应主导。</li>
+<li><strong>注意力机制的“标点摘要”习惯</strong>：注意力头常常习惯于将长距离的上下文信息汇总到逗号等标点符号处。因此，一个表面上看起来像“逗号检测器”的神经元，实际上可能正在默默追踪“Colorado 州”的语境，只是恰好借用了逗号作为运行摘要的存储器。若不了解这种机制，便极易把上下文追踪误读为“逗号与地名的荒谬混合”。</li>
+</ol>
+<h3 id="范式转移从枚举特征走向探索机制">范式转移：从“枚举特征”走向“探索机制”
+</h3><p>在文章尾声，作者将讨论拔高到了可解释性研究的终极目标层面。当前领域存在两种研究范式：一种是<strong>枚举式（Enumerative）</strong>，力图穷尽并列出模型中的所有特征，确保不漏掉任何潜在模式；另一种则是<strong>探索式（Exploratory）</strong>，坚持从具体问题出发，在单个神经元、注意力头、归因图（Attribution Graph）与电路模式（Motif）之间自由缩放，如同使用电子地图一般探索网络。</p>
+<p>作者毫不掩饰对后者的偏爱。图 7 展示了 Medium ConvNeXt 的高层归因流地图：数千个神经元被有机组织成若干“岛屿”（对应不同层块），同时保留了随时下钻回具体神经元与底层电路的路径。</p>
+<p><img alt="图 7：可探索的 ConvNeXt 归因流地图" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-16.7.png"></p>
+<p>这张地图完美诠释了作者的核心直觉：<strong>理解一个神经网络，未必非要先把整个网络拆解成一本事无巨细的“特征词典”。</strong> 更务实的做法，是构建一张支持随时缩放、验证与因果干预的导航图。神经元或许不是最终答案，但它们是绝佳的路线锚点；电路模式也并非封闭的静态清单，而是随着科学追问不断浮现的局部结构。</p>
+<h2 id="实验与证据盘点哪些结果最具分量">实验与证据盘点：哪些结果最具分量？
+</h2><p>全篇并非依赖单一实验一锤定音，而是汇集了跨视觉模型、大语言模型与玩具模型的多维证据链。我将其中最具代表性的五项核心证据整理如下：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th style="text-align: left">实验/证据维度</th>
+					<th style="text-align: left">作者采取的方法</th>
+					<th style="text-align: left">核心发现与结果</th>
+					<th style="text-align: left">仍需保留的审慎疑问</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left"><strong>InceptionV1 末层重访</strong></td>
+					<td style="text-align: left">升级解释工具、按原架构重训、并与同规模 ConvNeXt 横向对比</td>
+					<td style="text-align: left">旧工具下仅约 5% 可解释；换用新工具后同一网络升至约 50%；现代正则化重训后达 70%；同规模 ConvNeXt 更是高达约 99%</td>
+					<td style="text-align: left">“可解释”的判定标准在各组间并非完全一致，且原始模型训练细节已不可考</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>层容量极端压缩</strong></td>
+					<td style="text-align: left">将 <code>3b</code> 层从 480 神经元压缩至 10 个，阻断旁路后重训</td>
+					<td style="text-align: left">神经元依然保持可解释，但特征粒度变粗；SAE 未能还原出独立的干净曲线</td>
+					<td style="text-align: left">单个受控浅层的表现，未必能完全代表深层复杂电路的动力学</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Qwen3-32B 初步审计</strong></td>
+					<td style="text-align: left">系统考察神经元极点、旁支关联、负侧效应与归因图</td>
+					<td style="text-align: left">约 90% 聚焦单一主任务，约 7% 含两个相关任务，仅 2%–4% 暂未理解</td>
+					<td style="text-align: left">比例对阈值设定高度敏感，且尚非覆盖全模型的系统性普查</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>弱激活消融干预</strong></td>
+					<td style="text-align: left">对比剔除最弱 75% 激活与剔除最强 7% 激活对任务的影响</td>
+					<td style="text-align: left">示例如准确率仅从 72% 微降至 71%；而剔除最强 7% 后则暴跌至 4%</td>
+					<td style="text-align: left">证明了弱激活在特定任务中非关键，但不能断定其永远不携带语义</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>GPT-2 XL 报告重分析</strong></td>
+					<td style="text-align: left">利用新分析框架生成约 500 份随机神经元诊断报告</td>
+					<td style="text-align: left">约 70% 的神经元整体围绕单一主题，但“绝对纯净”的比例仍维持在约 5%</td>
+					<td style="text-align: left">人工评分尺度与 2023 年自动化可解释性项目存在一定口径差异</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>这五组证据共同支撑了一个虽克制却极具颠覆性的结论：<strong>神经网络——尤其是采用现代架构与训练范式的模型——比学术界长期以为的更容易被直接研究。</strong> 当然，这些证据尚不足以证明“几乎所有多义性皆源于递归泛化”，后者依然是作者留待未来检验的核心工作假设。</p>
+<h2 id="我的思考与批判性评价">我的思考与批判性评价
+</h2><h3 id="最具启发性的亮点">最具启发性的亮点
+</h3><ol>
+<li><strong>将“发育动力学”引入可解释性</strong>：静态视角下的多义神经元，很可能只是动态发育过程的终态快照。一旦我们看见了特征分叉的先后顺序，许多看似荒诞的概念组合，瞬间就能还原为合乎逻辑的局部扩展。</li>
+<li><strong>对“观测仪器偏差”的深度排雷</strong>：无论是特征可视化中的奖励黑客、SwiGLU 的双负回声，还是注意力在标点处的摘要堆积，这些案例本质上都是“显微镜没调准焦距”。它提醒所有研究者：解释工具绝非绝对透明的玻璃窗，工具本身也会系统性地制造幻觉。</li>
+<li><strong>提供了一套低成本、可证伪的排错优先级</strong>：面对多义神经元时，先排查共享底层模式、训练轨迹、负极点抑制、上下文位置与工具伪影，把“强叠加”放在假设列表的末尾而非默认选项。这种研究纪律成本极低，却能避免我们过早放弃对原生网络的探索。</li>
+</ol>
+<h3 id="我依然保留的怀疑">我依然保留的怀疑
+</h3><ol>
+<li><strong>“递归泛化”与“普通泛化”的边界略显模糊</strong>：作者自己也坦承，许多案例看起来与常规泛化并无二致。作为一个科学假设，它亟需提出更硬核的预测指标：究竟什么样的分支会被激活？分叉何时停止？为什么不会无限蔓延成无关大杂烩？</li>
+<li><strong>语言模型部分的证据仍偏重定性</strong>：尽管作者审阅了海量归因图并辅以随机抽样报告，但“我没有看到强叠加”与“模型中不存在强叠加”之间依然横亘着鸿沟。作者在讨论中坦言自己对这一图景约有 85% 的把握——这份坦诚十分可贵，也恰恰说明距离最终定论仍有距离。</li>
+<li><strong>生态学隐喻尚需因果理论支撑</strong>：文中提到的“电路竞赛（Circuit Racing）”“梯度饥饿”与“语义引力”构成了一套极具美感的生态学叙事，但目前更像是一个整理现象的启发式框架，而非完备的因果动力学理论。为何相关电路更容易捕获残差误差？为何旁支的激活强度通常较弱？这些问题仍呼唤更严谨的数学与实验剖析。</li>
+<li><strong>对 AI 安全与对齐的乐观推论需保持克制</strong>：即便神经网络的底层机制天然“可读”，也绝不自动等价于我们能在有限算力与时间内读完千亿参数的全部细节，更不意味着读懂之后便知道如何安全地修复。可读性只是实现可控对齐的必要条件之一，远非充分条件。</li>
+</ol>
+<h3 id="对我个人研究习惯的启发">对我个人研究习惯的启发
+</h3><p>今后在研究中，每当我再遇到“某个神经元同时响应 A 和 B”的现象时，我打算强迫自己先依次回答以下四个问题：</p>
+<ol>
+<li><strong>共享基底</strong>：A 和 B 是否在更低维度上共享了某种几何形状、运动姿态、句法功能或上下文角色？</li>
+<li><strong>发育轨迹</strong>：如果回溯训练过程，这个神经元究竟是如何从最初的某个锚点一步步生长出 B 的？</li>
+<li><strong>工具盲区</strong>：当前的归因或可视化结论，是否遗漏了负极点的抑制作用、注意力标点摘要，或是激活函数的数学伪影？</li>
+<li><strong>重构代价</strong>：如果我此刻强行引入 SAE 或线性探针（Probe）去重构它，我究竟是在发掘隐藏的新机制，还是仅仅在用人类习惯的分类法，生硬地切碎一个原本连贯的自然结构？</li>
+</ol>
+<p>我也愈发倾向于将机制可解释性想象成**“逐步点亮未知大陆的地图”**，而非“强行解开一团乱麻”。地图上的每一个坐标都应当能溯源至具体的因果机制，但我们大可不必奢望在第一天就穷尽所有人类命名的特征词典。</p>
+<h2 id="延伸阅读与参考文献">延伸阅读与参考文献
+</h2><p>如果读完这篇随笔后意犹未尽，只想再精读三篇关联文献，我最推荐以下这份书单：</p>
+<ul>
+<li><em><strong>Zoom In: An Introduction to Circuits</strong></em>：本文重新解读多个经典视觉电路案例的原始出处，对照阅读效果极佳。</li>
+<li><em><strong>Toy Models of Superposition</strong></em>：确立“强叠加假说”标准化实验范式的奠基之作，想要真正理解本文在反驳什么，此文必读。</li>
+<li><em><strong>Towards Monosemanticity: Decomposing Language Models With Dictionary Learning</strong></em>：语言模型字典学习（SAE）路线的代表性里程碑，代表了本文所审视的另一种主流研究范式。</li>
+</ul>
+<p><strong>其他相关拓展文献</strong>：</p>
+<ul>
+<li><em>Multimodal Neurons in Artificial Neural Networks</em></li>
+<li><em>Circuit Tracing: Revealing Computational Graphs in Language Models</em></li>
+<li><em>On the Biology of a Large Language Model</em></li>
+<li>Rich Sutton, <em>The Bitter Lesson</em>（《苦涩的教训》）</li>
+</ul>
+
+    <blockquote>
+        <p><strong>结语</strong>：合上这篇论文，我最想铭记的是作者对研究姿态的温和修正——<strong>永远不要因为某个机制暂时超出理解，就急于给它贴上“不可解释”的标签。先假设网络中存在值得追踪的清晰结构，再去设计足以推翻这个假设的严谨实验。</strong></p>
+
+    </blockquote>
+
+</section>
+
+
+    <footer class="article-meta article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/interpretability/">Interpretability</a>
+        
+            <a href="/tags/superposition/">Superposition</a>
+        
+            <a href="/tags/human-assist/">Human Assist</a>
+        
+            <a href="/tags/dreamcatcher1/">DreamCatcher1</a>
+        
+            <a href="/tags/test-step-5/">Test: Step-5</a>
+        
+    </section>
+
+
+    
+    <section class="article-copyright inline-meta">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>Licensed under CC BY-NC-SA 4.0</span>
+    </section>
+    </footer>
+
+
+    
+        <link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI&#43;WdtXRGWt2kTvGFasHpSy3SV"crossorigin="anonymous"
+            ><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG&#43;vnGctmUb0ZY0l8"crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"integrity="sha384-&#43;VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4&#43;/RRE05"crossorigin="anonymous"
+                defer
+                >
+            </script><script>
+    window.addEventListener("DOMContentLoaded", () => {
+        const elementsToRender = [".main-article", ".widget--toc"];
+
+        elementsToRender.forEach(selector => {
+            const element = document.querySelector(selector);
+            if (element) {
+                renderMathInElement(element, {
+                    delimiters: [
+                        { left: "$$", right: "$$", display: true },
+                        { left: "$", right: "$", display: false },
+                        { left: "\\(", right: "\\)", display: false },
+                        { left: "\\[", right: "\\]", display: true }
+                    ],
+                    ignoredClasses: ["gist"]
+                });
+            }
+        });
+    });
+</script>
+    
+</article>
+
+    
+
+    
+
+<aside>
+    <h2 class="section-title">相关文章</h2>
+    <div class="subsection-list">
+        <div class="article-list--tile">
+            
+                
+<article class="">
+    <a href="/p/interplm-interpretable-features-in-protein-language-models/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">InterPLM: discovering interpretable features in protein language models via sparse autoencoders</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/physsae/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">PhysSAE: Mechanistic Interpretability of PINNs with Sparse Autoencoders</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/physio-dpo/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Physio-DPO: Aligning Large Language Models with the Protein Energy Landscape to Eliminate Structural Hallucinations</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/protsae/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">ProtSAE: Disentangling and Interpreting Protein Language Models via Semantically-Guided Sparse Autoencoders</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/foldsae/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">FoldSAE: Learning to Steer Protein Folding Through Sparse Representations</h2>
+        </div>
+    </a>
+</article>
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+
+        <script
+    src="https://giscus.app/client.js"
+    data-repo="pyfile/blog-comments"
+    data-repo-id="R_kgDOVgmd8g"
+    data-category="Comments"
+    data-category-id="DIC_kwDOVgmd8s4DKPpX"
+    data-mapping="pathname"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="bottom"
+    data-theme="light"
+    data-lang="zh-CN"
+    data-loading="lazy"
+    crossorigin="anonymous"
+    async
+></script>
+<script>
+    function setGiscusTheme(theme) {
+        let giscus = document.querySelector("iframe.giscus-frame");
+        if (giscus) {
+            giscus.contentWindow.postMessage(
+                {
+                    giscus: {
+                        setConfig: {
+                            theme: theme,
+                        },
+                    },
+                },
+                "https://giscus.app"
+            );
+        }
+    }
+
+    (function () {
+        addEventListener("message", (e) => {
+            if (event.origin !== "https://giscus.app") return;
+            handler();
+        });
+        window.addEventListener("onColorSchemeChange", handler);
+
+        function handler() {
+            if (document.documentElement.dataset.scheme === "light") {
+                setGiscusTheme('light');
+            } else {
+                setGiscusTheme('dark');
+            }
+        }
+    })();
+</script>
+
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+            2020 - 
+        
+        2026 KiKi&#39;s Blog
+    </section>
+    
+    <section class="powerby">
+        使用 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> 构建 <br />
+        主题 <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="4.0.3">Stack</a></b> 由 <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a> 设计
+    </section>
+</footer>
+
+
+    
+
+
+
+<script type="module">
+    import gallery from '\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script>
+
+    
+
+            </main>
+        </div>
+        
+<script type="text/javascript" src="/ts/main.f856840516f7c2ad1769a8f5937e3d08d6cb386e2cd2dd025ae696e0ff207958.js" defer></script>
+
+
+    </body>
+</html>

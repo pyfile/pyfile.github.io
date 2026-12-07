@@ -752,17 +752,17 @@ $$h_{\mathrm{cf}} = h - \alpha z_k d_k, \qquad u_{\mathrm{cf}} = W_{\mathrm{out}
 	</tbody>
 </table></div>
 <p>所有 PDE 的最大对齐 $|r|$ 均超过 0.67，收敛最好的三个方程更是突破 0.84；全部概念的置换检验 $Z$ 分数均大于 10，证实这种空间对齐绝非高维随机投影的巧合。</p>
-<p><img alt="Schrödinger 原子激活与参考概念场对比" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.1.png">
+<p><img alt="Schrödinger 原子激活与参考概念场对比" class="gallery-image" data-flex-basis="377px" data-flex-grow="157" height="801" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.1.png" srcset="/figure-15.1_11997913467500467950_hu_920706c33d562525.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.1.png 1260w" width="1260">
 <em>图 1（对应论文 Figure 1）：Schrödinger 方程中，上排为 SAE 单个原子的空间激活场，下排为独立参考解计算的物理概念场。原子 64（$r=+0.78$）沿对角条纹放电，精准追踪运动中的孤子包络；原子 343（$r=+0.76$）对应波函数虚部 $v$；原子 126（$r=-0.82$）则编码了空间坐标 $x$。</em></p>
 
     <blockquote>
         <p><strong>读图要点</strong>：注意上排展示的并非「PINN 的预测输出」，而是<strong>从 128 维隐层中解耦出的单个稀疏原子的放电热力图</strong>。原子 64 的激活条纹与孤子传播轨迹几乎严丝合缝，说明单个特征方向就编码了整条孤子动力学轨迹；而原子 126 与坐标 $x$ 呈现强负相关，表明网络内部自发形成了专门编码空间位置的神经元组合。</p>
 
     </blockquote>
-<p><img alt="Heat 原子激活与参考概念场对比" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.2.png">
+<p><img alt="Heat 原子激活与参考概念场对比" class="gallery-image" data-flex-basis="490px" data-flex-grow="204" height="617" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.2.png" srcset="/figure-15.2_6716996100707009366_hu_1a1124cd85b2604e.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.2.png 1260w" width="1260">
 <em>图 2（对应论文 Figure 2）：热方程中，四个 SAE 原子分别特化响应梯度（$r=+0.64$）、曲率（$r=+0.72$）、时间变化率（$r=+0.77$）与幅值（$r=+0.82$），激活均聚焦于初值高斯包络所在的早期扩散区。</em></p>
 <p>图 2 提供了一个极其直观的物理解剖：热方程的解是随时间扩散的高斯波包，四个不同原子的放电分布与各自对应的微分算子场高度吻合——梯度原子沿波包两侧斜率最大处放电，曲率原子聚焦于波包波峰中心，幅值原子则完整覆盖早期高能量包络。</p>
-<p><img alt="Burgers 与 conv. hard 的概念对齐矩阵" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.3.png">
+<p><img alt="Burgers 与 conv. hard 的概念对齐矩阵" class="gallery-image" data-flex-basis="830px" data-flex-grow="346" height="364" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.3.png" srcset="/figure-15.3_8344253933838814266_hu_4056a43519d050cc.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.3.png 1260w" width="1260">
 <em>图 3（对应论文 Figure 3）：Burgers（左）与 Conv. hard（右）的概念对齐相关矩阵（皮尔逊 $r$），纵轴为原子编号，横轴为物理概念。深红与深蓝分别代表强正相关与强负相关。</em></p>
 <p>图 3 是支撑特征**「单义性（Monosemanticity）」**的核心视觉证据：多数原子仅在 1–2 个物理概念上呈现强响应（例如原子 172 专一负相关于带符号 $u$，原子 272 与 229 专一正相关于空间坐标 $x$，原子 303 专一对齐时间变化率）。</p>
 <ul>
@@ -865,13 +865,13 @@ $$h_{\mathrm{cf}} = h - \alpha z_k d_k, \qquad u_{\mathrm{cf}} = W_{\mathrm{out}
 	</tbody>
 </table></div>
 <p><strong>核心结论</strong>：<strong>SAE 在全部 6 个 PDE 上均取得了最低的 ESF80</strong>，意味着消融其 Top 原子所引发的预测输出扰动在空间上最为收敛。其中热方程（0.165 vs PCA 0.700，缩小 4.2 倍）与 Schrödinger 方程（0.179 vs 0.406，缩小 2.3 倍）的局域化优势尤为悬殊。值得注意的是，去掉 ReLU 激活的稀疏线性字典性能介于 SAE 与 PCA 之间，说明空间局域性不仅源于过完备字典结构，非负稀疏激活门控同样发挥了关键作用。</p>
-<p><img alt="Burgers 原子 115 的消融" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.4.png">
+<p><img alt="Burgers 原子 115 的消融" class="gallery-image" data-flex-basis="669px" data-flex-grow="278" height="452" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.4.png" srcset="/figure-15.4_1055453850854775842_hu_13d5a6ce4301fa9d.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.4.png 1260w" width="1260">
 <em>图 4（对应论文 Figure 6）：Burgers 方程中，原子 115（与幅值负相关，$r=-0.52$）的空间激活场（左）、参考幅值场（中）与直接隐状态消融后的输出扰动 $|\Delta u|$（右）。消融能量高度集中在 $u<0$ 的左下激波前区域，与该原子的放电位置完全重合。</em></p>
 <p>图 4 直观印证了负相关原子的双侧分工机制：$r=-0.52$ 表明原子 115 专职负责 $u<0$ 的负半支区域，将其从隐状态中减去后，相当于精准擦除了负值区的表征，因此输出扰动 $|\Delta u|$ 仅在左下角区域亮起。</p>
-<p><img alt="conv. hard 的消融" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.5.png">
+<p><img alt="conv. hard 的消融" class="gallery-image" data-flex-basis="669px" data-flex-grow="278" height="452" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.5.png" srcset="/figure-15.5_9819094104541715599_hu_50715212986db2b9.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.5.png 1260w" width="1260">
 <em>图 5（对应论文 Figure 7）：Conv. hard（$\beta=30$，相对 $L_2$ 误差 95%）。尽管 PINN 整体求解失败、参考幅值场（中）已充斥高频振荡条纹，原子 450（$r=+0.09$）的消融能量（右）依然严格沿着特征线方向呈局域条带分布。</em></p>
 <h3 id="匹配负对照局域优势存在但论文符号约定自相矛盾">匹配负对照：局域优势存在，但论文符号约定自相矛盾
-</h3><p><img alt="负对照的 ESF80 优势" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.6.png">
+</h3><p><img alt="负对照的 ESF80 优势" class="gallery-image" data-flex-basis="576px" data-flex-grow="240" height="475" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.6.png" srcset="/figure-15.6_9283316207335573753_hu_569c1f5dc70e3893.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.6.png 1141w" width="1141">
 <em>图 6（对应论文 Figure 4）：Top 原子相对于匹配随机原子的 ESF80 局域性优势，左图为局域概念（激波、界面、梯度等），右图为全局/平滑概念（幅值、时间、带符号 $u$ 等）。纵轴定义为「Top 原子 − 随机对照」，蓝色为正值、红色为负值。</em></p>
 <p>在解读图 6 时必须结合原文公式 (24) 交叉核对：根据式 (24) 与 Table 4 的定义，<strong>负值才代表 Top 原子的 ESF80 更小（即空间更局域）</strong>。在左图中，Heat（约 −0.05）、Burgers（约 −0.01）与 Conv. hard（约 −0.02）确实为负，而 Allen–Cahn 与 Conv. easy 为正；然而图注却自相矛盾地写道「蓝色（正值）= 原子比随机更局域（正面结果）」，且正文 §4.4 称「六个 PDE 中四个为正，最大的是 Conv. hard（+0.125 ± 0.172）」——后者实际上引用的是 Table 4 的<strong>全概念聚合值</strong>，而非左图的局域概念拆分。这种正负号与统计口径的混用，使得读者难以直接从图表准确判断 Top 原子相对于负对照的实际优势幅度（详细勘误见第 6.2 节）。</p>
 <h3 id="消融实验过完备倍率与稀疏惩罚系数">消融实验：过完备倍率与稀疏惩罚系数
@@ -1033,13 +1033,13 @@ $$h_{\mathrm{cf}} = h - \alpha z_k d_k, \qquad u_{\mathrm{cf}} = W_{\mathrm{out}
 </h3><p>论文 Table 8 揭示了一个发人深省的现象：在同一冻结 PINN 上用不同随机种子训练 SAE 后，经匈牙利算法最优匹配的原子余弦相似度均值仅为 $0.331\text{–}0.371$（中位数 $0.308\text{–}0.347$），余弦相似度大于 0.7 的原子仅占 $1.1\text{–}1.8\%$，大于 0.9 的更是不足 $0.3\%$。这说明<strong>过完备字典的具体基向量在旋转/分裂意义下并不唯一</strong>，不同种子会收敛到不同但等价的稀疏分解。</p>
 <p>对此，作者提出了一个核心辩护观点：尽管单个字典原子的方向随种子漂移，但概念对齐原子在因果干预下的空间局域性（ESF80）在跨 PINN 种子上保持稳定——因此，「物理概念的局域化表征」是 PINN 隐空间自身的内在几何属性，而非特定 SAE 随机初始化的产物（注：关于该论据在数值上的瑕疵见第 6.2 节第 5 条）。</p>
 <h3 id="失败-pinn-的表征坍缩与不变量留存">失败 PINN 的表征坍缩与不变量留存
-</h3><p><img alt="有效秩与 SAE 稀疏度 vs 训练质量" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.7.png">
+</h3><p><img alt="有效秩与 SAE 稀疏度 vs 训练质量" class="gallery-image" data-flex-basis="534px" data-flex-grow="222" height="485" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.7.png" srcset="/figure-15.7_7178929400490295745_hu_456dec2c09c1da3b.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.7.png 1081w" width="1081">
 <em>图 7（对应论文 Figure 5）：左图为隐状态激活协方差的有效秩（Effective Rank）与最终 PDE 残差损失的关系；右图为 SAE 平均激活原子数（$L_0$）与残差损失的关系。训练失败的 PINN（Allen–Cahn、Conv. hard）集中分布在右上角的高残差、高有效秩区域；而 $L_0$ 稀疏度与训练质量无显著单调关联。</em></p>
 <p>图 7 清晰刻画了训练成败在隐空间几何上的差异：成功收敛的 PINN（Heat、Schrödinger）将特征压缩在低秩、高度结构化的流形上；而失败的 PINN 则发生<strong>表征弥散（高有效秩）</strong>。有意思的是，SAE 的激活稀疏度 $L_0$ 几乎不随残差恶化而改变——<strong>训练失败退化的是特征与物理概念的对齐纯度（Allen–Cahn 最大 $|r|=0.692$ vs Heat $0.890$），而非表征的稀疏性</strong>。</p>
-<p><img alt="conv. hard 的特征坐标原子" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.8.png">
+<p><img alt="conv. hard 的特征坐标原子" class="gallery-image" data-flex-basis="491px" data-flex-grow="204" height="615" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.8.png" srcset="/figure-15.8_6531480225731986498_hu_24a2addf88f0d72f.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.8.png 1260w" width="1260">
 <em>图 8（对应论文 Figure 10）：在彻底失败的 Conv. hard 模型中，原子 217 与特征坐标 $x-30t$ 的相关性高达 $r=-0.95$（与时间 $t$ 为 $r=+0.95$）；原子 366 与空间坐标 $x$ 相关度为 $r=+0.70$；而原子 75 对真实波幅的对齐度仅为 $r=+0.10$。</em></p>
 <p>图 8 贡献了全篇最具启发性的发现：即便是一个相对 $L_2$ 误差高达 95%、预测结果完全失真的 PINN，其隐层内部依然演化出了一个与双曲输运算子特征坐标 $x-30t$ 高度锁定（$|r|=0.95$）的专用原子。换言之，网络虽然没能把波形幅值传播正确，却已经内化了控制方程最底层的特征线几何不变量。作者由此提出，PhysSAE 可作为<strong>PINN 训练失败的诊断探针</strong>——帮助研究者区分模型究竟是「完全没理解方程结构」，还是「学到了底层不变量但卡在优化/权重失衡上」。</p>
-<p><img alt="其余 PDE 的对齐矩阵" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.9.png">
+<p><img alt="其余 PDE 的对齐矩阵" class="gallery-image" data-flex-basis="156px" data-flex-grow="65" height="1931" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.9.png" srcset="/figure-15.9_9489136923451935296_hu_1cab72a2f1671dc9.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.9.png 1260w" width="1260">
 <em>图 9（对应论文 Figure 14）：Heat、Schrödinger、Conv. easy 与 Allen–Cahn 四个方程的概念对齐热力图（各展示 Top-20 原子），直观呈现出不同收敛状态下特征对齐的锐利度与弥散度差异。</em></p>
 <h2 id="局限性与深度审读勘误与隐忧">局限性与深度审读（勘误与隐忧）
 </h2><h3 id="论文自述的研究局限">论文自述的研究局限
@@ -1298,22 +1298,22 @@ Conv. hard 的实验给我们最大的启发是：当 PINN 训练发散或陷入
             
                 
 <article class="">
-    <a href="/p/physio-dpo/">
+    <a href="/p/already-clean/">
         
 
         <div class="article-details">
-            <h2 class="article-title">Physio-DPO: Aligning Large Language Models with the Protein Energy Landscape to Eliminate Structural Hallucinations</h2>
+            <h2 class="article-title">Neural Networks Are Already Clean</h2>
         </div>
     </a>
 </article>
             
                 
 <article class="">
-    <a href="/p/on_measures_of_biases/">
+    <a href="/p/physio-dpo/">
         
 
         <div class="article-details">
-            <h2 class="article-title">On Measures of Biases and Harms in NLP</h2>
+            <h2 class="article-title">Physio-DPO: Aligning Large Language Models with the Protein Energy Landscape to Eliminate Structural Hallucinations</h2>
         </div>
     </a>
 </article>

@@ -5,23 +5,47 @@
         <description>Recent content in Tags on KiKi&#39;s Blog</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-CN</language>
-        <lastBuildDate>Mon, 07 Dec 2026 19:23:29 +0800</lastBuildDate><atom:link href="https://pyfile.github.io/tags/index.xml" rel="self" type="application/rss+xml" /><item>
-            <title>DPO</title>
-            <link>https://pyfile.github.io/tags/dpo/</link>
-            <pubDate>Mon, 07 Dec 2026 19:23:29 +0800</pubDate>
-            <guid>https://pyfile.github.io/tags/dpo/</guid>
-            <description></description>
-        </item><item>
+        <lastBuildDate>Mon, 07 Dec 2026 20:31:24 +0800</lastBuildDate><atom:link href="https://pyfile.github.io/tags/index.xml" rel="self" type="application/rss+xml" /><item>
             <title>DreamCatcher1</title>
             <link>https://pyfile.github.io/tags/dreamcatcher1/</link>
-            <pubDate>Mon, 07 Dec 2026 19:23:29 +0800</pubDate>
+            <pubDate>Mon, 07 Dec 2026 20:31:24 +0800</pubDate>
             <guid>https://pyfile.github.io/tags/dreamcatcher1/</guid>
             <description></description>
         </item><item>
             <title>Human Assist</title>
             <link>https://pyfile.github.io/tags/human-assist/</link>
-            <pubDate>Mon, 07 Dec 2026 19:23:29 +0800</pubDate>
+            <pubDate>Mon, 07 Dec 2026 20:31:24 +0800</pubDate>
             <guid>https://pyfile.github.io/tags/human-assist/</guid>
+            <description></description>
+        </item><item>
+            <title>PhysSAE</title>
+            <link>https://pyfile.github.io/tags/physsae/</link>
+            <pubDate>Mon, 07 Dec 2026 20:31:24 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/physsae/</guid>
+            <description></description>
+        </item><item>
+            <title>PINN</title>
+            <link>https://pyfile.github.io/tags/pinn/</link>
+            <pubDate>Mon, 07 Dec 2026 20:31:24 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/pinn/</guid>
+            <description></description>
+        </item><item>
+            <title>SAE</title>
+            <link>https://pyfile.github.io/tags/sae/</link>
+            <pubDate>Mon, 07 Dec 2026 20:31:24 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/sae/</guid>
+            <description></description>
+        </item><item>
+            <title>Test: MiniMax-M4</title>
+            <link>https://pyfile.github.io/tags/test-minimax-m4/</link>
+            <pubDate>Mon, 07 Dec 2026 20:31:24 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/test-minimax-m4/</guid>
+            <description></description>
+        </item><item>
+            <title>DPO</title>
+            <link>https://pyfile.github.io/tags/dpo/</link>
+            <pubDate>Mon, 07 Dec 2026 19:23:29 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/dpo/</guid>
             <description></description>
         </item><item>
             <title>Physio-DPO</title>
@@ -40,12 +64,6 @@
             <link>https://pyfile.github.io/tags/plm/</link>
             <pubDate>Mon, 07 Dec 2026 17:03:48 +0800</pubDate>
             <guid>https://pyfile.github.io/tags/plm/</guid>
-            <description></description>
-        </item><item>
-            <title>SAE</title>
-            <link>https://pyfile.github.io/tags/sae/</link>
-            <pubDate>Mon, 07 Dec 2026 17:03:48 +0800</pubDate>
-            <guid>https://pyfile.github.io/tags/sae/</guid>
             <description></description>
         </item><item>
             <title>Test: DeepSeekV4Pro</title>

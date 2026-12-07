@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="Paper Reading">
+<title>PhysSAE: Mechanistic Interpretability of PINNs with Sparse Autoencoders</title>
+
+
+<link rel="canonical" href="https://pyfile.github.io/p/physsae/">
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&family=Noto+Sans+SC:wght@300;400;700&family=Noto+Serif+SC:wght@300;400;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Source+Sans+Pro&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/scss/style.min.222454aba1f90ba084cc91b521b7ace9968695b92f7cab6bc947e9df33ebf83e.css"><meta property='og:title' content="PhysSAE: Mechanistic Interpretability of PINNs with Sparse Autoencoders">
+<meta property='og:description' content="Paper Reading">
+<meta property='og:url' content='https://pyfile.github.io/p/physsae/'>
+<meta property='og:site_name' content='KiKi&#39;s Blog'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='PhysSAE' /><meta property='article:tag' content='PINN' /><meta property='article:tag' content='SAE' /><meta property='article:tag' content='Human Assist' /><meta property='article:tag' content='DreamCatcher1' /><meta property='article:tag' content='Test: MiniMax-M4' /><meta property='article:published_time' content='2026-12-07T20:31:24&#43;08:00'/><meta property='article:modified_time' content='2026-12-07T20:31:24&#43;08:00'/>
+<meta name="twitter:title" content="PhysSAE: Mechanistic Interpretability of PINNs with Sparse Autoencoders">
+<meta name="twitter:description" content="Paper Reading">
+    <link rel="shortcut icon" href="/R-C.ico" />
+<style>
+    ::selection {
+    color: #fff;
+    background: #557697;
+}
+</style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-gb-web@latest/lxgwwenkaigb-regular/result.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-gb-web@latest/lxgwwenkaimonogb-regular/result.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/lxgwwenkaigbscreen/result.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/lxgwwenkaimonogbscreen/result.css" />
+<style>
+	:root {
+	  --sys-font-family: "LXGW WenKai GB", -apple-system, BlinkMacSystemFont, "Segoe UI", "Droid Sans", "Helvetica Neue";
+	  --zh-font-family: "LXGW WenKai GB", "PingFang SC", "Hiragino Sans GB", "Droid Sans Fallback", "Open Sans", "Noto Sans SC", "Noto Color Emoji", "Microsoft YaHei";
+	  --base-font-family: "LXGW WenKai GB", "Open Sans", "Noto Sans SC", "Noto Color Emoji";
+	  --code-font-family: "LXGW WenKai Mono GB", "Cascadia Code", "Source Sans Pro", Menlo, Monaco, Consolas, "Courier New", monospace;
+	  --article-font-family: "LXGW WenKai GB", "PingFang SC", "Hiragino Sans GB", "Droid Sans Fallback", "Open Sans", "Noto Sans SC", "Noto Color Emoji", "Microsoft YaHei";
+	}
+</style><script>
+    window.MathJax = {
+        tex: {
+            displayMath: [["\\[", "\\]"], ["$$", "$$"]],
+            inlineMath: [["\\(", "\\)"]]
+        }
+    };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net.cn/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        <figure class="site-avatar">
+                <a href="/">
+                    <img src="/img/avatar.png" 
+                        width="157"
+                        height="150"
+                        class="site-logo"
+                        loading="lazy"
+                        alt="Avatar">
+                </a>
+                
+            </figure>
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">KiKi&#39;s Blog</a></h1>
+            <h2 class="site-description">MD means More is Different</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='https://github.com/pyfile'
+                        
+                        title="GitHub"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <polyline points="5 12 3 12 12 3 21 12 19 12" />
+  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+</svg>
+
+
+
+                
+                <span>主页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/%E5%85%B3%E4%BA%8E/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="7" r="4" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg>
+
+
+
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/archives/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>Archives</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/search/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+                
+                <span>Search</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/links/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+                
+                <span>Links</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+                    <li id="i18n-switch">  
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 5h7" />
+  <path d="M9 3v2c0 4.418 -2.239 8 -5 8" />
+  <path d="M5 9c-.003 2.144 2.952 3.908 6.7 4" />
+  <path d="M12 20l4 -9l4 9" />
+  <path d="M19.1 18h-6.2" />
+</svg>
+
+
+
+                        <select name="language" title="language" onchange="window.location.href = this.selectedOptions[0].value">
+                            
+                                
+                                
+                                    
+                                
+                                <option value="/en/" >English</option>
+                            
+                                
+                                
+                                    
+                                        
+                                    
+                                
+                                <option value="/p/physsae/" selected>中文</option>
+                            
+                                
+                                
+                                    
+                                
+                                <option value="/ar/" >عربي</option>
+                            
+                        </select>
+                    </li>
+                
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">目录</h2>
+        
+        <div class="widget--toc">
+            <nav class="toc-nav" id="TableOfContents">
+                
+  <ol>
+    <li><a href="#论文速览">论文速览</a></li>
+    <li><a href="#研究背景它想解决什么问题">研究背景：它想解决什么问题？</a></li>
+    <li><a href="#核心贡献">核心贡献</a></li>
+    <li><a href="#方法详解">方法详解</a>
+      <ol>
+        <li><a href="#整体五步流程">整体五步流程</a></li>
+        <li><a href="#独立参考解与概念面板">独立参考解与概念面板</a></li>
+        <li><a href="#sae-架构与训练策略">SAE 架构与训练策略</a></li>
+        <li><a href="#概念对齐与统计显著性">概念对齐与统计显著性</a></li>
+        <li><a href="#直接隐状态因果干预核心创新">直接隐状态因果干预（核心创新）</a></li>
+        <li><a href="#负对照双侧原子与跨种子一致性">负对照、双侧原子与跨种子一致性</a></li>
+      </ol>
+    </li>
+    <li><a href="#实验与结果解析">实验与结果解析</a>
+      <ol>
+        <li><a href="#实验基准设置">实验基准设置</a></li>
+        <li><a href="#概念对齐隐空间原子确实长出了物理量的形状">概念对齐：隐空间原子确实长出了物理量的形状</a></li>
+        <li><a href="#因果干预消融的空间足迹精准落在放电区">因果干预：消融的空间足迹精准落在放电区</a></li>
+        <li><a href="#匹配负对照局域优势存在但论文符号约定自相矛盾">匹配负对照：局域优势存在，但论文符号约定自相矛盾</a></li>
+        <li><a href="#消融实验过完备倍率与稀疏惩罚系数">消融实验：过完备倍率与稀疏惩罚系数</a></li>
+        <li><a href="#双侧原子实验成对原子共同拼接带符号物理量">双侧原子实验：成对原子共同拼接带符号物理量</a></li>
+        <li><a href="#跨种子一致性字典基底不唯一但功能结构稳定">跨种子一致性：字典基底不唯一，但功能结构稳定</a></li>
+        <li><a href="#失败-pinn-的表征坍缩与不变量留存">失败 PINN 的表征坍缩与不变量留存</a></li>
+      </ol>
+    </li>
+    <li><a href="#局限性与深度审读勘误与隐忧">局限性与深度审读（勘误与隐忧）</a>
+      <ol>
+        <li><a href="#论文自述的研究局限">论文自述的研究局限</a></li>
+        <li><a href="#精读核查发现的论文内部不一致13-处勘误">精读核查发现的论文内部不一致（13 处勘误）</a></li>
+        <li><a href="#方法论层面的四点隐忧">方法论层面的四点隐忧</a></li>
+      </ol>
+    </li>
+    <li><a href="#个人思考与未来延伸方向">个人思考与未来延伸方向</a></li>
+    <li><a href="#参考文献">参考文献</a></li>
+  </ol>
+
+            </nav>
+        </div>
+    </section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            
+            
+            
+            <a href="/categories/paper-reading/" style="background-color: #2a9d8f; color: #fff;">
+                Paper Reading
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/p/physsae/">PhysSAE: Mechanistic Interpretability of PINNs with Sparse Autoencoders</a>
+        </h2>
+    
+        
+        <h3 class="article-subtitle">
+            Paper Reading
+        </h3>
+        
+    </div>
+
+    
+    
+    
+    
+    
+    
+    
+    <footer class="article-meta">
+        
+            <div class="inline-meta">
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                    <time class="article-time--published" datetime='2026-12-07T20:31:24&#43;08:00'>Dec 07, 2026</time>
+                
+
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                    <time class="article-time--reading">
+                        阅读时长: 24 分钟
+                    </time>
+                
+            </div>
+        
+
+        
+
+        
+    </footer>
+    
+</div>
+
+</header>
+
+    
+    <aside class="article-toc">
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span>目录</span>
+                </div>
+            </summary>
+            <nav class="toc-nav">
+                
+  <ol>
+    <li><a href="#论文速览">论文速览</a></li>
+    <li><a href="#研究背景它想解决什么问题">研究背景：它想解决什么问题？</a></li>
+    <li><a href="#核心贡献">核心贡献</a></li>
+    <li><a href="#方法详解">方法详解</a>
+      <ol>
+        <li><a href="#整体五步流程">整体五步流程</a></li>
+        <li><a href="#独立参考解与概念面板">独立参考解与概念面板</a></li>
+        <li><a href="#sae-架构与训练策略">SAE 架构与训练策略</a></li>
+        <li><a href="#概念对齐与统计显著性">概念对齐与统计显著性</a></li>
+        <li><a href="#直接隐状态因果干预核心创新">直接隐状态因果干预（核心创新）</a></li>
+        <li><a href="#负对照双侧原子与跨种子一致性">负对照、双侧原子与跨种子一致性</a></li>
+      </ol>
+    </li>
+    <li><a href="#实验与结果解析">实验与结果解析</a>
+      <ol>
+        <li><a href="#实验基准设置">实验基准设置</a></li>
+        <li><a href="#概念对齐隐空间原子确实长出了物理量的形状">概念对齐：隐空间原子确实长出了物理量的形状</a></li>
+        <li><a href="#因果干预消融的空间足迹精准落在放电区">因果干预：消融的空间足迹精准落在放电区</a></li>
+        <li><a href="#匹配负对照局域优势存在但论文符号约定自相矛盾">匹配负对照：局域优势存在，但论文符号约定自相矛盾</a></li>
+        <li><a href="#消融实验过完备倍率与稀疏惩罚系数">消融实验：过完备倍率与稀疏惩罚系数</a></li>
+        <li><a href="#双侧原子实验成对原子共同拼接带符号物理量">双侧原子实验：成对原子共同拼接带符号物理量</a></li>
+        <li><a href="#跨种子一致性字典基底不唯一但功能结构稳定">跨种子一致性：字典基底不唯一，但功能结构稳定</a></li>
+        <li><a href="#失败-pinn-的表征坍缩与不变量留存">失败 PINN 的表征坍缩与不变量留存</a></li>
+      </ol>
+    </li>
+    <li><a href="#局限性与深度审读勘误与隐忧">局限性与深度审读（勘误与隐忧）</a>
+      <ol>
+        <li><a href="#论文自述的研究局限">论文自述的研究局限</a></li>
+        <li><a href="#精读核查发现的论文内部不一致13-处勘误">精读核查发现的论文内部不一致（13 处勘误）</a></li>
+        <li><a href="#方法论层面的四点隐忧">方法论层面的四点隐忧</a></li>
+      </ol>
+    </li>
+    <li><a href="#个人思考与未来延伸方向">个人思考与未来延伸方向</a></li>
+    <li><a href="#参考文献">参考文献</a></li>
+  </ol>
+
+            </nav>
+        </details>
+    </aside>
+    
+
+    <section class="article-content">
+    
+    
+    
+    <blockquote>
+        <p><strong>一句话总结</strong>：本文借用大模型机制可解释性中的稀疏自编码器（Sparse Autoencoder, SAE），在<strong>冻结</strong>的物理信息神经网络（PINN）倒数第二层激活上训练过完备字典，并通过<strong>直接干预原始隐状态</strong>进行因果消融。研究发现，PINN 内部确实编码了与独立参考解物理量高度对齐、且因果影响呈空间局域分布的稀疏特征——甚至在训练彻底失败（$L_2$ 误差高达 95%）的 PINN 中，依然能捕捉到算子的特征坐标。</p>
+
+    </blockquote>
+<h2 id="论文速览">论文速览
+</h2><div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th style="text-align: left">维度</th>
+					<th style="text-align: left">详细信息</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left"><strong>论文标题</strong></td>
+					<td style="text-align: left"><em>PhysSAE: Mechanistic Interpretability of PINNs with Sparse Autoencoders</em></td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>作者与机构</strong></td>
+					<td style="text-align: left">Nandita N. Patil、Eshwar R A（QuaNad Research Laboratory, PES University, Bengaluru）；Gajanan V Honnavar（QNu Labs Pvt Ltd，独立研究者）</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>发表状态</strong></td>
+					<td style="text-align: left">arXiv 预印本 <code>arXiv:2609.07061v2</code>（2026-09-12），正文 15 页 + 附录 A–E</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>开源代码</strong></td>
+					<td style="text-align: left">论文声明「录用后释放」，目前暂无公开实现</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>核心关键词</strong></td>
+					<td style="text-align: left">PINN、机制可解释性（Mechanistic Interpretability）、稀疏自编码器（SAE）、因果干预、ESF80</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>实验规模</strong></td>
+					<td style="text-align: left">6 个 PDE × 3 个 PINN 种子 × 3 个 SAE 种子 = 54 次 SAE 训练；单张 RTX 4090，总耗时约 1.2 小时</td>
+			</tr>
+	</tbody>
+</table></div>
+<h2 id="研究背景它想解决什么问题">研究背景：它想解决什么问题？
+</h2><p>物理信息神经网络（PINN, Raissi et al., 2019）通过自动微分将偏微分方程（PDE）残差直接嵌入损失函数，实现了无网格求解正/反问题，现已广泛应用于流体力学、固体力学与心脏电生理等领域。然而，PINN 在<strong>特征表征层面依然是个黑箱</strong>：我们虽然知道它会因谱偏置（Spectral Bias）、梯度病态或因果性违背而训练失败，却并不清楚收敛后的隐藏层究竟学到了哪些物理量。</p>
+<p>回顾现有文献，两条相关研究线索均留下了关键空白：</p>
+<ol>
+<li><strong>PINN 改进侧</strong>：现有的改进工作（如自适应权重、Fourier 特征映射、域分解、因果重加权、KAN-PINN 等）大多聚焦于损失函数或网络结构层面；而 Tucny et al. (2025) 曾直接检视 Boltzmann-PINN 的权重分布，发现其「类似高斯随机矩阵，看不出物理原理的痕迹」。这说明 PINN 的可解释性研究应当转向**特征级（Feature-level）**而非权重级。</li>
+<li><strong>可解释性工具侧</strong>：线性探针、TCAV 以及 SAE 等工具虽已在大语言模型中走向成熟，并逐步渗透进科学机器学习（如图 CFD 代理模型、神经算子、物理基础模型的概念引导），但这些工作针对的均是<strong>数据驱动</strong>模型，而非依赖物理残差损失训练的 PINN。</li>
+</ol>
+<p><strong>本文的破局切入点</strong>：将 SAE 引入 PINN 隐空间，并针对 PINN 的三个独特难点重构了整套评测协议：</p>
+<ul>
+<li><strong>防循环论证</strong>：目标物理概念必须源自<strong>独立参考解</strong>，而非 PINN 自身的预测输出；</li>
+<li><strong>真实因果检验</strong>：因果干预必须直接作用于<strong>原始隐状态</strong>，而非经过 SAE 解码后的重构状态；</li>
+<li><strong>连续空间度量</strong>：时空域是<strong>连续函数空间</strong>而非离散 Token，因此需要设计全新的空间局域性指标。</li>
+</ul>
+<h2 id="核心贡献">核心贡献
+</h2><ol>
+<li><strong>首个残差 PINN 隐空间 SAE 框架</strong>：建立了一套「概念源自独立参考解」的评测协议，彻底剥离了 PINN 自身输出带来的循环论证风险。</li>
+<li><strong>直接隐状态因果干预公式</strong>：提出 $h_{\mathrm{cf}} = h - \alpha z_k d_k$，完全绕开 SAE 解码器的重构误差，并在同一干预公式下与 PCA、ICA 及稀疏线性字典基线进行了公平对比。</li>
+<li><strong>完备的多维统计验证</strong>：在 6 个 PDE × 3 PINN 种子 × 3 SAE 种子上系统开展了置换检验、匹配负对照、双侧原子分析、过完备/稀疏度消融以及跨种子特征一致性检验。</li>
+<li><strong>失败 PINN 的表征坍缩诊断</strong>：揭示出训练失败的 PINN 虽然表征有效秩更高、分布更弥散，但内部仍保留着可识别的物理不变量，为 PINN 失败诊断提供了新视角。</li>
+</ol>
+<h2 id="方法详解">方法详解
+</h2><p>由于原论文<strong>未提供方法总览图</strong>，本节依据文中的 Algorithm 1，按五个执行阶段拆解其技术细节。</p>
+<h3 id="整体五步流程">整体五步流程
+</h3><p>考虑一个 $L$ 层、隐藏层宽度为 $d_h$ 的 MLP 架构 PINN，其输出层为线性映射：$u_\theta = W_{\mathrm{out}} h_L + b_{\mathrm{out}}$。作者选定<strong>倒数第二层激活</strong> $h \equiv h_L$ 作为剖析对象，原因十分明确：由于输出是 $h$ 的纯线性函数（$\Delta u = W_{\mathrm{out}}\Delta h$），任何对 $h$ 的扰动都会线性传导至输出端，使其成为天然的因果瓶颈；相比之下，浅层特征过于分布式，而输出层仅做线性组合、不携带额外结构。</p>
+<p>具体流程分为五步：</p>
+<ol>
+<li><strong>激活提取</strong>：冻结训练好的 PINN，在 $200 \times 100 = 20000$ 个时空网格点上采样隐状态，得到激活矩阵 $H \in \mathbb{R}^{N\times 128}$；对每个神经元做 z-score 标准化（$\varepsilon=10^{-6}$）后，按 80/20 随机划分为训练集与留出集。</li>
+<li><strong>SAE 训练</strong>：在 80% 训练集上使用 3 个不同随机种子独立训练 SAE。</li>
+<li><strong>概念对齐</strong>：在 20% 留出点上计算所有字典原子激活与独立参考概念场的皮尔逊相关矩阵。</li>
+<li><strong>直接因果干预</strong>：消融每个物理概念对应的 Top-1 原子，量化模型输出变化的空间分布特征。</li>
+<li><strong>双侧分析与基线对比</strong>：拟合 PCA、ICA 与稀疏线性字典，采用完全一致的干预公式进行横向对比。</li>
+</ol>
+
+    <blockquote>
+        <p><strong>细节注记</strong>：神经元级 z-score 标准化不仅让 $L_1$ 稀疏惩罚对所有通道一视同仁、赋予「解码列单位范数」明确的几何意义，还自然减去了均值，从而替代了 Anthropic 经典 SAE 架构中的 pre-encoder bias。</p>
+
+    </blockquote>
+<h3 id="独立参考解与概念面板">独立参考解与概念面板
+</h3><p>这是全文最核心的防循环论证设计：因为 $u_\theta$ 是 $h$ 的线性函数，<strong>任何由 $u_\theta$ 推导出的物理量都会与 $h$ 产生平凡的数学相关</strong>，根本无法证明 PINN 是否真正学到了物理规律。为此，所有概念场一律由独立参考解 $u^*$ 计算得出——存在解析解的方程直接调用解析公式（热方程的特征函数展开、线性对流的 d&rsquo;Alembert 公式、Schrödinger 孤子的精确 Zakharov–Shabat 公式），非线性方程（Burgers、Allen–Cahn）则通过 $n_x=512$ 的伪谱 RK4 求解器预先计算并缓存复用。</p>
+<p>论文 Table 1 构建的概念面板按 PDE 划分为 5 组：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th style="text-align: left">PDE 方程</th>
+					<th style="text-align: center">概念数</th>
+					<th style="text-align: left">具体物理/几何概念</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left"><strong>Heat</strong></td>
+					<td style="text-align: center">5</td>
+					<td style="text-align: left">幅值 $\lvert u^*\rvert$、梯度 $\lvert\partial_x u^*\rvert$、曲率 $\lvert\partial_{xx}u^*\rvert$、时间变化率 $\lvert\partial_t u^*\rvert$、带符号值 $u^*$</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Burgers</strong></td>
+					<td style="text-align: center">7</td>
+					<td style="text-align: left">幅值、激波指示 $\lvert\partial_x u^*\rvert/\lVert\partial_x u^*\rVert_\infty$、曲率、时间变化率、带符号值、空间坐标 $x$、归一化梯度</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Allen–Cahn</strong></td>
+					<td style="text-align: center">6</td>
+					<td style="text-align: left">幅值、界面指示 $\exp(-u^{*2}/0.05)$、界面梯度、反应项 $\lvert u^{*3}-u^*\rvert$、时间变化率、带符号值</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Convection</strong></td>
+					<td style="text-align: center">7</td>
+					<td style="text-align: left">幅值、梯度、时间变化率、带符号值、特征坐标 $x-\beta t$、空间坐标 $x$、时间 $t$</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Schrödinger</strong></td>
+					<td style="text-align: center">7</td>
+					<td style="text-align: left">孤子幅值 $\lvert h^*\rvert$、实部、虚部、相位梯度 $\lvert\partial_x\phi^*\rvert$、幅值梯度、幅值变化率、空间坐标 $x$</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>该面板兼顾了无符号量与带符号量（由于 ReLU 编码非负，单个原子只能正相关于非负目标，这直接引出了后文的「双侧表示」分析）、时空几何坐标，以及各方程特有的局域机制量（如激波、相界面与特征线坐标）。</p>
+<h3 id="sae-架构与训练策略">SAE 架构与训练策略
+</h3><p>SAE 的前向编码、解码及约束形式如下：</p>
+$$z(\tilde h) = \mathrm{ReLU}(W_{\mathrm{enc}}\tilde h + b_{\mathrm{enc}}) \in \mathbb{R}^{D}, \qquad \hat{\tilde h}(z) = W_{\mathrm{dec}} z + b_{\mathrm{dec}}, \qquad \|W_{\mathrm{dec}}^{(:,k)}\|_2 = 1$$<p>训练损失由均方重构误差与 $L_1$ 稀疏惩罚项组成，稀疏系数设为 $\lambda = 2\times 10^{-2}$。字典维度 $D = 512$（隐层宽度 $d_h = 128$，过完备倍率为 $4\times$）。作者指出，过完备性是特征解耦的前提：若 $D < d_h$，SAE 只会退化为信息压缩器，导致单个原子混杂多个物理概念。</p>
+<p>在训练过程中，每次 Adam 参数更新后都会原地执行单位范数投影（$d_k \leftarrow d_k/\|d_k\|_2$）。这一步消除了「编码器权重 / 解码列向量 / 激活码值」三者间的尺度简并，使激活码值 $z_k$ 独占尺度信息，从而保证后续因果干预公式在数学上良定义。模型使用 Adam 优化器（学习率 $10^{-3}$，600 epochs，batch size 8192）训练，在全部 54 次训练中<strong>死原子（Dead Atoms）数量均为 0</strong>。</p>
+<h3 id="概念对齐与统计显著性">概念对齐与统计显著性
+</h3><p>在 4000 个留出网格点上计算原子激活与参考概念场的皮尔逊相关矩阵 $A_{kj} = \mathrm{corr}(z_k, C_j)$，并为每个概念 $j$ 匹配最佳原子 $k_j^\star = \arg\max_k |A_{kj}|$（取绝对值是因为「原子在概念低值区持续放电」同样携带明确信息）。</p>
+<p>为排除高维搜索下的偶然相关，作者引入<strong>置换检验（Permutation Test）</strong>：将参考概念场的空间网格顺序随机打乱 500 次，每次记录 $\max_k |A_{kj}|$ 构建零分布，进而报告经验 $p$ 值与 $Z$ 分数。选用皮尔逊相关是因为它对 z-score 标准化及编码器引入的仿射变换具有不变性（作者提及 Spearman 秩相关结果定性一致，但未列出具体数值）。</p>
+<h3 id="直接隐状态因果干预核心创新">直接隐状态因果干预（核心创新）
+</h3><p>相关性对齐仅停留在观测层面，真正的因果验证需要施加干预。给定原子 $k$ 的单位范数解码方向 $d_k$ 及其空间激活码值 $z_k(x,t)$，该原子在原始隐状态中的线性贡献即为 $z_k d_k$。将其按剂量 $\alpha$ 剥离后，反事实隐状态与输出变化为：</p>
+$$h_{\mathrm{cf}} = h - \alpha z_k d_k, \qquad u_{\mathrm{cf}} = W_{\mathrm{out}} h_{\mathrm{cf}} + b_{\mathrm{out}}, \qquad \Delta u = u_\theta - u_{\mathrm{cf}} = \alpha z_k (W_{\mathrm{out}} d_k)$$<p>其中干预剂量 $\alpha \in \{0.25, 0.5, 1.0, 1.5\}$。相比传统的「SAE 内部置零再解码」，这种直接干预更加严谨：在 SAE 内部把 $z_k$ 置零后重新解码，得到的差值 $h - \hat{h}$ 不可避免地混杂了 SAE 自身的<strong>重构误差</strong>；而直接从原始 $h$ 中减去 $z_k d_k$，解码器完全不参与推理，实现了对目标特征方向的精准剥离。</p>
+<p>作者设计了四项指标来评估因果效应：</p>
+<ul>
+<li><strong>ESF80（Energy Spatial Footprint）</strong>：承载 80% 干预能量（$\|\Delta u\|^2$）所需的最小空间网格占比（阈值 $\tau_\delta$ 取 $|\Delta u|$ 的 $(1-\delta)$ 分位数）。<strong>ESF80 越小，说明干预影响在空间上越局域</strong>——一个具有物理结构意义的原子，其消融效应应当高度集中在其自身放电的区域。</li>
+<li><strong>Support Capture</strong>：干预能量落在参考概念 Top-20% 强响应区域内的比例，专门用于评估激波、界面、特征坐标等局域性概念。</li>
+<li><strong>干预–概念相关性</strong>：空间扰动幅值 $|\Delta u|$ 与参考概念幅值 $|C_j|$ 的皮尔逊相关系数 $r$。</li>
+<li><strong>剂量–响应线性度</strong>：检验随着 $\alpha$ 变化，ESF80 是否保持空间形态不变，同时 $\|\Delta u\|_2$ 呈严格线性缩放。</li>
+</ul>
+<p>在基线对比中，作者将<strong>同一干预公式</strong>分别套用于 PCA（$h_{\mathrm{cf}} = h - a_k v_k/\|v_k\|$）、ICA（$h - s_k m_k/\|m_k\|$）以及稀疏线性字典（移除 ReLU 的线性编码器），确保不同方法间唯一的控制变量就是特征分解方式本身。</p>
+<h3 id="负对照双侧原子与跨种子一致性">负对照、双侧原子与跨种子一致性
+</h3><ul>
+<li><strong>匹配负对照（Matched Negative Controls）</strong>：针对每个 Top 原子 $k_j^\star$，按匹配得分 $\text{score}(k) = \lvert\bar z_k - \bar z_{k_j^\star}\rvert + \big\lvert\lVert d_k\rVert - \lVert d_{k_j^\star}\rVert\big\rvert$ 筛选出 10 个激活统计特征相近、但与当前概念无关的对照组原子，执行相同的消融操作，并定义局域性优势指标：$\text{advantage} = \mathrm{ESF80}_{\text{top}} - \overline{\mathrm{ESF80}}_{\text{ctrl}}$。</li>
+<li><strong>双侧表示（Bilateral Representation）</strong>：受限于 ReLU 的非负性，带符号物理量（如 $u^*$）无法由单个原子完整表征，而必须由「在 $u^*>0$ 区域放电」与「在 $u^*<0$ 区域放电」的一对原子协同编码。作者通过 OLS 回归的判定系数增量 $\Delta R^2 = R^2(C_j \sim z_{k^+} + z_{k^-}) - R^2(C_j \sim z_{k^+})$ 量化这一效应（并与 20 组随机原子对对比），同时测试了双侧联合消融 $h^{\mathrm{bilat}}_{\mathrm{cf}} = h - z_{k^+}d_{k^+} - z_{k^-}d_{k^-}$。</li>
+<li><strong>跨种子一致性</strong>：由于过完备稀疏编码的解并不唯一，作者在同一冻结 PINN 上使用 3 个随机种子训练 SAE，利用匈牙利算法最大化字典原子间的总余弦相似度进行最优二分匹配，统计匹配后的平均余弦相似度及超过 0.7 / 0.9 阈值的原子占比。</li>
+</ul>
+<h2 id="实验与结果解析">实验与结果解析
+</h2><h3 id="实验基准设置">实验基准设置
+</h3><ul>
+<li><strong>PINN 配置</strong>：5 层 × 128 宽度的全连接网络，激活函数为 $\tanh$，采用 Xavier 正态初始化。优化流程为 8000 步 Adam（学习率 $10^{-3}$，梯度裁剪阈值 1.0）接最多 300 次函数求值的 L-BFGS；损失权重设为 $w_{\mathrm{BC}} = w_{\mathrm{IC}} = 100$、$w_F = 1$；每步采样 3000 个内部残差配置点及各 150 个初值/边界点。</li>
+<li><strong>评测配置</strong>：时空评测网格为 $200 \times 100$，置换检验 500 次，每个 Top 原子匹配 10 个负对照原子，双侧随机对照 20 组。</li>
+</ul>
+<p>实验选取的 6 个 PDE 基准特意覆盖了**「成功收敛 / 部分收敛 / 已知失败」**三个典型难度梯度（论文 Table 2）：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th style="text-align: left">PDE 基准</th>
+					<th style="text-align: left">控制方程</th>
+					<th style="text-align: left">时空域</th>
+					<th style="text-align: left">初值条件</th>
+					<th style="text-align: center">参考解来源</th>
+					<th style="text-align: center">相对 $L_2$ 误差（3 种子）</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left"><strong>Heat</strong></td>
+					<td style="text-align: left">$u_t = u_{xx}$</td>
+					<td style="text-align: left">$[-1,1]\times[0,1]$</td>
+					<td style="text-align: left">$e^{-5x^2}$</td>
+					<td style="text-align: center">解析解</td>
+					<td style="text-align: center">$0.025 \pm 0.027$</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Burgers</strong></td>
+					<td style="text-align: left">$u_t + u u_x = \nu u_{xx},\ \nu = 0.01/\pi$</td>
+					<td style="text-align: left">$[-1,1]\times[0,1]$</td>
+					<td style="text-align: left">$-\sin(\pi x)$</td>
+					<td style="text-align: center">伪谱法</td>
+					<td style="text-align: center">$0.207 \pm 0.068$</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Allen–Cahn</strong></td>
+					<td style="text-align: left">$u_t = 10^{-4}u_{xx} + 5u - 5u^3$</td>
+					<td style="text-align: left">$[-1,1]\times[0,1]$</td>
+					<td style="text-align: left">$x^2\cos(\pi x)$</td>
+					<td style="text-align: center">伪谱法</td>
+					<td style="text-align: center">$0.930 \pm 0.005$</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Conv. easy</strong></td>
+					<td style="text-align: left">$u_t + u_x = 0$</td>
+					<td style="text-align: left">$[-1,1]\times[0,1]$</td>
+					<td style="text-align: left">$\sin(\pi x)$</td>
+					<td style="text-align: center">解析解</td>
+					<td style="text-align: center">$0.266 \pm 0.013$</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Conv. hard</strong></td>
+					<td style="text-align: left">$u_t + 30u_x = 0$</td>
+					<td style="text-align: left">$[-1,1]\times[0,1]$</td>
+					<td style="text-align: left">$\sin(\pi x)$</td>
+					<td style="text-align: center">解析解</td>
+					<td style="text-align: center">$0.951 \pm 0.003$</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Schrödinger</strong></td>
+					<td style="text-align: left">$i h_t + \tfrac{1}{2}h_{xx} + \lvert h\rvert^2 h = 0$</td>
+					<td style="text-align: left">$[-5,5]\times[0,1]$</td>
+					<td style="text-align: left">孤子解</td>
+					<td style="text-align: center">解析解</td>
+					<td style="text-align: center">$0.119 \pm 0.062$</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>正文 §4.1 进一步指出：Heat 与 Schrödinger（seed 0）的相对 $L_2$ 误差低至 2.5% 与 5.2%；Burgers 与 Conv. easy 处于部分收敛区间（17–29% 与 25–28%）；而 Allen–Cahn 与 Conv. hard 的误差则停留在 93–95%，精准复现了 Krishnapriyan et al. (2021) 报道的经典 PINN 失败模式。</p>
+<h3 id="概念对齐隐空间原子确实长出了物理量的形状">概念对齐：隐空间原子确实长出了物理量的形状
+</h3><p>论文 Table 3 汇总了各 PDE 下最强的 Top-1 概念对齐度（3 个 PINN 种子均值）：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th style="text-align: left">PDE 基准</th>
+					<th style="text-align: left">最佳对齐物理概念</th>
+					<th style="text-align: center">平均最大 $\lvert r\rvert$</th>
+					<th style="text-align: center">置换检验 $Z$ 分数</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left"><strong>Heat</strong></td>
+					<td style="text-align: left">梯度 $\lvert\partial_x u\rvert$</td>
+					<td style="text-align: center">$0.845 \pm 0.039$</td>
+					<td style="text-align: center">$> 100$</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Burgers</strong></td>
+					<td style="text-align: left">幅值 $\lvert u\rvert$</td>
+					<td style="text-align: center">$0.785 \pm 0.021$</td>
+					<td style="text-align: center">$> 80$</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Allen–Cahn</strong></td>
+					<td style="text-align: left">带符号值 $u$</td>
+					<td style="text-align: center">$0.675 \pm 0.025$</td>
+					<td style="text-align: center">$> 40$</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Conv. easy</strong></td>
+					<td style="text-align: left">特征坐标 $x - t$</td>
+					<td style="text-align: center">$0.841 \pm 0.027$</td>
+					<td style="text-align: center">$> 90$</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Conv. hard</strong></td>
+					<td style="text-align: left">特征坐标 $x - 30t$</td>
+					<td style="text-align: center">$0.943 \pm 0.008$</td>
+					<td style="text-align: center">$> 120$</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Schrödinger</strong></td>
+					<td style="text-align: left">孤子幅值 $\lvert h\rvert$</td>
+					<td style="text-align: center">$0.881 \pm 0.052$</td>
+					<td style="text-align: center">$> 100$</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>所有 PDE 的最大对齐 $|r|$ 均超过 0.67，收敛最好的三个方程更是突破 0.84；全部概念的置换检验 $Z$ 分数均大于 10，证实这种空间对齐绝非高维随机投影的巧合。</p>
+<p><img alt="Schrödinger 原子激活与参考概念场对比" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.1.png">
+<em>图 1（对应论文 Figure 1）：Schrödinger 方程中，上排为 SAE 单个原子的空间激活场，下排为独立参考解计算的物理概念场。原子 64（$r=+0.78$）沿对角条纹放电，精准追踪运动中的孤子包络；原子 343（$r=+0.76$）对应波函数虚部 $v$；原子 126（$r=-0.82$）则编码了空间坐标 $x$。</em></p>
+
+    <blockquote>
+        <p><strong>读图要点</strong>：注意上排展示的并非「PINN 的预测输出」，而是<strong>从 128 维隐层中解耦出的单个稀疏原子的放电热力图</strong>。原子 64 的激活条纹与孤子传播轨迹几乎严丝合缝，说明单个特征方向就编码了整条孤子动力学轨迹；而原子 126 与坐标 $x$ 呈现强负相关，表明网络内部自发形成了专门编码空间位置的神经元组合。</p>
+
+    </blockquote>
+<p><img alt="Heat 原子激活与参考概念场对比" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.2.png">
+<em>图 2（对应论文 Figure 2）：热方程中，四个 SAE 原子分别特化响应梯度（$r=+0.64$）、曲率（$r=+0.72$）、时间变化率（$r=+0.77$）与幅值（$r=+0.82$），激活均聚焦于初值高斯包络所在的早期扩散区。</em></p>
+<p>图 2 提供了一个极其直观的物理解剖：热方程的解是随时间扩散的高斯波包，四个不同原子的放电分布与各自对应的微分算子场高度吻合——梯度原子沿波包两侧斜率最大处放电，曲率原子聚焦于波包波峰中心，幅值原子则完整覆盖早期高能量包络。</p>
+<p><img alt="Burgers 与 conv. hard 的概念对齐矩阵" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.3.png">
+<em>图 3（对应论文 Figure 3）：Burgers（左）与 Conv. hard（右）的概念对齐相关矩阵（皮尔逊 $r$），纵轴为原子编号，横轴为物理概念。深红与深蓝分别代表强正相关与强负相关。</em></p>
+<p>图 3 是支撑特征**「单义性（Monosemanticity）」**的核心视觉证据：多数原子仅在 1–2 个物理概念上呈现强响应（例如原子 172 专一负相关于带符号 $u$，原子 272 与 229 专一正相关于空间坐标 $x$，原子 303 专一对齐时间变化率）。</p>
+<ul>
+<li><strong>审读细节补充</strong>：图中的原子 212 是个表面上的例外——它在曲率、激波指示、激波梯度三列上同时呈强正相关。但从物理上看，这三者在激波间断面处本就是高度共线的导数量，因此论文声称「每个原子最多强对齐一两个概念」在此处略显绝对；同理，Conv. hard 中的原子 217 同时强负相关于特征坐标 $x-30t$、强正相关于时间 $t$，但在 $\beta=30$ 时这两个量本身几乎完全反相关，同样不能算作「一原子多义」。</li>
+</ul>
+<h3 id="因果干预消融的空间足迹精准落在放电区">因果干预：消融的空间足迹精准落在放电区
+</h3><p>论文 Table 4 汇总了直接隐状态因果干预的核心量化结果：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th style="text-align: left">PDE 基准</th>
+					<th style="text-align: center">SAE ESF80 ↓</th>
+					<th style="text-align: center">PCA ↓</th>
+					<th style="text-align: center">ICA ↓</th>
+					<th style="text-align: center">稀疏字典 ↓</th>
+					<th style="text-align: center">局域加速比</th>
+					<th style="text-align: center">最大干预 $\lvert r\rvert$</th>
+					<th style="text-align: center">负对照优势</th>
+					<th style="text-align: center">双侧 $\Delta R^2$</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left"><strong>Heat</strong></td>
+					<td style="text-align: center">$0.165 \pm 0.23$</td>
+					<td style="text-align: center">0.700</td>
+					<td style="text-align: center">0.587</td>
+					<td style="text-align: center">0.278</td>
+					<td style="text-align: center">4.2×</td>
+					<td style="text-align: center">0.890</td>
+					<td style="text-align: center">−0.025</td>
+					<td style="text-align: center">+0.053</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Burgers</strong></td>
+					<td style="text-align: center">$0.374 \pm 0.18$</td>
+					<td style="text-align: center">0.585</td>
+					<td style="text-align: center">0.574</td>
+					<td style="text-align: center">0.341</td>
+					<td style="text-align: center">1.6×</td>
+					<td style="text-align: center">0.804</td>
+					<td style="text-align: center">+0.005</td>
+					<td style="text-align: center">+0.097</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Allen–Cahn</strong></td>
+					<td style="text-align: center">$0.476 \pm 0.29$</td>
+					<td style="text-align: center">0.576</td>
+					<td style="text-align: center">0.622</td>
+					<td style="text-align: center">0.412</td>
+					<td style="text-align: center">1.2×</td>
+					<td style="text-align: center">0.692</td>
+					<td style="text-align: center">+0.043</td>
+					<td style="text-align: center">+0.088</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Conv. easy</strong></td>
+					<td style="text-align: center">$0.366 \pm 0.24$</td>
+					<td style="text-align: center">0.546</td>
+					<td style="text-align: center">0.571</td>
+					<td style="text-align: center">0.423</td>
+					<td style="text-align: center">1.5×</td>
+					<td style="text-align: center">0.872</td>
+					<td style="text-align: center">+0.049</td>
+					<td style="text-align: center">+0.146</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Conv. hard</strong></td>
+					<td style="text-align: center">$0.373 \pm 0.33$</td>
+					<td style="text-align: center">0.745</td>
+					<td style="text-align: center">0.653</td>
+					<td style="text-align: center">0.292</td>
+					<td style="text-align: center">2.0×</td>
+					<td style="text-align: center">0.951</td>
+					<td style="text-align: center">+0.125</td>
+					<td style="text-align: center">+0.030</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Schrödinger</strong></td>
+					<td style="text-align: center">$0.179 \pm 0.11$</td>
+					<td style="text-align: center">0.406</td>
+					<td style="text-align: center">0.538</td>
+					<td style="text-align: center">0.312</td>
+					<td style="text-align: center">2.3×</td>
+					<td style="text-align: center">0.920</td>
+					<td style="text-align: center">−0.013</td>
+					<td style="text-align: center">+0.102</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>平均值</strong></td>
+					<td style="text-align: center"><strong>0.322</strong></td>
+					<td style="text-align: center"><strong>0.593</strong></td>
+					<td style="text-align: center"><strong>0.591</strong></td>
+					<td style="text-align: center"><strong>0.343</strong></td>
+					<td style="text-align: center"><strong>2.3×</strong></td>
+					<td style="text-align: center"><strong>0.872</strong></td>
+					<td style="text-align: center"><strong>+0.032</strong></td>
+					<td style="text-align: center"><strong>+0.086</strong></td>
+			</tr>
+	</tbody>
+</table></div>
+<p><strong>核心结论</strong>：<strong>SAE 在全部 6 个 PDE 上均取得了最低的 ESF80</strong>，意味着消融其 Top 原子所引发的预测输出扰动在空间上最为收敛。其中热方程（0.165 vs PCA 0.700，缩小 4.2 倍）与 Schrödinger 方程（0.179 vs 0.406，缩小 2.3 倍）的局域化优势尤为悬殊。值得注意的是，去掉 ReLU 激活的稀疏线性字典性能介于 SAE 与 PCA 之间，说明空间局域性不仅源于过完备字典结构，非负稀疏激活门控同样发挥了关键作用。</p>
+<p><img alt="Burgers 原子 115 的消融" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.4.png">
+<em>图 4（对应论文 Figure 6）：Burgers 方程中，原子 115（与幅值负相关，$r=-0.52$）的空间激活场（左）、参考幅值场（中）与直接隐状态消融后的输出扰动 $|\Delta u|$（右）。消融能量高度集中在 $u<0$ 的左下激波前区域，与该原子的放电位置完全重合。</em></p>
+<p>图 4 直观印证了负相关原子的双侧分工机制：$r=-0.52$ 表明原子 115 专职负责 $u<0$ 的负半支区域，将其从隐状态中减去后，相当于精准擦除了负值区的表征，因此输出扰动 $|\Delta u|$ 仅在左下角区域亮起。</p>
+<p><img alt="conv. hard 的消融" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.5.png">
+<em>图 5（对应论文 Figure 7）：Conv. hard（$\beta=30$，相对 $L_2$ 误差 95%）。尽管 PINN 整体求解失败、参考幅值场（中）已充斥高频振荡条纹，原子 450（$r=+0.09$）的消融能量（右）依然严格沿着特征线方向呈局域条带分布。</em></p>
+<h3 id="匹配负对照局域优势存在但论文符号约定自相矛盾">匹配负对照：局域优势存在，但论文符号约定自相矛盾
+</h3><p><img alt="负对照的 ESF80 优势" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.6.png">
+<em>图 6（对应论文 Figure 4）：Top 原子相对于匹配随机原子的 ESF80 局域性优势，左图为局域概念（激波、界面、梯度等），右图为全局/平滑概念（幅值、时间、带符号 $u$ 等）。纵轴定义为「Top 原子 − 随机对照」，蓝色为正值、红色为负值。</em></p>
+<p>在解读图 6 时必须结合原文公式 (24) 交叉核对：根据式 (24) 与 Table 4 的定义，<strong>负值才代表 Top 原子的 ESF80 更小（即空间更局域）</strong>。在左图中，Heat（约 −0.05）、Burgers（约 −0.01）与 Conv. hard（约 −0.02）确实为负，而 Allen–Cahn 与 Conv. easy 为正；然而图注却自相矛盾地写道「蓝色（正值）= 原子比随机更局域（正面结果）」，且正文 §4.4 称「六个 PDE 中四个为正，最大的是 Conv. hard（+0.125 ± 0.172）」——后者实际上引用的是 Table 4 的<strong>全概念聚合值</strong>，而非左图的局域概念拆分。这种正负号与统计口径的混用，使得读者难以直接从图表准确判断 Top 原子相对于负对照的实际优势幅度（详细勘误见第 6.2 节）。</p>
+<h3 id="消融实验过完备倍率与稀疏惩罚系数">消融实验：过完备倍率与稀疏惩罚系数
+</h3><p>论文 Table 5 考察了在固定 $\lambda=0.02$ 时不同字典维度 $D$ 的表现（格式：<code>平均 Top-1 |r| / 重构 MSE</code>）：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th style="text-align: left">PDE 基准</th>
+					<th style="text-align: center">$D=128$（$1\times$）</th>
+					<th style="text-align: center">$D=256$（$2\times$）</th>
+					<th style="text-align: center">$D=512$（$4\times$）</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left"><strong>Heat</strong></td>
+					<td style="text-align: center">0.815 / 0.128</td>
+					<td style="text-align: center">0.831 / 0.075</td>
+					<td style="text-align: center">0.836 / 0.042</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Burgers</strong></td>
+					<td style="text-align: center">0.855 / 0.192</td>
+					<td style="text-align: center">0.928 / 0.106</td>
+					<td style="text-align: center">0.964 / 0.060</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Schrödinger</strong></td>
+					<td style="text-align: center">0.817 / 0.240</td>
+					<td style="text-align: center">0.836 / 0.129</td>
+					<td style="text-align: center">0.869 / 0.068</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>随着字典容量扩大，概念对齐度呈<strong>单调上升</strong>趋势，且 $128 \to 256$ 的边际增益明显大于 $256 \to 512$，作者据此判断在隐层宽度 128 下，$4\times$ 过完备（$D=512$）已步入收益递减区间。</p>
+<p>论文 Table 6 进一步测试了 Burgers 方程下 $L_1$ 稀疏惩罚系数 $\lambda$ 的敏感性：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th style="text-align: center">稀疏系数 $\lambda$</th>
+					<th style="text-align: center">平均激活数 ($L_0$)</th>
+					<th style="text-align: center">重构 MSE</th>
+					<th style="text-align: center">平均 Top-1 $\lvert r\rvert$</th>
+					<th style="text-align: center">表征状态评估</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: center">$10^{-4}$</td>
+					<td style="text-align: center">259.7</td>
+					<td style="text-align: center">0.041</td>
+					<td style="text-align: center">0.916</td>
+					<td style="text-align: center">过密（稠密纠缠）</td>
+			</tr>
+			<tr>
+					<td style="text-align: center">$10^{-3}$</td>
+					<td style="text-align: center">254.8</td>
+					<td style="text-align: center">0.040</td>
+					<td style="text-align: center">0.918</td>
+					<td style="text-align: center">过密</td>
+			</tr>
+			<tr>
+					<td style="text-align: center">$10^{-2}$</td>
+					<td style="text-align: center">207.6</td>
+					<td style="text-align: center">0.049</td>
+					<td style="text-align: center">0.941</td>
+					<td style="text-align: center">良好</td>
+			</tr>
+			<tr>
+					<td style="text-align: center"><strong>0.02</strong></td>
+					<td style="text-align: center"><strong>149.1</strong></td>
+					<td style="text-align: center"><strong>0.070</strong></td>
+					<td style="text-align: center"><strong>0.964</strong></td>
+					<td style="text-align: center"><strong>本文采用（最优平衡点）</strong></td>
+			</tr>
+			<tr>
+					<td style="text-align: center">0.1</td>
+					<td style="text-align: center">75.4</td>
+					<td style="text-align: center">0.120</td>
+					<td style="text-align: center">0.935</td>
+					<td style="text-align: center">偏稀疏</td>
+			</tr>
+			<tr>
+					<td style="text-align: center">0.3</td>
+					<td style="text-align: center">35.0</td>
+					<td style="text-align: center">0.234</td>
+					<td style="text-align: center">0.916</td>
+					<td style="text-align: center">重构严重退化</td>
+			</tr>
+	</tbody>
+</table></div>
+<p>数据显示，在跨度高达三个数量级的稀疏区间内，概念对齐度始终维持在 0.916–0.964 的高位平台区，仅当 $\lambda=0.3$ 导致重构崩溃时才出现明显下滑，说明 SAE 对超参数 $\lambda$ 具有较强的鲁棒性。</p>
+<h3 id="双侧原子实验成对原子共同拼接带符号物理量">双侧原子实验：成对原子共同拼接带符号物理量
+</h3><p>论文 Table 7 验证了正负半支原子协同编码带符号物理量 $u^*$ 的假设：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th style="text-align: left">PDE 基准</th>
+					<th style="text-align: center">单原子 $R^2$</th>
+					<th style="text-align: center">SAE 原子对 $R^2$</th>
+					<th style="text-align: center">增量 $\Delta R^2$</th>
+					<th style="text-align: center">随机原子对 $\Delta R^2$</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: left"><strong>Heat</strong></td>
+					<td style="text-align: center">0.591</td>
+					<td style="text-align: center">0.643</td>
+					<td style="text-align: center">+0.053</td>
+					<td style="text-align: center">−0.226</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Burgers</strong></td>
+					<td style="text-align: center">0.387</td>
+					<td style="text-align: center">0.483</td>
+					<td style="text-align: center">+0.097</td>
+					<td style="text-align: center">−0.203</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Allen–Cahn</strong></td>
+					<td style="text-align: center">0.279</td>
+					<td style="text-align: center">0.367</td>
+					<td style="text-align: center">+0.088</td>
+					<td style="text-align: center">−0.189</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Conv. easy</strong></td>
+					<td style="text-align: center">0.451</td>
+					<td style="text-align: center">0.598</td>
+					<td style="text-align: center">+0.146</td>
+					<td style="text-align: center">−0.196</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Conv. hard</strong></td>
+					<td style="text-align: center">0.332</td>
+					<td style="text-align: center">0.362</td>
+					<td style="text-align: center">+0.030</td>
+					<td style="text-align: center">−0.127</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>Schrödinger</strong></td>
+					<td style="text-align: center">0.504</td>
+					<td style="text-align: center">0.607</td>
+					<td style="text-align: center">+0.102</td>
+					<td style="text-align: center">−0.215</td>
+			</tr>
+			<tr>
+					<td style="text-align: left"><strong>平均值</strong></td>
+					<td style="text-align: center"><strong>0.424</strong></td>
+					<td style="text-align: center"><strong>0.510</strong></td>
+					<td style="text-align: center"><strong>+0.086</strong></td>
+					<td style="text-align: center"><strong>−0.193</strong></td>
+			</tr>
+	</tbody>
+</table></div>
+<p>引入反号匹配原子后，全部 6 个 PDE 的线性回归拟合优度 $R^2$ 均获得一致提升（$+0.030 \sim +0.146$），而随机配对原子则导致自由度惩罚下的调整 $R^2$ 全面下跌（$-0.127 \sim -0.226$）。正反截然相反的表现证实了「正负双侧拆分」是 ReLU SAE 编码带符号连续场的普遍结构机制，其中 Conv. easy 凭借对称的正弦初值获得了最高的拟合增益（$+0.146$）。</p>
+<h3 id="跨种子一致性字典基底不唯一但功能结构稳定">跨种子一致性：字典基底不唯一，但功能结构稳定
+</h3><p>论文 Table 8 揭示了一个发人深省的现象：在同一冻结 PINN 上用不同随机种子训练 SAE 后，经匈牙利算法最优匹配的原子余弦相似度均值仅为 $0.331\text{–}0.371$（中位数 $0.308\text{–}0.347$），余弦相似度大于 0.7 的原子仅占 $1.1\text{–}1.8\%$，大于 0.9 的更是不足 $0.3\%$。这说明<strong>过完备字典的具体基向量在旋转/分裂意义下并不唯一</strong>，不同种子会收敛到不同但等价的稀疏分解。</p>
+<p>对此，作者提出了一个核心辩护观点：尽管单个字典原子的方向随种子漂移，但概念对齐原子在因果干预下的空间局域性（ESF80）在跨 PINN 种子上保持稳定——因此，「物理概念的局域化表征」是 PINN 隐空间自身的内在几何属性，而非特定 SAE 随机初始化的产物（注：关于该论据在数值上的瑕疵见第 6.2 节第 5 条）。</p>
+<h3 id="失败-pinn-的表征坍缩与不变量留存">失败 PINN 的表征坍缩与不变量留存
+</h3><p><img alt="有效秩与 SAE 稀疏度 vs 训练质量" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.7.png">
+<em>图 7（对应论文 Figure 5）：左图为隐状态激活协方差的有效秩（Effective Rank）与最终 PDE 残差损失的关系；右图为 SAE 平均激活原子数（$L_0$）与残差损失的关系。训练失败的 PINN（Allen–Cahn、Conv. hard）集中分布在右上角的高残差、高有效秩区域；而 $L_0$ 稀疏度与训练质量无显著单调关联。</em></p>
+<p>图 7 清晰刻画了训练成败在隐空间几何上的差异：成功收敛的 PINN（Heat、Schrödinger）将特征压缩在低秩、高度结构化的流形上；而失败的 PINN 则发生<strong>表征弥散（高有效秩）</strong>。有意思的是，SAE 的激活稀疏度 $L_0$ 几乎不随残差恶化而改变——<strong>训练失败退化的是特征与物理概念的对齐纯度（Allen–Cahn 最大 $|r|=0.692$ vs Heat $0.890$），而非表征的稀疏性</strong>。</p>
+<p><img alt="conv. hard 的特征坐标原子" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.8.png">
+<em>图 8（对应论文 Figure 10）：在彻底失败的 Conv. hard 模型中，原子 217 与特征坐标 $x-30t$ 的相关性高达 $r=-0.95$（与时间 $t$ 为 $r=+0.95$）；原子 366 与空间坐标 $x$ 相关度为 $r=+0.70$；而原子 75 对真实波幅的对齐度仅为 $r=+0.10$。</em></p>
+<p>图 8 贡献了全篇最具启发性的发现：即便是一个相对 $L_2$ 误差高达 95%、预测结果完全失真的 PINN，其隐层内部依然演化出了一个与双曲输运算子特征坐标 $x-30t$ 高度锁定（$|r|=0.95$）的专用原子。换言之，网络虽然没能把波形幅值传播正确，却已经内化了控制方程最底层的特征线几何不变量。作者由此提出，PhysSAE 可作为<strong>PINN 训练失败的诊断探针</strong>——帮助研究者区分模型究竟是「完全没理解方程结构」，还是「学到了底层不变量但卡在优化/权重失衡上」。</p>
+<p><img alt="其余 PDE 的对齐矩阵" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-15.9.png">
+<em>图 9（对应论文 Figure 14）：Heat、Schrödinger、Conv. easy 与 Allen–Cahn 四个方程的概念对齐热力图（各展示 Top-20 原子），直观呈现出不同收敛状态下特征对齐的锐利度与弥散度差异。</em></p>
+<h2 id="局限性与深度审读勘误与隐忧">局限性与深度审读（勘误与隐忧）
+</h2><h3 id="论文自述的研究局限">论文自述的研究局限
+</h3><ol>
+<li><strong>网络规模保守</strong>：实验仅在 5 层、宽度 128 的标准 MLP 上验证，更大深度/宽度下的特征叠加（Superposition）与解耦规律留待后续探索。</li>
+<li><strong>维度限制</strong>：目前局限于 $1+1$ 维时空问题；向 $2\mathrm{D}/3\mathrm{D}$ 复杂几何域推广时，可能需要引入空间局部化或卷积形式的 SAE 架构。</li>
+<li><strong>人工概念依赖</strong>：物理概念面板依赖领域专家手工构造；未来可结合 SINDy 或 PySR 等符号回归工具对原子激活场进行自动化公式发现。</li>
+<li><strong>单/双原子干预局限</strong>：尚未系统探索多个原子之间的高阶非线性交互效应。</li>
+</ol>
+<h3 id="精读核查发现的论文内部不一致13-处勘误">精读核查发现的论文内部不一致（13 处勘误）
+</h3><p>在逐表逐图交叉核对预印本 <code>arXiv:2609.07061v2</code> 时，我发现该稿件存在多处前后数据打架、正负号混淆与图注错配问题，整理如下供复现参考：</p>
+<div class="table-wrapper"><table>
+	<thead>
+			<tr>
+					<th style="text-align: center">序号</th>
+					<th style="text-align: left">涉及位置</th>
+					<th style="text-align: left">论文原文表述</th>
+					<th style="text-align: left">实际图表数据 / 数学事实</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: center"><strong>1</strong></td>
+					<td style="text-align: left">式 (24)、Table 4、§4.4、Figure 4 图注</td>
+					<td style="text-align: left">式 (24) 与 Table 4 明确定义「负值 = Top 原子更局域」</td>
+					<td style="text-align: left">Figure 4 图注却称「蓝色（正值）= 原子更局域」，§4.4 又称「六个 PDE 中四个为正、最大为 Conv. hard +0.125」——正负号与全概念/局域概念口径双重混乱</td>
+			</tr>
+			<tr>
+					<td style="text-align: center"><strong>2</strong></td>
+					<td style="text-align: left">摘要（Abstract）</td>
+					<td style="text-align: left">声称 ESF80 advantage 范围为 <code>0.04–0.44</code></td>
+					<td style="text-align: left">Table 4 实际数据为 <code>−0.025 ~ +0.125</code>，Figure 4 柱状图高度约 <code>−0.05 ~ +0.15</code>，两者均与摘要区间不符</td>
+			</tr>
+			<tr>
+					<td style="text-align: center"><strong>3</strong></td>
+					<td style="text-align: left">摘要、§4.6</td>
+					<td style="text-align: left">声称随机原子对导致 $R^2$ 下降「最多 0.60」</td>
+					<td style="text-align: left">Table 7 实际报告的随机对 $\Delta R^2$ 范围为 <code>−0.127 ~ −0.226</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: center"><strong>4</strong></td>
+					<td style="text-align: left">摘要</td>
+					<td style="text-align: left">声称双侧原子增量 $\Delta R^2 = 0.05\text{–}0.15$</td>
+					<td style="text-align: left">Table 7 中 Conv. hard 的 $\Delta R^2$ 为 <code>+0.030</code>，落在该区间之外</td>
+			</tr>
+			<tr>
+					<td style="text-align: center"><strong>5</strong></td>
+					<td style="text-align: left">§4.7、Table 8</td>
+					<td style="text-align: left">声称跨 PINN 种子的 ESF80 标准差 <code>&lt; 0.05</code></td>
+					<td style="text-align: left">Table 4 显示 SAE ESF80 的标准差高达 <code>0.11 ~ 0.33</code>，无一小于 0.05（这直接削弱了「原子不稳定但因果功能稳定」的论点支撑力度）</td>
+			</tr>
+			<tr>
+					<td style="text-align: center"><strong>6</strong></td>
+					<td style="text-align: left">Table 4</td>
+					<td style="text-align: left">底部汇总行报告平均局域加速比为 <code>2.3×</code></td>
+					<td style="text-align: left">若按表内各行加速比求算术平均约为 <code>2.1×</code>，若用最后一行均值直接相除（$0.593/0.322$）则为 <code>1.84×</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: center"><strong>7</strong></td>
+					<td style="text-align: left">Figure 1 图注、§4.2/§4.3</td>
+					<td style="text-align: left">正文与图注提及「原子 73，$r=+0.83$」</td>
+					<td style="text-align: left">实际配图的三个子图展示的是原子 64（$+0.78$）、343（$+0.76$）与 126（$-0.82$）</td>
+			</tr>
+			<tr>
+					<td style="text-align: center"><strong>8</strong></td>
+					<td style="text-align: left">Figure 2 图注</td>
+					<td style="text-align: left">称图中「原子特化到梯度（$r=0.89$）」</td>
+					<td style="text-align: left">图中梯度子图实际标注为 $r=+0.64$；$0.890$ 是 Table 4 中 Heat 的最大干预相关性</td>
+			</tr>
+			<tr>
+					<td style="text-align: center"><strong>9</strong></td>
+					<td style="text-align: left">Figure 3 图注</td>
+					<td style="text-align: left">标注「纵轴：top-20 原子」</td>
+					<td style="text-align: left">图中实际仅绘制了 5 行（Burgers）与 3 行（Conv. hard）</td>
+			</tr>
+			<tr>
+					<td style="text-align: center"><strong>10</strong></td>
+					<td style="text-align: left">Figure 14、PDF 排版</td>
+					<td style="text-align: left">Figure 14 子图编号为 <code>(a)(b)(a)(b)</code></td>
+					<td style="text-align: left">子图字母编号重复；且整份 PDF 中缺失 Figure 13 的图注说明</td>
+			</tr>
+			<tr>
+					<td style="text-align: center"><strong>11</strong></td>
+					<td style="text-align: left">§2.8</td>
+					<td style="text-align: left">负对照匹配公式包含 $\big\lvert\lVert d_k\rVert-\lVert d_{k_j^\star}\rVert\big\rvert$</td>
+					<td style="text-align: left">因训练强制所有解码列为单位范数（$\|d_k\|_2=1$），该项恒等于 0，实际仅按平均激活值匹配</td>
+			</tr>
+			<tr>
+					<td style="text-align: center"><strong>12</strong></td>
+					<td style="text-align: left">§4.5</td>
+					<td style="text-align: left">正文称 Burgers 对齐度在稀疏度消融中为 <code>0.79–0.97</code></td>
+					<td style="text-align: left">Table 6 实际给出的数值范围为 <code>0.916–0.964</code></td>
+			</tr>
+			<tr>
+					<td style="text-align: center"><strong>13</strong></td>
+					<td style="text-align: left">§2.6、附录 B</td>
+					<td style="text-align: left">承诺报告 Top-5 平均对齐度、$\lvert r\rvert>0.5$ / $>0.7$ 的概念计数及 Spearman 结果</td>
+					<td style="text-align: left">正文与附录均未给出上述统计表；附录 B 声称 Support Capture「在所有情形下均更高」但未附具体数值</td>
+			</tr>
+	</tbody>
+</table></div>
+<h3 id="方法论层面的四点隐忧">方法论层面的四点隐忧
+</h3><ol>
+<li><strong>因果干预在数学上退化为激活图的标量缩放</strong>：
+由公式 $\Delta u = \alpha z_k (W_{\mathrm{out}} d_k)$ 直接推演可得，$|\Delta u(x,t)| = \alpha\, z_k(x,t)\,\|W_{\mathrm{out}} d_k\|_2$。由于 $W_{\mathrm{out}} d_k$ 是一个与时空坐标 $(x,t)$ 无关的常数向量，<strong>干预扰动图 $|\Delta u(x,t)|$ 在空间形态上完全等同于原子激活图 $z_k(x,t)$ 乘以一个全局标量</strong>！这意味着 ESF80、干预–概念相关性等所谓「因果指标」，在空间信息量上并未超越静态的 $z_k$ 分布；同时，线性读出层也决定了该公式<strong>无法探测多原子间的非线性交互</strong>。干预实验唯一提供的新增证据仅仅是 $\|W_{\mathrm{out}} d_k\| \neq 0$，即证明该特征方向确实被读出层有效利用，而非解码器的零空间幻觉。</li>
+<li><strong>与 PCA / ICA 的 ESF80 对比属于构造性预期</strong>：
+PCA 与 ICA 提取的是全局正交/独立主成分，其空间得分场天然是稠密且全局弥散的，消融后的扰动足迹自然遍布整个时空域；而经过 $L_1$ 惩罚的 ReLU 稀疏编码，其激活码值 $z_k$ 在构造上就是空间高度稀疏的。因此「SAE 比 PCA 集中 $1.2\text{–}4.2\times$」更多反映了稀疏编码与稠密分解的数学属性差异，而非 PINN 内部物理结构的独立佐证。</li>
+<li><strong>概念面板混入几何坐标带来的解读偏差</strong>：
+$x$、$t$ 与 $x-\beta t$ 属于时空坐标基，网络仅需拟合输入层坐标映射即可将其编码，并不需要真正「理解偏微分方程物理」。在 Conv. hard 中取得 $0.951$ 最高对齐度的正是特征坐标 $x-30t$，其中相当一部分可解释性本质上源于「MLP 学会了坐标旋转」，而非「学会了守恒律输运」。</li>
+<li><strong>Top-1 最大化的选择偏差（Selection Bias）</strong>：
+每个物理概念都在 512 个过完备原子中挑选 $|r|$ 最大的一个，高维极值搜索天然会抬高相关系数。虽然作者通过 500 次置换检验（$Z > 10$）验证了统计显著性，但正文中缺失了如 Top-5 均值、高相关原子占比等更能反映表征鲁棒性的分布统计量（即第 6.2 节第 13 条指出的遗漏）。</li>
+</ol>
+<h2 id="个人思考与未来延伸方向">个人思考与未来延伸方向
+</h2><ol>
+<li><strong>核心应用价值在于「失败诊断」而非「事后解释」</strong>：
+Conv. hard 的实验给我们最大的启发是：当 PINN 训练发散或陷入局部最优时，PhysSAE 可以充当<strong>白盒诊断仪</strong>。如果连特征坐标、界面位置等底层算子不变量都未在隐层涌现，说明网络架构或特征映射未能捕捉方程的几何结构；如果底层不变量已清晰编码（如原子 217），则病灶大概率出在梯度冲突或损失权重配比上。这是最值得在工程实践中落地的方向。</li>
+<li><strong>从「被动消融」迈向「主动概念引导（Physics Steering）」</strong>：
+既然读出层是线性的，消融的逆操作就是特征注入：$h \leftarrow h + \gamma z_k d_k$。参考 Fear et al. (2025) 在物理基础模型上的 Steering 思路，我们完全可以在 PINN 上测试<strong>可控物理编辑</strong>——例如沿着特征坐标原子或孤子幅值原子的解码方向注入扰动，观察预测流场中的激波或孤子是否会发生可控平移或幅值调制。若能实现，PINN 将升级为可交互编辑的物理代理模型。</li>
+<li><strong>脱离人工面板，实现物理概念的自动化发现</strong>：
+依赖专家预先定义 5–7 个概念面板不仅限制了复杂 PDE 的推广，也无法回答「隐层是否编码了人类未预料到的守恒量」。结合 <strong>SINDy 或 PySR 符号回归</strong>，直接对高激活 SAE 原子的空间响应场拟合微分表达式，或利用原子共激活图谱进行无监督聚类，有望实现物理概念的自动发现。</li>
+<li><strong>升级因果干预协议与测试规模</strong>：
+严谨的因果干预应当采用「激活替换（Activation Patching，将 $z_k$ 替换为反事实状态下的真实值）」而非简单的「减去自身线性贡献」，并需引入非线性探针或中间层交互消融以捕捉多特征协同。此外，当前 $d_h=128$ 的窄网络特征叠加程度有限，在更贴近实际工程的宽网络、多尺度 Fourier PINN 上测试 PhysSAE，才是稀疏自编码器真正发挥解耦威力的主战场。</li>
+</ol>
+<h2 id="参考文献">参考文献
+</h2><ul>
+<li><strong>精读原文</strong>：Nandita N. Patil, Eshwar R A, Gajanan V Honnavar. <em>PhysSAE: Mechanistic Interpretability of PINNs with Sparse Autoencoders</em>. <code>arXiv:2609.07061v2</code>, 2026.</li>
+<li>Raissi, M., Perdikaris, P., &amp; Karniadakis, G. E. <em>Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations</em>. Journal of Computational Physics, 378:686–707, 2019.</li>
+<li>Bricken, T., et al. <em>Towards monosemanticity: Decomposing language models with dictionary learning</em>. Transformer Circuits Thread, 2023.</li>
+<li>Cunningham, H., et al. <em>Sparse autoencoders find highly interpretable features in language models</em>. <code>arXiv:2309.08600</code>, 2023.</li>
+<li>Templeton, A., et al. <em>Scaling monosemanticity: Extracting interpretable features from Claude 3 Sonnet</em>. Transformer Circuits Thread, 2024.</li>
+<li>Tolooshams, B., Shen, Y., &amp; Anandkumar, A. <em>Mechanistic interpretability with sparse autoencoder neural operators</em>. <code>arXiv:2509.03738</code>, 2025.</li>
+<li>Hu, X., &amp; Liu, Y. <em>Interpreting CFD surrogates through sparse autoencoders</em>. <code>arXiv:2507.16069</code>, 2025.</li>
+<li>Fear, A., et al. <em>Physics steering: Causal control of cross-domain concepts in a physics foundation model</em>. <code>arXiv:2511.20798</code>, 2025.</li>
+<li>Krishnapriyan, A., et al. <em>Characterizing possible failure modes in physics-informed neural networks</em>. NeurIPS, 2021.</li>
+<li>Tucny, J., Durve, M., &amp; Succi, S. <em>Is the end of insight in sight?: Studying interpretability in a Boltzmann-PINN</em>. Frontiers in Physics, 13:1641727, 2025.</li>
+</ul>
+
+    <blockquote>
+        <p><strong>配图说明</strong>：文中所引用的 <code>figures/figure-15.1.png</code> 至 <code>figures/figure-15.9.png</code> 均按本文阅读顺序编排，对应原论文 <code>arXiv:2609.07061v2</code> 中的 Figure 1–7、Figure 10 及 Figure 14（具体对应关系已在各图注中标明）。</p>
+
+    </blockquote>
+
+</section>
+
+
+    <footer class="article-meta article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/physsae/">PhysSAE</a>
+        
+            <a href="/tags/pinn/">PINN</a>
+        
+            <a href="/tags/sae/">SAE</a>
+        
+            <a href="/tags/human-assist/">Human Assist</a>
+        
+            <a href="/tags/dreamcatcher1/">DreamCatcher1</a>
+        
+            <a href="/tags/test-minimax-m4/">Test: MiniMax-M4</a>
+        
+    </section>
+
+
+    
+    <section class="article-copyright inline-meta">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>Licensed under CC BY-NC-SA 4.0</span>
+    </section>
+    </footer>
+
+
+    
+        <link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI&#43;WdtXRGWt2kTvGFasHpSy3SV"crossorigin="anonymous"
+            ><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG&#43;vnGctmUb0ZY0l8"crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"integrity="sha384-&#43;VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4&#43;/RRE05"crossorigin="anonymous"
+                defer
+                >
+            </script><script>
+    window.addEventListener("DOMContentLoaded", () => {
+        const elementsToRender = [".main-article", ".widget--toc"];
+
+        elementsToRender.forEach(selector => {
+            const element = document.querySelector(selector);
+            if (element) {
+                renderMathInElement(element, {
+                    delimiters: [
+                        { left: "$$", right: "$$", display: true },
+                        { left: "$", right: "$", display: false },
+                        { left: "\\(", right: "\\)", display: false },
+                        { left: "\\[", right: "\\]", display: true }
+                    ],
+                    ignoredClasses: ["gist"]
+                });
+            }
+        });
+    });
+</script>
+    
+</article>
+
+    
+
+    
+
+<aside>
+    <h2 class="section-title">相关文章</h2>
+    <div class="subsection-list">
+        <div class="article-list--tile">
+            
+                
+<article class="">
+    <a href="/p/protsae/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">ProtSAE: Disentangling and Interpreting Protein Language Models via Semantically-Guided Sparse Autoencoders</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/foldsae/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">FoldSAE: Learning to Steer Protein Folding Through Sparse Representations</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/interplm-interpretable-features-in-protein-language-models/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">InterPLM: discovering interpretable features in protein language models via sparse autoencoders</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/physio-dpo/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Physio-DPO: Aligning Large Language Models with the Protein Energy Landscape to Eliminate Structural Hallucinations</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/on_measures_of_biases/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">On Measures of Biases and Harms in NLP</h2>
+        </div>
+    </a>
+</article>
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+
+        <script
+    src="https://giscus.app/client.js"
+    data-repo="pyfile/blog-comments"
+    data-repo-id="R_kgDOVgmd8g"
+    data-category="Comments"
+    data-category-id="DIC_kwDOVgmd8s4DKPpX"
+    data-mapping="pathname"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="bottom"
+    data-theme="light"
+    data-lang="zh-CN"
+    data-loading="lazy"
+    crossorigin="anonymous"
+    async
+></script>
+<script>
+    function setGiscusTheme(theme) {
+        let giscus = document.querySelector("iframe.giscus-frame");
+        if (giscus) {
+            giscus.contentWindow.postMessage(
+                {
+                    giscus: {
+                        setConfig: {
+                            theme: theme,
+                        },
+                    },
+                },
+                "https://giscus.app"
+            );
+        }
+    }
+
+    (function () {
+        addEventListener("message", (e) => {
+            if (event.origin !== "https://giscus.app") return;
+            handler();
+        });
+        window.addEventListener("onColorSchemeChange", handler);
+
+        function handler() {
+            if (document.documentElement.dataset.scheme === "light") {
+                setGiscusTheme('light');
+            } else {
+                setGiscusTheme('dark');
+            }
+        }
+    })();
+</script>
+
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+            2020 - 
+        
+        2026 KiKi&#39;s Blog
+    </section>
+    
+    <section class="powerby">
+        使用 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> 构建 <br />
+        主题 <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="4.0.3">Stack</a></b> 由 <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a> 设计
+    </section>
+</footer>
+
+
+    
+
+
+
+<script type="module">
+    import gallery from '\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script>
+
+    
+
+            </main>
+        </div>
+        
+<script type="text/javascript" src="/ts/main.f856840516f7c2ad1769a8f5937e3d08d6cb386e2cd2dd025ae696e0ff207958.js" defer></script>
+
+
+    </body>
+</html>

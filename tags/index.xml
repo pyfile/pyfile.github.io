@@ -5,17 +5,47 @@
         <description>Recent content in Tags on KiKi&#39;s Blog</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-CN</language>
-        <lastBuildDate>Mon, 07 Dec 2026 21:09:48 +0800</lastBuildDate><atom:link href="https://pyfile.github.io/tags/index.xml" rel="self" type="application/rss+xml" /><item>
-            <title>DreamCatcher1</title>
-            <link>https://pyfile.github.io/tags/dreamcatcher1/</link>
-            <pubDate>Mon, 07 Dec 2026 21:09:48 +0800</pubDate>
-            <guid>https://pyfile.github.io/tags/dreamcatcher1/</guid>
+        <lastBuildDate>Sat, 12 Dec 2026 19:56:00 +0800</lastBuildDate><atom:link href="https://pyfile.github.io/tags/index.xml" rel="self" type="application/rss+xml" /><item>
+            <title>Generative Model</title>
+            <link>https://pyfile.github.io/tags/generative-model/</link>
+            <pubDate>Sat, 12 Dec 2026 19:56:00 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/generative-model/</guid>
             <description></description>
         </item><item>
             <title>Human Assist</title>
             <link>https://pyfile.github.io/tags/human-assist/</link>
-            <pubDate>Mon, 07 Dec 2026 21:09:48 +0800</pubDate>
+            <pubDate>Sat, 12 Dec 2026 19:56:00 +0800</pubDate>
             <guid>https://pyfile.github.io/tags/human-assist/</guid>
+            <description></description>
+        </item><item>
+            <title>Test: Qwen3.8-Max</title>
+            <link>https://pyfile.github.io/tags/test-qwen3.8-max/</link>
+            <pubDate>Sat, 12 Dec 2026 19:56:00 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/test-qwen3.8-max/</guid>
+            <description></description>
+        </item><item>
+            <title>VFM</title>
+            <link>https://pyfile.github.io/tags/vfm/</link>
+            <pubDate>Sat, 12 Dec 2026 19:56:00 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/vfm/</guid>
+            <description></description>
+        </item><item>
+            <title>VLM</title>
+            <link>https://pyfile.github.io/tags/vlm/</link>
+            <pubDate>Sat, 12 Dec 2026 19:56:00 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/vlm/</guid>
+            <description></description>
+        </item><item>
+            <title>World Model</title>
+            <link>https://pyfile.github.io/tags/world-model/</link>
+            <pubDate>Sat, 12 Dec 2026 19:56:00 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/world-model/</guid>
+            <description></description>
+        </item><item>
+            <title>DreamCatcher1</title>
+            <link>https://pyfile.github.io/tags/dreamcatcher1/</link>
+            <pubDate>Mon, 07 Dec 2026 21:09:48 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/dreamcatcher1/</guid>
             <description></description>
         </item><item>
             <title>Interpretability</title>

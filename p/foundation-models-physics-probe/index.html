@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="Paper Reading">
+<title>What Do Foundation Models Know About Physics?</title>
+
+
+<link rel="canonical" href="https://pyfile.github.io/p/foundation-models-physics-probe/">
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&family=Noto+Sans+SC:wght@300;400;700&family=Noto+Serif+SC:wght@300;400;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Source+Sans+Pro&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/scss/style.min.222454aba1f90ba084cc91b521b7ace9968695b92f7cab6bc947e9df33ebf83e.css"><meta property='og:title' content="What Do Foundation Models Know About Physics?">
+<meta property='og:description' content="Paper Reading">
+<meta property='og:url' content='https://pyfile.github.io/p/foundation-models-physics-probe/'>
+<meta property='og:site_name' content='KiKi&#39;s Blog'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='VFM' /><meta property='article:tag' content='Generative Model' /><meta property='article:tag' content='World Model' /><meta property='article:tag' content='VLM' /><meta property='article:tag' content='Human Assist' /><meta property='article:tag' content='Test: Qwen3.8-Max' /><meta property='article:published_time' content='2026-12-12T19:56:00&#43;08:00'/><meta property='article:modified_time' content='2026-12-12T19:56:00&#43;08:00'/>
+<meta name="twitter:title" content="What Do Foundation Models Know About Physics?">
+<meta name="twitter:description" content="Paper Reading">
+    <link rel="shortcut icon" href="/R-C.ico" />
+<style>
+    ::selection {
+    color: #fff;
+    background: #557697;
+}
+</style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-gb-web@latest/lxgwwenkaigb-regular/result.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-gb-web@latest/lxgwwenkaimonogb-regular/result.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/lxgwwenkaigbscreen/result.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/lxgwwenkaimonogbscreen/result.css" />
+<style>
+	:root {
+	  --sys-font-family: "LXGW WenKai GB", -apple-system, BlinkMacSystemFont, "Segoe UI", "Droid Sans", "Helvetica Neue";
+	  --zh-font-family: "LXGW WenKai GB", "PingFang SC", "Hiragino Sans GB", "Droid Sans Fallback", "Open Sans", "Noto Sans SC", "Noto Color Emoji", "Microsoft YaHei";
+	  --base-font-family: "LXGW WenKai GB", "Open Sans", "Noto Sans SC", "Noto Color Emoji";
+	  --code-font-family: "LXGW WenKai Mono GB", "Cascadia Code", "Source Sans Pro", Menlo, Monaco, Consolas, "Courier New", monospace;
+	  --article-font-family: "LXGW WenKai GB", "PingFang SC", "Hiragino Sans GB", "Droid Sans Fallback", "Open Sans", "Noto Sans SC", "Noto Color Emoji", "Microsoft YaHei";
+	}
+</style><script>
+    window.MathJax = {
+        tex: {
+            displayMath: [["\\[", "\\]"], ["$$", "$$"]],
+            inlineMath: [["\\(", "\\)"]]
+        }
+    };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net.cn/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        <figure class="site-avatar">
+                <a href="/">
+                    <img src="/img/avatar.png" 
+                        width="157"
+                        height="150"
+                        class="site-logo"
+                        loading="lazy"
+                        alt="Avatar">
+                </a>
+                
+            </figure>
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">KiKi&#39;s Blog</a></h1>
+            <h2 class="site-description">MD means More is Different</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='https://github.com/pyfile'
+                        
+                        title="GitHub"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <polyline points="5 12 3 12 12 3 21 12 19 12" />
+  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+</svg>
+
+
+
+                
+                <span>主页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/%E5%85%B3%E4%BA%8E/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="7" r="4" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg>
+
+
+
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/archives/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>Archives</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/search/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+                
+                <span>Search</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/links/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+                
+                <span>Links</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+                    <li id="i18n-switch">  
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 5h7" />
+  <path d="M9 3v2c0 4.418 -2.239 8 -5 8" />
+  <path d="M5 9c-.003 2.144 2.952 3.908 6.7 4" />
+  <path d="M12 20l4 -9l4 9" />
+  <path d="M19.1 18h-6.2" />
+</svg>
+
+
+
+                        <select name="language" title="language" onchange="window.location.href = this.selectedOptions[0].value">
+                            
+                                
+                                
+                                    
+                                
+                                <option value="/en/" >English</option>
+                            
+                                
+                                
+                                    
+                                        
+                                    
+                                
+                                <option value="/p/foundation-models-physics-probe/" selected>中文</option>
+                            
+                                
+                                
+                                    
+                                
+                                <option value="/ar/" >عربي</option>
+                            
+                        </select>
+                    </li>
+                
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">目录</h2>
+        
+        <div class="widget--toc">
+            <nav class="toc-nav" id="TableOfContents">
+                
+  <ol>
+    <li><a href="#从跑分到三问这篇论文换了个问题">从跑分到三问：这篇论文换了个问题</a></li>
+    <li><a href="#评测装置冻结探针输入控制表征干预">评测装置：冻结探针、输入控制、表征干预</a></li>
+    <li><a href="#读得出来吗属性与位置是送分题纵深速度是硬骨头">读得出来吗？属性与位置是送分题，纵深速度是硬骨头</a></li>
+    <li><a href="#层规模与探针类型物理信息分布得并不均匀">层、规模与探针类型：物理信息分布得并不均匀</a></li>
+    <li><a href="#靠什么线索最后一帧就够了但固定的探针会崩">靠什么线索？最后一帧就够了，但固定的探针会崩</a></li>
+    <li><a href="#事件层面认得出碰撞判不出不该穿模">事件层面：认得出碰撞，判不出“不该穿模”</a></li>
+    <li><a href="#可解码不等于被使用全文最漂亮的一击">可解码不等于被使用：全文最漂亮的一击</a></li>
+    <li><a href="#作者留下的三个开放问题">作者留下的三个开放问题</a></li>
+    <li><a href="#我的评注几处怀疑与几处联想">我的评注：几处怀疑与几处联想</a></li>
+  </ol>
+
+            </nav>
+        </div>
+    </section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            
+            
+            
+            <a href="/categories/paper-reading/" style="background-color: #2a9d8f; color: #fff;">
+                Paper Reading
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/p/foundation-models-physics-probe/">What Do Foundation Models Know About Physics?</a>
+        </h2>
+    
+        
+        <h3 class="article-subtitle">
+            Paper Reading
+        </h3>
+        
+    </div>
+
+    
+    
+    
+    
+    
+    
+    
+    <footer class="article-meta">
+        
+            <div class="inline-meta">
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                    <time class="article-time--published" datetime='2026-12-12T19:56:00&#43;08:00'>Dec 12, 2026</time>
+                
+
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                    <time class="article-time--reading">
+                        阅读时长: 13 分钟
+                    </time>
+                
+            </div>
+        
+
+        
+
+        
+    </footer>
+    
+</div>
+
+</header>
+
+    
+    <aside class="article-toc">
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span>目录</span>
+                </div>
+            </summary>
+            <nav class="toc-nav">
+                
+  <ol>
+    <li><a href="#从跑分到三问这篇论文换了个问题">从跑分到三问：这篇论文换了个问题</a></li>
+    <li><a href="#评测装置冻结探针输入控制表征干预">评测装置：冻结探针、输入控制、表征干预</a></li>
+    <li><a href="#读得出来吗属性与位置是送分题纵深速度是硬骨头">读得出来吗？属性与位置是送分题，纵深速度是硬骨头</a></li>
+    <li><a href="#层规模与探针类型物理信息分布得并不均匀">层、规模与探针类型：物理信息分布得并不均匀</a></li>
+    <li><a href="#靠什么线索最后一帧就够了但固定的探针会崩">靠什么线索？最后一帧就够了，但固定的探针会崩</a></li>
+    <li><a href="#事件层面认得出碰撞判不出不该穿模">事件层面：认得出碰撞，判不出“不该穿模”</a></li>
+    <li><a href="#可解码不等于被使用全文最漂亮的一击">可解码不等于被使用：全文最漂亮的一击</a></li>
+    <li><a href="#作者留下的三个开放问题">作者留下的三个开放问题</a></li>
+    <li><a href="#我的评注几处怀疑与几处联想">我的评注：几处怀疑与几处联想</a></li>
+  </ol>
+
+            </nav>
+        </details>
+    </aside>
+    
+
+    <section class="article-content">
+    
+    
+    <p>读完这篇论文，我最大的感受是：它没有再给“物理理解”凑一个新的跑分榜，而是把“懂物理”这个模糊的说法，拆成了三个可以分别测量的追问——<strong>编码了吗（Encoded?）</strong>、<strong>迁移得了吗（Transferable?）</strong>、<strong>真的在用吗（Used?）</strong>。</p>
+<p>更有意思的是，这三个问题的答案彼此独立，甚至常常互相矛盾。恰恰是这种“撕裂感”，构成了全文最有价值的地方。</p>
+<h2 id="从跑分到三问这篇论文换了个问题">从跑分到三问：这篇论文换了个问题
+</h2><p>过去几年，物理基准测试已经反复暴露过基础模型的短板：物理问答答不对，生成视频动不动就穿模。但论文作者指出，任务分数低只说明“没做对”，并不说明“表征里没有”。一个模型完全可能在内部表征里编码了摩擦系数，却因为缺少合适的读出方式而在基准上拿零分；反过来，探针分数很高，也可能只是碰巧蹭到了与目标相关的表面线索，模型做预测时根本没看这些信息。</p>
+<p>于是，作者把问题改写成三层递进的追问，并对 <strong>30 多个冻结参数的基础模型</strong> 逐一作答。这些模型横跨八个家族：</p>
+<ul>
+<li><strong>图像基础模型</strong>：DINOv2/v3、MAE、SigLIP 2、I-JEPA</li>
+<li><strong>视频基础模型</strong>：V-JEPA 2/2.1、VideoMAEv2、VideoPrism</li>
+<li><strong>生成模型</strong>：FLUX.1-schnell、MiniMax-H3、LTX-2.5</li>
+<li><strong>世界模型</strong>：WoW-1-Wan、Cosmos-Predict2.5</li>
+<li><strong>视觉语言模型</strong>：Qwen3-VL 的视觉编码器</li>
+<li><strong>几何与分割模型</strong>：Video Depth Anything、MoGe-2、VGGT、SAM3</li>
+<li><strong>触觉编码器</strong>：SPARSH 系列、TVL、UniTouch、AnyTouch、T3</li>
+<li><strong>音频编码器</strong>：BEATs、AudioMAE、AST、Whisper、Qwen2.5-Omni</li>
+</ul>
+<p>被探测的物理量则分成四大类：<strong>物体属性</strong>（质量、材质）、<strong>运动状态</strong>（位置、深度、侧向/纵深速度、角速度、加速度、方向、平均速度）、<strong>动力学因子</strong>（转动阻尼、摩擦系数、外力、重力），以及<strong>物理事件与预测</strong>（物体恒存性、属性一致性、时空连续性、非穿透、碰撞识别、未来位移与转动）。</p>
+<p><img class="gallery-image" data-flex-basis="420px" data-flex-grow="175" height="1056" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-17.1.png" srcset="/figure-17.1_10741595254245594647_hu_4311e08ed14c5d0.png 800w, /figure-17.1_10741595254245594647_hu_bdb34c2919046303.png 1600w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-17.1.png 1848w" width="1848"></p>
+<p><em>图 1：论文的总框架。左上是五类物理能力的插画索引，中间是 30+ 模型的家族谱系，下方三栏对应三个追问：线性探针能否读出、同一探针能否在新视角/新形状下存活、模型的预测是否依赖该变量。</em></p>
+<p>数据侧同样下了功夫：控制变量的合成轨迹用 Genesis 物理引擎生成（共 1332 条轨迹、364 个条件组，每组只变动一个因子）；真实观测则来自 ABO、PACO（物体属性）、Physion++（平均速度）、RealImpact、RCT（触觉与撞击声）、IntPhys2（物理一致性）、Something-Something v2（碰撞识别），以及 Bonn 与 TUM RGB-D（深度）。合成数据负责“标签可信”，真实数据负责“分布可信”，两者互为补充。</p>
+<h2 id="评测装置冻结探针输入控制表征干预">评测装置：冻结探针、输入控制、表征干预
+</h2><p>三层追问各自对应一套实验协议，这也是全文方法论的骨架：</p>
+<ul>
+<li><strong>冻结表征探针（回答“编码了吗”）</strong>：模型参数完全冻结，只在某一层特征上训练读出器（默认用 ridge 回归或线性分类器，并用小 MLP 与注意力探针做对照）。刻意把读出容量压低，是为了衡量“信息是否线性可恢复”，防止探针自己在训练中“学会物理”。</li>
+<li><strong>输入控制（回答“靠什么线索、能否迁移”）</strong>：对观测做静态帧重复、时间乱序、时间反转、视角偏转（35° 方位角）、形状替换（立方体换圆柱体）等变换，然后对比两种评估方式——<strong>fixed</strong>（原封不动沿用原来的层、预处理和探针）与 <strong>refit</strong>（在变换后的数据上重训探针并重选层与超参）。如果 <code>fixed</code> 崩了而 <code>refit</code> 恢复，说明“信息还在，只是解码关系坏了”；只有两者都崩，才说明信息真的不在。</li>
+<li><strong>表征干预（回答“真的在用吗”）</strong>：用 LEACE 拟合线性擦除映射，把池化特征中与某物理变量线性相关的成分删掉（deletion），或替换成另一条视频（donor）的对应成分（exchange），再观察<strong>固定不变</strong>的未来预测读出器如何反应。更进一步，作者还编辑了冻结 V-JEPA 2.1 预测器的 context token，检验这种干预效应能否穿过模型原生的预测过程。</li>
+</ul>
+<p>这套设计里我最喜欢的是 <strong>fixed / refit 对照</strong>。它把“探针失败”这个笼统的结果，拆成了“信息缺失”和“解码关系不迁移”两种完全不同的病因，后面很多反直觉的结论都靠这一刀切出来。</p>
+<h2 id="读得出来吗属性与位置是送分题纵深速度是硬骨头">读得出来吗？属性与位置是送分题，纵深速度是硬骨头
+</h2><p>第一个追问的答案总体乐观，但乐观得相当不均匀。</p>
+<p><strong>物体属性</strong>方面，16 个视觉模型全部暴露出了质量信息：$\log_2$ 质量 MAE 落在 <strong>0.71–1.34 bit</strong> 之间，远低于 <strong>3.42 bit</strong> 的常数基线；可见材质的平衡准确率在 <strong>0.533–0.840</strong> 之间（机会水平为 0.500）。整体来看，DINOv3、SAM3、Qwen3-VL、SigLIP 2 表现领先，而像素级生成模型（FLUX、LTX、Cosmos、WoW）普遍垫底——判别式与潜空间预测式目标，比像素重建/生成目标更容易留下可用的物理信息。</p>
+<p>泛化性上还有一个耐人寻味的不对称：质量在类别留出下能保留 <strong>61–85%</strong> 的相对增益；但材质在材质留出下，前八名模型只保留了 <strong>41–63%</strong>，其中 VGGT 以 <strong>0.690</strong> 夺魁。“属性读得好”和“属性读得泛化”，显然是两回事。</p>
+<p><strong>触觉与音频</strong>的结果则有点“祛魅”。在 RCT 上加入学习到的线性投影后，SPARSH-MAE 以 <strong>0.949 AUROC</strong> 领先，但图像预训练的 I-JEPA（0.947）、V-JEPA 1（0.943）紧随其后，触觉专用预训练并没有展现出稳定的优势，而像素基线本身就有 <strong>0.884</strong>；音频最好的平均 AUROC 仅为 <strong>0.736</strong>，连随机权重的 BEATs 也有 <strong>0.704</strong>。</p>
+<p><strong>运动状态</strong>可以概括为：<strong>位置人人会，速度分高下，纵深速度全员苦手</strong>。10 个模型在 Genesis 上的位置 $R^2$ 侧向全部大于 0.97、纵深大于 0.91。但侧向速度只有时序模型能读到 <strong>0.80–0.87</strong>，DINOv3、SAM3、MoGe-2、VGGT 均低于 0.32；角速度同样是时序模型大于 0.99，而图像系模型低于 0.12。Qwen3-VL 的表现很有代表性：角速度高达 0.998，侧向速度却只有 0.101，说明“定位”与“读取某个具体运动量”在表征里是分离的。</p>
+<p>纵深方向则完全反转：时序模型的纵深速度只有 <strong>0.30–0.42</strong>、纵深加速度多为负分，而多视角几何模型 VGGT 以 <strong>0.726</strong> 和 <strong>0.702</strong> 领跑。视频模型似乎主要把运动编码在图像平面内。动力学因子（重力、摩擦、外力、阻尼、质量）在时序模型上普遍 $R^2 > 0.93$，但 DINOv3、SAM3、MoGe-2 能读重力和摩擦（&gt;0.91），却读不出转动阻尼（&lt;0.08）——“能读 A”依然推不出“能读 B”。</p>
+<h2 id="层规模与探针类型物理信息分布得并不均匀">层、规模与探针类型：物理信息分布得并不均匀
+</h2><p>在给出更深层的结论之前，作者先排除了三件容易动摇比较结果的干扰因素：探针类型、网络层与模型规模。</p>
+<ol>
+<li><strong>探针类型</strong>：线性探针与 MLP 在相同冻结特征上的模型排名高度一致（四个目标的 Spearman 相关在 <strong>0.84–0.94</strong> 之间）。因此全文默认使用线性探针，把读出容量压到最低。</li>
+</ol>
+<p><img class="gallery-image" data-flex-basis="920px" data-flex-grow="383" height="480" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-17.2.png" srcset="/figure-17.2_1955186144777461183_hu_59cbd4af8ed54a2.png 800w, /figure-17.2_1955186144777461183_hu_c20a14e1c25e2167.png 1600w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-17.2.png 1840w" width="1840"></p>
+<p><em>图 2：线性读出与 MLP 读出的分数与排名一致性。分数绝对值有差异，但模型排序基本不变，这为“默认用线性探针”提供了依据。</em></p>
+<ol start="2">
+<li><strong>网络层</strong>：“最后一层最好”的直觉在这里被打破。质量读出在 DINOv3、V-JEPA 2.1、Qwen3-VL 中偏好深层，在 LTX-2.5 和 Cosmos 中却在中间层达峰；材质在 DINOv3 中靠近输出层最好，在 Qwen3-VL 中在最终块之前的下降点最好，在 VGGT 中则在最早被测层最好；平均速度与摩擦很早就可读了，之后变化不大。如果只看最后一层，会系统性地漏掉某些模型在浅层或中间层更强的物理读出。</li>
+</ol>
+<p><img class="gallery-image" data-flex-basis="855px" data-flex-grow="356" height="516" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-17.3.png" srcset="/figure-17.3_6705843735289353045_hu_f269f463a4fb06f7.png 800w, /figure-17.3_6705843735289353045_hu_b07d6e5a3c02304.png 1600w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-17.3.png 1840w" width="1840"></p>
+<p><em>图 3：六个模型族的逐层物理读出。不同物理量偏好的深度各不相同，“最终层评估”并不总是最优选择。</em></p>
+<ol start="3">
+<li><strong>模型规模</strong>：扩大参数量只对部分物理量有效。DINOv3 从 ViT-S 扩到 7B，质量误差大约减半，但材质与平均速度在 ViT-L 附近就平台化了；V-JEPA 2.1 的平均速度与摩擦读出随规模提升后饱和，质量增益在 ViT-L 止步，材质准确率在更大规模甚至出现下降。附录用 MLP 重复这组实验后，结论依然一致。</li>
+</ol>
+<p><img class="gallery-image" data-flex-basis="1283px" data-flex-grow="534" height="344" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-17.4.png" srcset="/figure-17.4_4905808708589588676_hu_13cd163d59c34d18.png 800w, /figure-17.4_4905808708589588676_hu_fd9ceedff6995907.png 1600w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-17.4.png 1840w" width="1840"></p>
+<p><em>图 4：模型规模对四类物理读出的影响。增益因物理量而异，有的持续提升，有的平台化，有的甚至倒退。</em></p>
+<p><img class="gallery-image" data-flex-basis="378px" data-flex-grow="157" height="1012" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-17.5.png" srcset="/figure-17.5_8811093009602129194_hu_d92e2a26cad07ba3.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-17.5.png 1596w" width="1596"></p>
+<p><em>图 5（原文 Fig. 11）：规模对比的 MLP 版本。在匹配的 ViT-B/ViT-L 尺寸上，线性与 MLP 给出完全相同的家族排序，说明规模结论不依赖探针容量。</em></p>
+<h2 id="靠什么线索最后一帧就够了但固定的探针会崩">靠什么线索？最后一帧就够了，但固定的探针会崩
+</h2><p>把视频换成<strong>只有第一帧</strong>后，材质仍能读出，但质量、平均速度、摩擦即使重训探针也读不出来。可一旦换成<strong>只有最后一帧</strong>，平均速度 $R^2$ 飙升到 <strong>0.951–0.995</strong>，质量也达到 <strong>0.722–0.898</strong>。这说明模型编码的这些“动力学”量，很大程度上来自运动留下的<strong>可见后果</strong>（物体停在哪、滑了多远），而不是对动力学过程本身的表征。</p>
+<p>时间顺序控制进一步暴露了解码关系的脆弱。反转时间序列并不会改变平均速度的真值，但 Cosmos 的 <code>fixed</code> 分数掉了 <strong>0.655</strong>，LTX 也有类似下滑；而在 <code>refit</code> 之后基本恢复——速度信息还在，坏掉的只是依赖顺序的那条解码关系。相比之下，DINOv3 和 VGGT 对时间重排几乎无感，这与它们本质上更接近“帧平均”的行为一致。</p>
+<p>视角与形状控制同样区分出了两种不同的失败：35° 偏航会让所有模型的 <code>fixed</code> 平均速度分数下降，但 <code>refit</code> 大体能恢复；形状替换的差异则更尖锐——V-JEPA 的质量分数从 <strong>0.946</strong> 跌到 <strong>-0.554</strong>，<code>refit</code> 后回到 <strong>0.949</strong>，而 LTX 从 <strong>0.973</strong> 到 <strong>0.940</strong> 保持稳定。V-JEPA 保留着可恢复的质量信息，却缺少一个形状稳定的解码关系。</p>
+<p><img class="gallery-image" data-flex-basis="916px" data-flex-grow="381" height="484" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-17.6.png" srcset="/figure-17.6_12198918980375416741_hu_ec317234901f5ff8.png 800w, /figure-17.6_12198918980375416741_hu_e33e6ce0f965954d.png 1600w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-17.6.png 1848w" width="1848"></p>
+<p><em>图 6（原文 Fig. 5）：观测变化下的读出表现。上排色条是 <code>fixed</code> 读出的损失（原条件减去变换条件），下排是 <code>refit</code> 后的分数。大量“上排深、下排浅”的格子正是“信息还在、探针坏了”的直接证据。</em></p>
+<h2 id="事件层面认得出碰撞判不出不该穿模">事件层面：认得出碰撞，判不出“不该穿模”
+</h2><p>在 IntPhys2 上，尽管 DINOv3、Qwen3-VL、VGGT 的属性或几何读出很强，它们的一致性判断却停在机会水平附近；V-JEPA 2.1、LTX、Cosmos 在物体恒存、属性一致、时空连续三项上能做到 <strong>0.700–0.786</strong>，但**非穿透（Non-penetration）**只有 <strong>0.547–0.585</strong>，几乎等于瞎猜。</p>
+<p>与此同时，在 Something-Something v2 的碰撞识别任务上，六个模型全部达到 <strong>0.815–0.969 AUROC</strong>——连一致性判断接近机会水平的模型也认得出碰撞。这说明“认得出物体碰在一起”和“看得出物体不该穿过彼此”，在表征层面完全是两回事。</p>
+<p>未来预测上没有单一赢家：位移预测 LTX-2.5 最高（0.971），角速度 V-JEPA 2.1 最高（0.852），累积转角 Cosmos 最高（0.925）；DINOv3、Qwen3-VL、VGGT 在位移预测上高于两个转动目标，也与它们缺乏转动信息的结论自洽。</p>
+<p>附录里对 IntPhys2 四类一致性做了 PCA 可视化，直观展示了“可能/不可能”样本在表征空间中的分离程度：恒存性与属性一致性在部分模型中略有分离，而非穿透的紫点与红三角几乎完全重叠，与接近机会水平的 AUROC 相互印证。</p>
+<p><img class="gallery-image" data-flex-basis="219px" data-flex-grow="91" height="984" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-17.7.png" srcset="/figure-17.7_8869933243460112065_hu_ae40ba45d5cd5fd9.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-17.7.png 900w" width="900"></p>
+<p><em>图 7（原文 Fig. 7）：IntPhys2 物体恒存性的 PCA 可视化，紫圆为可能样本、红三角为不可能样本。</em></p>
+<p><img class="gallery-image" data-flex-basis="218px" data-flex-grow="91" height="984" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-17.8.png" srcset="/figure-17.8_6024780161292396057_hu_c6dd687aa10ee804.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-17.8.png 896w" width="896"></p>
+<p><em>图 8（原文 Fig. 8）：属性一致性的 PCA 可视化，格式同图 7。</em></p>
+<p><img class="gallery-image" data-flex-basis="219px" data-flex-grow="91" height="984" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-17.9.png" srcset="/figure-17.9_5708847788665994031_hu_2a7cbaf87506d64f.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-17.9.png 900w" width="900"></p>
+<p><em>图 9（原文 Fig. 9）：时空连续性的 PCA 可视化，格式同图 7。</em></p>
+<p><img class="gallery-image" data-flex-basis="218px" data-flex-grow="91" height="984" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-17.10.png" srcset="/figure-17.10_17802607518720190242_hu_5117262607a9e564.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-17.10.png 896w" width="896"></p>
+<p><em>图 10（原文 Fig. 10）：非穿透的 PCA 可视化。可能/不可能样本几乎不可分，对应接近机会水平的判断分数。</em></p>
+<h2 id="可解码不等于被使用全文最漂亮的一击">可解码不等于被使用：全文最漂亮的一击
+</h2><p>最后一个追问是表征干预实验，也是我认为全文贡献最大的部分。作者在六个模型、三个场景（质量、摩擦、转动）上，编辑支配参数与终端速度，并把位置、朝向作为“可解码但不因果”的对照变量。</p>
+<p>结果极其干净：</p>
+<ul>
+<li><strong>删掉参数或速度相关成分</strong>：固定未来读出器的性能下降至少达到 oracle 下降的 <strong>64%</strong>；而删掉位置或朝向成分，下降最多 <strong>2%</strong>——尽管位置和朝向的探针 $R^2$ 往往接近 1，比质量、速度更易解码。</li>
+<li><strong>交换实验方向性同样明确</strong>：参数与速度的交换把预测朝 donor 的结果移动了交换 oracle 的 <strong>86–101%</strong>，对照交换几乎没有方向效应。范数匹配的随机编辑效应则小得多，排除了“只是扰动了一下特征”的解释。</li>
+</ul>
+<p><img class="gallery-image" data-flex-basis="862px" data-flex-grow="359" height="512" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-17.11.png" srcset="/figure-17.11_9396336597815640110_hu_23a5db7a6d0886f3.png 800w, /figure-17.11_9396336597815640110_hu_8c00c0ce962a4c61.png 1600w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-17.11.png 1840w" width="1840"></p>
+<p><em>图 11（原文 Fig. 6）：可解码性与预测依赖的关系。(a) 横轴是编辑前变量的探针 $R^2$，纵轴是 oracle 归一化的删除效应：高可解码的对照变量（紫）效应近零，中等可解码的因果变量（橙）效应接近 1；(b) 各变量的删除/交换效应；(c) 穿过冻结 V-JEPA 2.1 原生预测器的干预曲线。</em></p>
+<p>更关键的一步，是把这些编辑直接施加在冻结 V-JEPA 2.1 预测器的 context token 上：在摩擦轨迹中，删除摩擦相关成分使未来位移 $R^2$ 从 <strong>0.97</strong> 掉到 <strong>0.79</strong>（约为 oracle 下降的 0.92），而删除位置成分的变化小于 <strong>0.01</strong>；摩擦交换在每一对 donor 上都以正确符号把预测拉向 donor（方向准确率 <strong>1.000</strong>），位置交换则只有 <strong>0.375</strong>。选择性依赖真正穿过了模型原生的预测过程，而不是外部探针制造出来的假象。</p>
+<p>一句话总结：<strong>预测依赖跟随变量的因果角色，而不是它的可解码性。</strong> “读得出来”和“用得上”之间并没有蕴含关系。</p>
+<h2 id="作者留下的三个开放问题">作者留下的三个开放问题
+</h2><p>论文结尾提出的三个开放挑战，我认为比实验结果本身更值得记住：</p>
+<ol>
+<li><strong>物理世界是三维的，相机只给二维投影。</strong> 所有模型都能准确定位（包括纵深），但视频模型的纵深速度普遍只有 0.3–0.4、纵深加速度多为负分；只有多视角几何模型 VGGT 在纵深运动上突出，而它的侧向与转动读出又很弱。时序线索在视频模型里，纵深线索在多视角几何模型里，没有任何一个被评模型同时拥有两者。从单目视频恢复真正的三维动力学，仍是开放问题。</li>
+<li><strong>让物理信息变得可读，规模不是答案。</strong> 增益同时依赖网络深度与物理目标：有的量在中间层最好，有的在最早层最好；有的随规模持续提升，有的平台化，有的倒退。预训练目标也在起作用（判别式/潜预测优于像素生成）。“信息在模型内部如何分布、哪些目标与架构让它更易恢复”，是比“再大一点”更根本的问题。</li>
+<li><strong>信息在 token 与特征之间是纠缠的。</strong> 原始摩擦轨迹中摩擦与终端速度共变，删谁效果几乎一样，线性擦除无法从这样的数据里把两者分开；而当摩擦与速度解耦后，摩擦在 context token 中的线性可访问性大幅下降，LEACE 几乎擦不掉它。由于 LEACE 按 token 类别拟合、读出器却跨 token 池化，藏在 token 组合里的信息会存活下来。物理信息很可能是非线性地、分布式地编码的，线性干预只能看到它的一部分。</li>
+</ol>
+<h2 id="我的评注几处怀疑与几处联想">我的评注：几处怀疑与几处联想
+</h2><ul>
+<li><strong>“可解码”的定义带着循环性。</strong> 全文用线性探针定义“编码”，又用同样线性的 LEACE 定义“删除”，于是“纠缠”的结论部分是被工具塑造的：线性擦除删不掉的，未必是模型在用，也可能只是非线性编码。作者意识到了这点，但引用这一结论时应记住边界：它证明的是“线性可访问成分与预测依赖不对应”，而非“表征内容与预测依赖不对应”。</li>
+<li><strong>Genesis 合成数据是双刃剑。</strong> 每组只变一个因子的干净标签是真实数据永远给不了的，但渲染外观、材质种类与场景复杂度都远离真实世界；ABO/PACO 上的材质泛化衰减已暗示外推风险。我更愿意把迁移与干预实验读作“受控物理世界里”的结论，而非对真实感知的结论。</li>
+<li><strong>fixed / refit 的对照对工程界即时可用。</strong> 工程上常问“能否直接拿预训练特征接控制器”，论文的回答是：探针在训练分布上成立，不代表在新视角、新形状下成立；信息可能还在，但读出器需要重拟合。先把“迁移失败”归因到解码关系而非表征内容，能省掉很多“换更大模型”的无效尝试。</li>
+<li><strong>非穿透接近机会水平，是最刺眼的一个洞。</strong> 穿模是视频生成最常被吐槽的失败模式，而这里显示连最强的预测/生成模型在表征层面也几乎不编码非穿透约束。它提示物理一致性的某些子能力（接触与不可入性）可能需要显式的几何/接触监督，而不是指望规模或生成目标自发涌现。</li>
+<li><strong>方法论上最值得借鉴的是“对照变量的选择”。</strong> 位置与朝向作为“高可解码但不因果”的对照，是干预结论成立的关键。做任何表征干预研究，如果没有这样一个“读得出来但本该没用”的对照，“删除有效”就永远可以被解释为“扰动破坏了特征”。</li>
+</ul>
+<p><strong>结语</strong>：这是一篇把“基础模型懂不懂物理”从口号变成可测量问题的论文。它没有给出“懂”或“不懂”的简单答案，而是给出了更诚实的结论：<strong>编码、迁移、使用是三件独立的事，任何只测其中一件的基准，都会系统性地高估或低估模型的物理能力。</strong> 对做世界模型、机器人感知和物理一致性生成的人而言，这三问应该成为默认的评估清单。</p>
+
+</section>
+
+
+    <footer class="article-meta article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/vfm/">VFM</a>
+        
+            <a href="/tags/generative-model/">Generative Model</a>
+        
+            <a href="/tags/world-model/">World Model</a>
+        
+            <a href="/tags/vlm/">VLM</a>
+        
+            <a href="/tags/human-assist/">Human Assist</a>
+        
+            <a href="/tags/test-qwen3.8-max/">Test: Qwen3.8-Max</a>
+        
+    </section>
+
+
+    
+    <section class="article-copyright inline-meta">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>Licensed under CC BY-NC-SA 4.0</span>
+    </section>
+    </footer>
+
+
+    
+        <link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI&#43;WdtXRGWt2kTvGFasHpSy3SV"crossorigin="anonymous"
+            ><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG&#43;vnGctmUb0ZY0l8"crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"integrity="sha384-&#43;VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4&#43;/RRE05"crossorigin="anonymous"
+                defer
+                >
+            </script><script>
+    window.addEventListener("DOMContentLoaded", () => {
+        const elementsToRender = [".main-article", ".widget--toc"];
+
+        elementsToRender.forEach(selector => {
+            const element = document.querySelector(selector);
+            if (element) {
+                renderMathInElement(element, {
+                    delimiters: [
+                        { left: "$$", right: "$$", display: true },
+                        { left: "$", right: "$", display: false },
+                        { left: "\\(", right: "\\)", display: false },
+                        { left: "\\[", right: "\\]", display: true }
+                    ],
+                    ignoredClasses: ["gist"]
+                });
+            }
+        });
+    });
+</script>
+    
+</article>
+
+    
+
+    
+
+<aside>
+    <h2 class="section-title">相关文章</h2>
+    <div class="subsection-list">
+        <div class="article-list--tile">
+            
+                
+<article class="">
+    <a href="/p/already-clean/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Neural Networks Are Already Clean</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/physsae/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">PhysSAE: Mechanistic Interpretability of PINNs with Sparse Autoencoders</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/physio-dpo/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Physio-DPO: Aligning Large Language Models with the Protein Energy Landscape to Eliminate Structural Hallucinations</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/protsae/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">ProtSAE: Disentangling and Interpreting Protein Language Models via Semantically-Guided Sparse Autoencoders</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/foldsae/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">FoldSAE: Learning to Steer Protein Folding Through Sparse Representations</h2>
+        </div>
+    </a>
+</article>
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+
+        <script
+    src="https://giscus.app/client.js"
+    data-repo="pyfile/blog-comments"
+    data-repo-id="R_kgDOVgmd8g"
+    data-category="Comments"
+    data-category-id="DIC_kwDOVgmd8s4DKPpX"
+    data-mapping="pathname"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="bottom"
+    data-theme="light"
+    data-lang="zh-CN"
+    data-loading="lazy"
+    crossorigin="anonymous"
+    async
+></script>
+<script>
+    function setGiscusTheme(theme) {
+        let giscus = document.querySelector("iframe.giscus-frame");
+        if (giscus) {
+            giscus.contentWindow.postMessage(
+                {
+                    giscus: {
+                        setConfig: {
+                            theme: theme,
+                        },
+                    },
+                },
+                "https://giscus.app"
+            );
+        }
+    }
+
+    (function () {
+        addEventListener("message", (e) => {
+            if (event.origin !== "https://giscus.app") return;
+            handler();
+        });
+        window.addEventListener("onColorSchemeChange", handler);
+
+        function handler() {
+            if (document.documentElement.dataset.scheme === "light") {
+                setGiscusTheme('light');
+            } else {
+                setGiscusTheme('dark');
+            }
+        }
+    })();
+</script>
+
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+            2020 - 
+        
+        2026 KiKi&#39;s Blog
+    </section>
+    
+    <section class="powerby">
+        使用 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> 构建 <br />
+        主题 <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="4.0.3">Stack</a></b> 由 <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a> 设计
+    </section>
+</footer>
+
+
+    
+
+
+
+<script type="module">
+    import gallery from '\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script>
+
+    
+
+            </main>
+        </div>
+        
+<script type="text/javascript" src="/ts/main.f856840516f7c2ad1769a8f5937e3d08d6cb386e2cd2dd025ae696e0ff207958.js" defer></script>
+
+
+    </body>
+</html>

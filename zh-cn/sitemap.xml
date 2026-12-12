@@ -3,7 +3,7 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://pyfile.github.io/</loc>
-    <lastmod>2026-12-07T21:09:48+08:00</lastmod>
+    <lastmod>2026-12-12T19:56:00+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en-US"
@@ -21,7 +21,7 @@
                 />
   </url><url>
     <loc>https://pyfile.github.io/categories/</loc>
-    <lastmod>2026-12-07T21:09:48+08:00</lastmod>
+    <lastmod>2026-12-12T19:56:00+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en-US"
@@ -38,29 +38,20 @@
                 href="https://pyfile.github.io/ar/categories/"
                 />
   </url><url>
-    <loc>https://pyfile.github.io/tags/dreamcatcher1/</loc>
-    <lastmod>2026-12-07T21:09:48+08:00</lastmod>
+    <loc>https://pyfile.github.io/tags/generative-model/</loc>
+    <lastmod>2026-12-12T19:56:00+08:00</lastmod>
   </url><url>
     <loc>https://pyfile.github.io/tags/human-assist/</loc>
-    <lastmod>2026-12-07T21:09:48+08:00</lastmod>
-  </url><url>
-    <loc>https://pyfile.github.io/tags/interpretability/</loc>
-    <lastmod>2026-12-07T21:09:48+08:00</lastmod>
-  </url><url>
-    <loc>https://pyfile.github.io/p/already-clean/</loc>
-    <lastmod>2026-12-07T21:09:48+08:00</lastmod>
+    <lastmod>2026-12-12T19:56:00+08:00</lastmod>
   </url><url>
     <loc>https://pyfile.github.io/categories/paper-reading/</loc>
-    <lastmod>2026-12-07T21:09:48+08:00</lastmod>
+    <lastmod>2026-12-12T19:56:00+08:00</lastmod>
   </url><url>
     <loc>https://pyfile.github.io/post/</loc>
-    <lastmod>2026-12-07T21:09:48+08:00</lastmod>
-  </url><url>
-    <loc>https://pyfile.github.io/tags/superposition/</loc>
-    <lastmod>2026-12-07T21:09:48+08:00</lastmod>
+    <lastmod>2026-12-12T19:56:00+08:00</lastmod>
   </url><url>
     <loc>https://pyfile.github.io/tags/</loc>
-    <lastmod>2026-12-07T21:09:48+08:00</lastmod>
+    <lastmod>2026-12-12T19:56:00+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en-US"
@@ -76,6 +67,33 @@
                 hreflang="ar"
                 href="https://pyfile.github.io/ar/tags/"
                 />
+  </url><url>
+    <loc>https://pyfile.github.io/tags/test-qwen3.8-max/</loc>
+    <lastmod>2026-12-12T19:56:00+08:00</lastmod>
+  </url><url>
+    <loc>https://pyfile.github.io/tags/vfm/</loc>
+    <lastmod>2026-12-12T19:56:00+08:00</lastmod>
+  </url><url>
+    <loc>https://pyfile.github.io/tags/vlm/</loc>
+    <lastmod>2026-12-12T19:56:00+08:00</lastmod>
+  </url><url>
+    <loc>https://pyfile.github.io/p/foundation-models-physics-probe/</loc>
+    <lastmod>2026-12-12T19:56:00+08:00</lastmod>
+  </url><url>
+    <loc>https://pyfile.github.io/tags/world-model/</loc>
+    <lastmod>2026-12-12T19:56:00+08:00</lastmod>
+  </url><url>
+    <loc>https://pyfile.github.io/tags/dreamcatcher1/</loc>
+    <lastmod>2026-12-07T21:09:48+08:00</lastmod>
+  </url><url>
+    <loc>https://pyfile.github.io/tags/interpretability/</loc>
+    <lastmod>2026-12-07T21:09:48+08:00</lastmod>
+  </url><url>
+    <loc>https://pyfile.github.io/p/already-clean/</loc>
+    <lastmod>2026-12-07T21:09:48+08:00</lastmod>
+  </url><url>
+    <loc>https://pyfile.github.io/tags/superposition/</loc>
+    <lastmod>2026-12-07T21:09:48+08:00</lastmod>
   </url><url>
     <loc>https://pyfile.github.io/tags/test-step-5/</loc>
     <lastmod>2026-12-07T21:09:48+08:00</lastmod>

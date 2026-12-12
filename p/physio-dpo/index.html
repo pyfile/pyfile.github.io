@@ -614,7 +614,7 @@ $$<p>这一目标实现了<strong>双重梯度调制</strong>：标准 DPO 的 S
 <ul>
 <li><strong>分布层面的转移</strong>：在图 4 的二维分布图中，标准 DPO 在“高 pLDDT、高能量”的幻觉区域仍聚集着明显的样本簇；而 Physio-DPO 的样本密度则整体向“高 pLDDT、低能量”的理想象限迁移（不过正文未给出该象限样本占比的精确统计数值）。</li>
 </ul>
-<p><img alt="结构修正的定性比较" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-14.6.png">
+<p><img alt="结构修正的定性比较" class="gallery-image" data-flex-basis="276px" data-flex-grow="115" height="1185" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-14.6.png" srcset="/figure-14.6_10954445689190026363_hu_a899acc0edf231f9.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-14.6.png 1365w" width="1365">
 <em>图 5：SFT 基线与 Physio-DPO 生成结构的定性对比，涵盖二级结构形成、疏水核心堆积、原子相互作用及几何合法性。</em></p>
 <ul>
 <li><strong>微观物理修正</strong>：图 5 展示了具体的三维结构修正案例——Physio-DPO 成功将原本无序的 loop 区域折叠为规整的 $\alpha$-helix，将暴露在表面的疏水残基重新埋入蛋白核心，并修复了氢键网络、二硫键、盐桥及局部空间位阻。不过需要指出，这些仍属于精选案例的定性展示，尚不能替代全量生成集上的几何统计指标。</li>

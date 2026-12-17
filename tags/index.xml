@@ -5,17 +5,41 @@
         <description>Recent content in Tags on KiKi&#39;s Blog</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-CN</language>
-        <lastBuildDate>Sat, 12 Dec 2026 19:56:00 +0800</lastBuildDate><atom:link href="https://pyfile.github.io/tags/index.xml" rel="self" type="application/rss+xml" /><item>
-            <title>Generative Model</title>
-            <link>https://pyfile.github.io/tags/generative-model/</link>
-            <pubDate>Sat, 12 Dec 2026 19:56:00 +0800</pubDate>
-            <guid>https://pyfile.github.io/tags/generative-model/</guid>
+        <lastBuildDate>Thu, 17 Dec 2026 18:29:24 +0800</lastBuildDate><atom:link href="https://pyfile.github.io/tags/index.xml" rel="self" type="application/rss+xml" /><item>
+            <title>Cognitive Map</title>
+            <link>https://pyfile.github.io/tags/cognitive-map/</link>
+            <pubDate>Thu, 17 Dec 2026 18:29:24 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/cognitive-map/</guid>
             <description></description>
         </item><item>
             <title>Human Assist</title>
             <link>https://pyfile.github.io/tags/human-assist/</link>
-            <pubDate>Sat, 12 Dec 2026 19:56:00 +0800</pubDate>
+            <pubDate>Thu, 17 Dec 2026 18:29:24 +0800</pubDate>
             <guid>https://pyfile.github.io/tags/human-assist/</guid>
+            <description></description>
+        </item><item>
+            <title>Language of Thought</title>
+            <link>https://pyfile.github.io/tags/language-of-thought/</link>
+            <pubDate>Thu, 17 Dec 2026 18:29:24 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/language-of-thought/</guid>
+            <description></description>
+        </item><item>
+            <title>Psychology</title>
+            <link>https://pyfile.github.io/tags/psychology/</link>
+            <pubDate>Thu, 17 Dec 2026 18:29:24 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/psychology/</guid>
+            <description></description>
+        </item><item>
+            <title>Test: Qwen4-Max</title>
+            <link>https://pyfile.github.io/tags/test-qwen4-max/</link>
+            <pubDate>Thu, 17 Dec 2026 18:29:24 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/test-qwen4-max/</guid>
+            <description></description>
+        </item><item>
+            <title>Generative Model</title>
+            <link>https://pyfile.github.io/tags/generative-model/</link>
+            <pubDate>Sat, 12 Dec 2026 19:56:00 +0800</pubDate>
+            <guid>https://pyfile.github.io/tags/generative-model/</guid>
             <description></description>
         </item><item>
             <title>Test: Qwen3.8-Max</title>
@@ -144,12 +168,6 @@
             <guid>https://pyfile.github.io/tags/protein-language-model/</guid>
             <description></description>
         </item><item>
-            <title>Test: Qwen4-Max</title>
-            <link>https://pyfile.github.io/tags/test-qwen4-max/</link>
-            <pubDate>Thu, 03 Dec 2026 16:27:33 +0800</pubDate>
-            <guid>https://pyfile.github.io/tags/test-qwen4-max/</guid>
-            <description></description>
-        </item><item>
             <title>Bias Measure</title>
             <link>https://pyfile.github.io/tags/bias-measure/</link>
             <pubDate>Tue, 01 Dec 2026 22:27:01 +0800</pubDate>
@@ -160,12 +178,6 @@
             <link>https://pyfile.github.io/tags/nlp/</link>
             <pubDate>Tue, 01 Dec 2026 22:27:01 +0800</pubDate>
             <guid>https://pyfile.github.io/tags/nlp/</guid>
-            <description></description>
-        </item><item>
-            <title>Psychology</title>
-            <link>https://pyfile.github.io/tags/psychology/</link>
-            <pubDate>Tue, 01 Dec 2026 22:27:01 +0800</pubDate>
-            <guid>https://pyfile.github.io/tags/psychology/</guid>
             <description></description>
         </item><item>
             <title>Test: DeepSeek Flash</title>

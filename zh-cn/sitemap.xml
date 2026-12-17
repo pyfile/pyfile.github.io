@@ -3,7 +3,7 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://pyfile.github.io/</loc>
-    <lastmod>2026-12-12T19:56:00+08:00</lastmod>
+    <lastmod>2026-12-17T18:29:24+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en-US"
@@ -21,7 +21,7 @@
                 />
   </url><url>
     <loc>https://pyfile.github.io/categories/</loc>
-    <lastmod>2026-12-12T19:56:00+08:00</lastmod>
+    <lastmod>2026-12-17T18:29:24+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en-US"
@@ -38,20 +38,29 @@
                 href="https://pyfile.github.io/ar/categories/"
                 />
   </url><url>
-    <loc>https://pyfile.github.io/tags/generative-model/</loc>
-    <lastmod>2026-12-12T19:56:00+08:00</lastmod>
+    <loc>https://pyfile.github.io/tags/cognitive-map/</loc>
+    <lastmod>2026-12-17T18:29:24+08:00</lastmod>
+  </url><url>
+    <loc>https://pyfile.github.io/p/thinking_with_maps/</loc>
+    <lastmod>2026-12-17T18:29:24+08:00</lastmod>
   </url><url>
     <loc>https://pyfile.github.io/tags/human-assist/</loc>
-    <lastmod>2026-12-12T19:56:00+08:00</lastmod>
+    <lastmod>2026-12-17T18:29:24+08:00</lastmod>
+  </url><url>
+    <loc>https://pyfile.github.io/tags/language-of-thought/</loc>
+    <lastmod>2026-12-17T18:29:24+08:00</lastmod>
   </url><url>
     <loc>https://pyfile.github.io/categories/paper-reading/</loc>
-    <lastmod>2026-12-12T19:56:00+08:00</lastmod>
+    <lastmod>2026-12-17T18:29:24+08:00</lastmod>
   </url><url>
     <loc>https://pyfile.github.io/post/</loc>
-    <lastmod>2026-12-12T19:56:00+08:00</lastmod>
+    <lastmod>2026-12-17T18:29:24+08:00</lastmod>
+  </url><url>
+    <loc>https://pyfile.github.io/tags/psychology/</loc>
+    <lastmod>2026-12-17T18:29:24+08:00</lastmod>
   </url><url>
     <loc>https://pyfile.github.io/tags/</loc>
-    <lastmod>2026-12-12T19:56:00+08:00</lastmod>
+    <lastmod>2026-12-17T18:29:24+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en-US"
@@ -67,6 +76,12 @@
                 hreflang="ar"
                 href="https://pyfile.github.io/ar/tags/"
                 />
+  </url><url>
+    <loc>https://pyfile.github.io/tags/test-qwen4-max/</loc>
+    <lastmod>2026-12-17T18:29:24+08:00</lastmod>
+  </url><url>
+    <loc>https://pyfile.github.io/tags/generative-model/</loc>
+    <lastmod>2026-12-12T19:56:00+08:00</lastmod>
   </url><url>
     <loc>https://pyfile.github.io/tags/test-qwen3.8-max/</loc>
     <lastmod>2026-12-12T19:56:00+08:00</lastmod>
@@ -152,9 +167,6 @@
     <loc>https://pyfile.github.io/tags/protein-language-model/</loc>
     <lastmod>2026-12-03T16:27:33+08:00</lastmod>
   </url><url>
-    <loc>https://pyfile.github.io/tags/test-qwen4-max/</loc>
-    <lastmod>2026-12-03T16:27:33+08:00</lastmod>
-  </url><url>
     <loc>https://pyfile.github.io/tags/bias-measure/</loc>
     <lastmod>2026-12-01T22:27:01+08:00</lastmod>
   </url><url>
@@ -162,9 +174,6 @@
     <lastmod>2026-12-01T22:27:01+08:00</lastmod>
   </url><url>
     <loc>https://pyfile.github.io/p/on_measures_of_biases/</loc>
-    <lastmod>2026-12-01T22:27:01+08:00</lastmod>
-  </url><url>
-    <loc>https://pyfile.github.io/tags/psychology/</loc>
     <lastmod>2026-12-01T22:27:01+08:00</lastmod>
   </url><url>
     <loc>https://pyfile.github.io/tags/test-deepseek-flash/</loc>

@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="Paper Reading">
+<title>Cognitive maps as a medium for thought</title>
+
+
+<link rel="canonical" href="https://pyfile.github.io/p/thinking_with_maps/">
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&family=Noto+Sans+SC:wght@300;400;700&family=Noto+Serif+SC:wght@300;400;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Open+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Source+Sans+Pro&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/scss/style.min.222454aba1f90ba084cc91b521b7ace9968695b92f7cab6bc947e9df33ebf83e.css"><meta property='og:title' content="Cognitive maps as a medium for thought">
+<meta property='og:description' content="Paper Reading">
+<meta property='og:url' content='https://pyfile.github.io/p/thinking_with_maps/'>
+<meta property='og:site_name' content='KiKi&#39;s Blog'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='Cognitive Map' /><meta property='article:tag' content='Language of Thought' /><meta property='article:tag' content='Psychology' /><meta property='article:tag' content='Human Assist' /><meta property='article:tag' content='Test: Qwen4-Max' /><meta property='article:published_time' content='2026-12-17T18:29:24&#43;08:00'/><meta property='article:modified_time' content='2026-12-17T18:29:24&#43;08:00'/>
+<meta name="twitter:title" content="Cognitive maps as a medium for thought">
+<meta name="twitter:description" content="Paper Reading">
+    <link rel="shortcut icon" href="/R-C.ico" />
+<style>
+    ::selection {
+    color: #fff;
+    background: #557697;
+}
+</style>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-gb-web@latest/lxgwwenkaigb-regular/result.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-gb-web@latest/lxgwwenkaimonogb-regular/result.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/lxgwwenkaigbscreen/result.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/lxgwwenkaimonogbscreen/result.css" />
+<style>
+	:root {
+	  --sys-font-family: "LXGW WenKai GB", -apple-system, BlinkMacSystemFont, "Segoe UI", "Droid Sans", "Helvetica Neue";
+	  --zh-font-family: "LXGW WenKai GB", "PingFang SC", "Hiragino Sans GB", "Droid Sans Fallback", "Open Sans", "Noto Sans SC", "Noto Color Emoji", "Microsoft YaHei";
+	  --base-font-family: "LXGW WenKai GB", "Open Sans", "Noto Sans SC", "Noto Color Emoji";
+	  --code-font-family: "LXGW WenKai Mono GB", "Cascadia Code", "Source Sans Pro", Menlo, Monaco, Consolas, "Courier New", monospace;
+	  --article-font-family: "LXGW WenKai GB", "PingFang SC", "Hiragino Sans GB", "Droid Sans Fallback", "Open Sans", "Noto Sans SC", "Noto Color Emoji", "Microsoft YaHei";
+	}
+</style>
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        <figure class="site-avatar">
+                <a href="/">
+                    <img src="/img/avatar.png" 
+                        width="157"
+                        height="150"
+                        class="site-logo"
+                        loading="lazy"
+                        alt="Avatar">
+                </a>
+                
+            </figure>
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">KiKi&#39;s Blog</a></h1>
+            <h2 class="site-description">MD means More is Different</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='https://github.com/pyfile'
+                        
+                        title="GitHub"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <polyline points="5 12 3 12 12 3 21 12 19 12" />
+  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+</svg>
+
+
+
+                
+                <span>主页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/%E5%85%B3%E4%BA%8E/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="7" r="4" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg>
+
+
+
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/archives/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>Archives</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/search/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+                
+                <span>Search</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/links/' >
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+                
+                <span>Links</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+                    <li id="i18n-switch">  
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 5h7" />
+  <path d="M9 3v2c0 4.418 -2.239 8 -5 8" />
+  <path d="M5 9c-.003 2.144 2.952 3.908 6.7 4" />
+  <path d="M12 20l4 -9l4 9" />
+  <path d="M19.1 18h-6.2" />
+</svg>
+
+
+
+                        <select name="language" title="language" onchange="window.location.href = this.selectedOptions[0].value">
+                            
+                                
+                                
+                                    
+                                
+                                <option value="/en/" >English</option>
+                            
+                                
+                                
+                                    
+                                        
+                                    
+                                
+                                <option value="/p/thinking_with_maps/" selected>中文</option>
+                            
+                                
+                                
+                                    
+                                
+                                <option value="/ar/" >عربي</option>
+                            
+                        </select>
+                    </li>
+                
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">目录</h2>
+        
+        <div class="widget--toc">
+            <nav class="toc-nav" id="TableOfContents">
+                
+  <ol>
+    <li><a href="#思维载体的五十年之争">思维载体的五十年之争</a></li>
+    <li><a href="#思想语言这把尺子">思想语言这把尺子</a></li>
+    <li><a href="#地图是什么坐标系与图之间">地图是什么：坐标系与图之间</a></li>
+    <li><a href="#用地图思维降维与同时评估">用地图思维：降维与同时评估</a></li>
+    <li><a href="#读出问题地图必须被翻译">读出问题：地图必须被翻译</a></li>
+    <li><a href="#海马的三种读出机制">海马的三种读出机制</a>
+      <ol>
+        <li><a href="#replay离线序列">Replay：离线序列</a></li>
+        <li><a href="#theta-sequences在线权衡">Theta sequences：在线权衡</a></li>
+        <li><a href="#vector-computation向量即陈述">Vector computation：向量即陈述</a></li>
+      </ol>
+    </li>
+    <li><a href="#海马之外dmn-接口假说">海马之外：DMN 接口假说</a></li>
+    <li><a href="#结语与开放问题">结语与开放问题</a></li>
+  </ol>
+
+            </nav>
+        </div>
+    </section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            
+            
+            
+            <a href="/categories/paper-reading/" style="background-color: #2a9d8f; color: #fff;">
+                Paper Reading
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/p/thinking_with_maps/">Cognitive maps as a medium for thought</a>
+        </h2>
+    
+        
+        <h3 class="article-subtitle">
+            Paper Reading
+        </h3>
+        
+    </div>
+
+    
+    
+    
+    
+    
+    
+    
+    <footer class="article-meta">
+        
+            <div class="inline-meta">
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                    <time class="article-time--published" datetime='2026-12-17T18:29:24&#43;08:00'>Dec 17, 2026</time>
+                
+
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                    <time class="article-time--reading">
+                        阅读时长: 18 分钟
+                    </time>
+                
+            </div>
+        
+
+        
+
+        
+    </footer>
+    
+</div>
+
+</header>
+
+    
+    <aside class="article-toc">
+        <details>
+            <summary>
+                <div class="article-toc-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chevron-right"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 6l6 6l-6 6" /></svg>
+                    <span>目录</span>
+                </div>
+            </summary>
+            <nav class="toc-nav">
+                
+  <ol>
+    <li><a href="#思维载体的五十年之争">思维载体的五十年之争</a></li>
+    <li><a href="#思想语言这把尺子">思想语言这把尺子</a></li>
+    <li><a href="#地图是什么坐标系与图之间">地图是什么：坐标系与图之间</a></li>
+    <li><a href="#用地图思维降维与同时评估">用地图思维：降维与同时评估</a></li>
+    <li><a href="#读出问题地图必须被翻译">读出问题：地图必须被翻译</a></li>
+    <li><a href="#海马的三种读出机制">海马的三种读出机制</a>
+      <ol>
+        <li><a href="#replay离线序列">Replay：离线序列</a></li>
+        <li><a href="#theta-sequences在线权衡">Theta sequences：在线权衡</a></li>
+        <li><a href="#vector-computation向量即陈述">Vector computation：向量即陈述</a></li>
+      </ol>
+    </li>
+    <li><a href="#海马之外dmn-接口假说">海马之外：DMN 接口假说</a></li>
+    <li><a href="#结语与开放问题">结语与开放问题</a></li>
+  </ol>
+
+            </nav>
+        </details>
+    </aside>
+    
+
+    <section class="article-content">
+    
+    
+    <p>读 Yousif 和 Epstein 发表在 <em>Trends in Cognitive Sciences</em>（2026）上的观点文章《Cognitive maps as a medium for thought》，最先注意到的是它提问的方式：认知地图对导航不可或缺，但撇开导航，它能在多大程度上参与思维？两位作者分别来自俄亥俄州立大学和宾夕法尼亚大学心理学系，文章把哲学、心理学、神经科学三条线索拧在一起，论证一个明确的立场：地图是思维的正当载体，它与“思想语言”不同，但彼此接口。</p>
+<h2 id="思维载体的五十年之争">思维载体的五十年之争
+</h2><p>过去五十年，“思维以什么形式存在”这个问题基本在两极之间摆动。一极认为心理表征是图像式、图标式、连续的；另一极认为它是命题式、话语式、离散的，由可供心理操作加工的符号构成。后者即思想语言假说（language-of-thought hypothesis, LoTH）：思维像语言一样具有句法与语义。支持者的信心从一句话里可见：“当代认知科学预设了思想语言”（Quilty-Dunn et al., 2023, p. 1）。在一些人看来，这不只是对思维本性的“最佳”描述，而是“唯一”的描述。</p>
+<p>地图这条线索比这场争论的当前形态更老。Tolman（1948）提出认知地图；如今许多人相信，地图式结构不仅服务空间导航，也承载非空间信息——概念、语义乃至社会特征空间都被报告存在地图式编码。有人走得更远：Gornet 和 Thomson（2024, p. 1）写道，大脑对空间与非空间信息使用共同的认知映射策略，“推理本身可以实现为在概念、事实与观念的认知地图上的导航”；还有人（Kazanina &amp; Poeppel, 2023）干脆主张地图式表征与思想语言是同一个东西。</p>
+<p>于是这篇文章要回答的问题有三层：地图是真正的思维载体吗？它与思想语言（language of thought, LoT）是相异、可还原，还是同一？若相异，两者是什么关系？</p>
+<h2 id="思想语言这把尺子">思想语言这把尺子
+</h2><p>要量地图，先看清尺子。原文 Box 1 列出 LoT 的表征性质，核心是组合性：意义由成分及其组合方式共同决定。“John loves Mary” 与 “Mary loves John” 成分相同、意义不同。凭这一性质，有限概念能组合出无限的新思想，支持外推、推理与演绎。</p>
+<p>组合性周围还有一组性质：离散而抽象的单元，不绑定于任何特定感官输入；角色–-填充独立，即句法角色独立于填充这些角色的具体项目；谓述性，即表征可判真假；许可推理，允许超出显式所学去概括，例如传递性；以及可施加 NOT、AND、OR 等逻辑运算。（角色&ndash;填充独立，role–filler independence，比如将John Loves Mary这句话可以换成John Loves____，事实上这个位置的词是可以无限替换的，“这个位置”就是role，填充的具体的词就是filler，在LoT中，这二者是独立的）（谓述性，语义学用词，“这朵花是红的”中“红的”就具有谓述性，它能够用来表述某个东西是什么，它有什么性质等等）</p>
+<p>这一主张有行为层面的支撑：LoT 架构在几何推理（Sablé-Meyer et al., 2021）、规则学习（Piantadosi et al., 2016）、分类结构（Kemp, 2012）、理论习得（Ullman et al., 2012）、类比（Cheyette &amp; Piantadosi, 2017）与常识推理（Zhu et al., 2020）等建模上都相当成功。作者由此把关键问题摆明：心理地图是否具有组合性，能否享有同样的表征优势？</p>
+<h2 id="地图是什么坐标系与图之间">地图是什么：坐标系与图之间
+</h2><p>Tolman 最初的构想是隐喻性的：地图像一个“中央控制室”，多源信息在此汇聚。后来的心理学与神经科学把它具体化为欧氏描述：O&rsquo;Keefe 和 Nadel（1978）把坐标系视为认知地图的本质——那张可以画上物理地图的心理“纸”。表征位置的位置细胞、表征空间度量的网格细胞、表征朝向的头方向细胞，为这一观点提供了神经证据。</p>
+<ul>
+<li>位置细胞（place cells；O&rsquo;Keefe &amp; Dostrovsky, 1971；海马）：位置特异性发放，只在某个受限区域（place field）内放电、与头朝向无关，场内发放可达 5–30 Hz。角色是&quot;哪个点&quot;：位置标签，相当于地图上的&quot;你在这里&quot;。</li>
+<li>网格细胞（grid cells；Hafting et al., 2005, Nature；内嗅皮层）：多个发放位置构成&quot;扩展六边形网格的节点，如同蜂巢的六边形孔洞排列&quot;，同区内侧内嗅网格细胞 spacing 相同；Nobel 官方称其&quot;生成一个坐标系，支持精确定位与路径寻找&quot;。角色是&quot;尺度与网格&quot;：周期性度量 lattice，相当于叠在地图上的坐标纸/经纬网。</li>
+<li>头方向细胞（head direction cells；Taube, Muller &amp; Ranck, 1990；后下托）：只在头朝特定方向时发放、与当前位置无关；Nobel 官方比喻&quot;它们像罗盘一样工作&quot;。角色是&quot;轴指向哪&quot;：方向基准，相当于罗盘/坐标轴朝向。</li>
+</ul>
+<p>但欧氏地图不是唯一形式。一些工作区分欧氏地图与认知图（cognitive graph）：拓扑图只记节点与边，带标签图再附加节点间的距离、角度等局部度量信息。作者强调，无论形式如何，认知地图的标志是灵活性：任意两个被表征点之间的关系都能提取，并系统重组。这已经是一种初步的组合性。</p>
+<p>哲学讨论从另一侧进入，追问地图是何种表征。原文归纳出四个要点。其一，地图是独立的表征形式，非命题：语言里“商店在街角”与“商店不在街角”的区别轻而易举，地图上却难以表达否定与缺席——即便原则上空白可以被读作缺席，也不意味着心理地图真的如此。其二，地图不是无结构的图标：制图地图有循环成分与组合语义，图式表征的结构特征更自明。其三，地图是多样的：公路图忠实于度量，地铁图只保留连接——公园在公路图上是一片区域，在地铁图上可能只是一个点；座位表、Venn 图也属此列。其四，地图不替代其他格式。Camp（2007, p. 175）的话值得全引：“Ultimately, any plausible cognitive system, including especially our own, is likely to [represent information] in cartographic, diagrammatic, and sentential formats.” 这句为后文的兼容问题埋下伏笔：地图若只是格式之一，它如何与其他格式相接？</p>
+<p>三条线索汇合，作者把地图定位在一个认知生态位上：介于最大程度上无结构的连续表征（图片）与最大程度上有结构的离散表征（语句）之间，兼有两者的部分性质。原文 Figure 1A,B 是这个生态位的直观演示。</p>
+<p><img alt="表征的生态位与费城街区对照" class="gallery-image" data-flex-basis="462px" data-flex-grow="192" height="801" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-18.1.png" srcset="/figure-18.1_4289781565739120774_hu_c7d8fcf885f6a2a3.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-18.1.png 1542w" width="1542"></p>
+<p><em>原文 Figure 1A,B（改编自 Camp, 2007）。A 把各类表征放进二维空间：横轴是语义成分的保真度，从物理相似到任意约定；纵轴是句法组合方式，从空间同构到抽象结构。图片在一端，语言在另一端，公路图与地铁图落在中间。B 对照同一费城街区的两种表征：上方一串命题，下方一张地图。元素间的空间关系从命题中难以确定，在地图上却一目了然。</em></p>
+<p>B 的演示值得停留。那串命题——Bob 在杂货店、Alice 在咖啡馆、哪条街在哪条街以东或以北——读起来像谜题，反复思索也难以重建街区结构；换成地图，结构即刻显现。地图式表征的价值正在于此：把大量多维信息压缩成可把握的形式。</p>
+<h2 id="用地图思维降维与同时评估">用地图思维：降维与同时评估
+</h2><p>这个生态位有什么用？作者的例子是选赛车（借自 Bellmund et al., 2018）。关于车辆的知识存于高维概念空间；要决定哪辆车最快，须把这个空间降维到相关维度张成的低维流形——功率与重量，忽略颜色等无关维度，再同时评估相关维度。用命题逐对比较来做这件事难以置信：候选车数量一多，命题式求解的计算可行性迅速崩塌。有了地图式表征，候选数量几乎不影响难度，只需选取落在“高功率、低重量”区域的那一项。</p>
+<p>作者强调，这类多维问题是日常而非实验室特例：厨师平衡咸、鲜、甜、酸，雇主权衡敬业、经验与沟通技能。当所有候选能放进一个共同、连续的低维空间里同时考虑，这些决策会容易得多。行为与神经影像研究提示，我们确实为抽象、概念与社会信息建立此类“地图”：以网格样代码组织概念知识（Constantinescu et al., 2016）、构建组合并推断抽象认知地图（Park et al., 2020）、海马追踪社会空间中的位置（Tavares et al., 2015）、社会特征认知地图支持灵活推断（Son et al., 2021）。原文措辞是“suggest”：这些是汇合的线索，不是定论。</p>
+<p>地图也不是孤例。心理数字线把数量空间化：对从左到右阅读的人，小数在左、大数在右（Dehaene et al., 1993; Izard &amp; Dehaene, 2008）；比较 5 与 3，就是问谁更靠右。经典工作把数量思维解释为在想象空间中的移动（Restle, 1970; McCrink et al., 2007）。Bottini 和 Doeller（2020）把数字线与认知地图归入同一家族：前者是一维、自我中心、植根于感觉运动经验的空间表象，后者更抽象、异中心；两者互补，都把高维语义知识压缩到少数相关维度。照此看法，“用地图思维”，或至少经由空间表征思维，是日常认知的常规操作。</p>
+<h2 id="读出问题地图必须被翻译">读出问题：地图必须被翻译
+</h2><p>但地图有一个根本限制：它不能直接指导行动。原文的例子是校园地图：café 图标在 bookstore 图标右上 2 厘米，这意味着 café 在 bookstore 东北 200 米——但这条关于世界的事实只能经由一整套解释机制获得：注意两个图标，在地图的空间框架内评估它们的关系，再套用“图上为上即北”“图上 1 厘米合世界 100 米”等约定完成转换。认知地图与纸图在细节上有别（纸图总从特定视角观看，认知地图通常被假设为异中心），关键点不变：地图本身不是能直接指导行动的格式，它必须被转换为向量或路径式的表征——转换为一种不是地图的表征。</p>
+<p><img alt="从地图到路线" class="gallery-image" data-flex-basis="383px" data-flex-grow="159" height="705" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-18.2.png" srcset="/figure-18.2_15328626529379592085_hu_5a74e0156250ac77.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-18.2.png 1126w" width="1126"></p>
+<p><em>原文 Figure 1C。左：异中心地图，表征环境中所有元素间的关系；右：具体路线，即到达目的地所经历的元素序列与须做的空间选择（如转弯）。图中的问题是作者的：抽象认知地图中的信息如何被“读出”为可执行的行动计划？</em></p>
+<p>非空间域同理。汽车地图中隐含许多具体关系，例如“保时捷比大众功率大”；但要使用这些关系，必须把它们显式化，转换为类似命题的东西。作者还指出一个优雅的对称：读出在很大程度上是学习的逆过程。我们对空间世界的经验是一次次沿特定路径的导航经历；认知地图是这些经历所得知识凝聚成的连贯结构，再被用于思考新路径，包括从未走过的路径。路线与地图之间的转换在学习端与读出端都必须发生——既然学习端的转换架构存在，就有理由相信读出端的架构也存在。问题由此指向神经机制。</p>
+<p>转向机制之前，原文先在 Box 2 处理一场争论：地图与 LoT 会不会干脆是同一回事？Kazanina 和 Poeppel（2023）认为空间细胞类型已提供 LoT 所需的关键表征与计算：边界向量细胞实现谓词 BOUNDARY(X)，其发放指示感受野位置有无边界，可判真假；边界×头方向联合编码细胞组合“面朝北”与“东边有边界”，仅当两条件同时满足才发放。van Bree（2024）的评论指出问题：我们目前没有理论说明海马系统如何表征符号化填充项、如何把角色与填充项绑定——缺了这套理论，任何有感受野的细胞（连初级视皮层的经典简单细胞）都能被解读为具有角色–填充独立；而且联合编码本身只是弱组合性，真组合性需要把两个任意谓词“即时”组合的动态机制，最好还对顺序敏感。作者的立场居中：同意海马系统表现出若干 LoT 式特征，但认为认知地图与任何假定的 LoT 很可能由不同神经机制支持。这一立场定下全文基调：接口，而非还原。</p>
+<h2 id="海马的三种读出机制">海马的三种读出机制
+</h2><p>海马系统既参与基于路线的规划，也参与以想象情景为形式的前瞻性思考。作者挑出三种让地图式表征变得认知活跃的动态机制，把它们转换为路线式或情景式表征：replay、theta sequences、vector computation。尺子仍是组合性：每种机制都有一些组合结构的证据，因而都是组合性思维的候选接口；但尚无证据表明任何一种是必要或充分的。</p>
+<h3 id="replay离线序列">Replay：离线序列
+</h3><p>Replay 是导航暂停与睡眠中海马位置细胞的快速、时间压缩的序列发放，常涉及动物当前并不所在的“remote”位置。有些序列重演刚走过的路径，有些预演动物随后将走的路径——后者提示 replay 可能是思考未来的机制。replay 究竟服务规划、记忆巩固还是其他功能仍有争论；支持规划的最强证据是序列预测未来路径、并在环境结构改变时灵活绕开新障碍重新建立，但 replay 与紧随其后行为之间逐试次的关系尚待确立。作者无意裁决这场争论：无论功能为何，replay 都把地图中隐含的众多潜在轨迹转换为具体路径的表征——这就是读出。</p>
+<p><img alt="Replay" class="gallery-image" data-flex-basis="634px" data-flex-grow="264" height="563" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-18.3.png" srcset="/figure-18.3_15014518798138180541_hu_f1da93f1ea52fd89.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-18.3.png 1488w" width="1488"></p>
+<p><em>原文 Figure 2 上栏。导航中位置细胞 A–E 按动物位置依次发放；休息时同一序列以时间压缩形式在 sharp-wave ripple 中重现，且不同事件序列可被激活、组合成不同的行动计划。</em></p>
+<p>组合性证据有三层。睡眠中的 replay 序列可拆成二到四个细胞的短片段（tuplets），这些片段在之后的清醒导航中重现——序列像是用预先存在的简单元件重组生成的，如同 DNA 由密码子构成、句子由词构成。多臂迷宫中，跨臂的 replay 序列由各臂专属的子序列拼成，这些子序列可出现在不同的 sharp-wave ripple 事件中——组合结构对应环境的拓扑组织。再进一步：若 replay 由时间上成序的离散神经事件构成，事件本身可提供“角色”，事件中发放的细胞提供“填充项”（Kurth-Nelson et al., 2023）。一项人类 MEG 研究给出提示性证据：被试学习两条各含四个物体的时间序列；学习后休息期的 sharp-wave ripple 中，物体表征与序列位置表征都被重演，位置表征先于对应物体表征约 50 毫秒、并在时间上与之成组——位置像角色，物体像填充（Liu et al., 2019）。作者的限定紧随其后：这类绑定原则上可编码其他关系（如动词–施事），但目前没有直接证据；人类海马概念细胞已被证明表征人、地、物，却尚未见动作。</p>
+<h3 id="theta-sequences在线权衡">Theta sequences：在线权衡
+</h3><p>如果说 replay 是离线的，theta sequences 就是在线的。活跃导航中，动物任一时刻同时处于多个位置野内；theta 周期把它们的发放排序：中心在身后的位置野在周期早相位发放，中心在前方的晚发放——即 theta 相位进动。于是每个 theta 周期都压缩地扫过一段过去与未来的轨迹。在多路径决策点，theta 周期内的非局部发放沿一条路径向前扫、下一个周期换另一条，交替进行；开放空间中也有类似的左右交替。</p>
+<p>这一机制经由一个行为与认知相连：替代性试错（vicarious trial-and-error, VTE）。动物停在决策点，头先探向一条路再探向另一条，像在权衡两个选项的后果；此时 theta 序列向前扫出通往目标的路径，目标越远扫描越长。因为发生在活跃导航中、在可能路径间交替、又与选择行为共现，theta sequences 表面上比 replay 更像权衡。2026 年两项研究把这种序列与规划直接挂钩：theta 扫描表征指向记忆目标位置的向量（Yu et al., 2026）与即将走的导航轨迹（Tang et al., 2026）。</p>
+<p><img alt="Theta sequences" class="gallery-image" data-flex-basis="658px" data-flex-grow="274" height="542" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-18.4.png" srcset="/figure-18.4_12224481792871272290_hu_902126555f6b0a48.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-18.4.png 1488w" width="1488"></p>
+<p><em>原文 Figure 2 中栏。每个 theta 周期（图中标约 200 毫秒）内，位置细胞按“身后→当前→前方”的顺序发放，把一段轨迹压缩进一个周期。</em></p>
+<p>Theta sequences 的组合性在于把离散元素组织进时间序列：嵌套在 theta 内的更高频 gamma 振荡提供时间框架内的离散“槽位”，这种组织被类比为“句中之词”。实证上，theta–gamma 耦合组织顺次经历项目的记忆，并出现在自然电影片段的编码与提取中、预测记忆成败。但作者划出界限：目前没有证据表明这些机制在组织对应真实词与句的心理内容，或自发起思维时生成的前体元素——类比是结构上的，不是已证实的语言式思维。范围限制同样明确：theta 把经验切成离散段，扫描通常只到下一个目标或地标；replay 可跨多个段，组合范围更大。</p>
+<h3 id="vector-computation向量即陈述">Vector computation：向量即陈述
+</h3><p>第三种读出不走序列。Replay 与 theta 读出的是重叠位置的顺次路径；vector computation 直接计算表达两点空间关系的向量，即使两点不相邻。这样的向量等价于一条简单陈述：既可捕获空间关系（“café 在 bank 以北”），也可捕获概念关系（“Buick 比 Chevy 贵”）。这正是地图读出与命题式陈述之间的接口点。</p>
+<p>向量如何算？若干理论假设内嗅网格细胞起关键作用——合理，因为网格细胞提供规则铺满空间的度量。fMRI 证据与此一致：内嗅皮层（及前海马）活动对应到目标的欧氏距离，后海马对应路径距离（Howard et al., 2014）；思考点间关系时，内嗅在可导航空间与概念空间中都出现网格样反应。向量还能组合：在连续语言空间中，“queen” 约等于 “king” 减 “man” 加 “woman”（Mikolov et al., 2013）。关系本身成为空间中的方向，对向量做加减就是对语义做组合——这是组合性在连续空间中的样子。这是计算语言学的证据，提供的是类比与框架，不是海马的直接证据。</p>
+<p><img alt="Vector computation" class="gallery-image" data-flex-basis="625px" data-flex-grow="260" height="571" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-18.5.png" srcset="/figure-18.5_13267452564663061805_hu_3fa94bdc2d39fbff.png 800w, https://raw.githubusercontent.com/pyfile/blogsrc/main/figure-18.5.png 1488w" width="1488"></p>
+<p><em>原文 Figure 2 下栏。在网格度量上，向量 A 加向量 B 得到向量 R：即使起止点不相邻，其间关系也可被计算出来。图中文字给出概念空间的类比：king − man + woman ≈ queen。</em></p>
+<p>三种机制并列，作者的评估克制：每种都有一些组合性证据，因而都是组合性思维的候选接口（与皮层机制协作）；但任何一种是组合性思维的必要或充分条件，都还有待观察。而且海马序列中信息的快速实例化，时间尺度快于意识思维——它们不是 LoT 本身的机制。</p>
+<h2 id="海马之外dmn-接口假说">海马之外：DMN 接口假说
+</h2><p>若海马机制不是 LoT 本身，LoT 在哪里？现有的少量神经证据提示它至少部分实现在别处，可能分布于皮层系统。作者由此提出接口假说，枢纽是默认模式网络（default mode network, DMN）。DMN 包括海马结构及后扣带、角回、内侧前额叶等皮层区域，与情景记忆、语义记忆、前瞻性思考和社会认知相关；其区域在虚拟空间导航与抽象特征空间“导航”中表现出网格样空间代码，人类海马 replay 事件与 DMN 活动共现。</p>
+<p>假说的链条是这样：皮层网络以高维、潜在的形式编码长期知识；要形成新思想，激活相关子集，它采取低维流形即认知地图的形式；海马动态机制从激活的地图中读出特定的路线式或向量式表征；这一读出在 DMN 中表现为想象的情景或场景，其中特定实体及其关系被凸显；再经与其他皮层网络（如语言网络）交互，被进一步固化为语言式思想。作者相信，正是这种表征与语言结构自然契合。全程措辞是“hypothesize”：这是待检验的框架，不是已证实的通路。</p>
+<p>损伤证据从反面给这条链一些支撑。海马结构损伤（如 Henry Molaison，即 H.M.）使思维趋于重复、受刺激束缚，灵活创造性地运用长期知识的能力下降；更广泛的 DMN 损伤（如 Clive Wearing）对思维过程的影响更深——Wearing 自述“完全无法思维”，却保留形成与理解句子的能力。后一个案例尤其说明问题：句子能力完好，丧失的是思维本身，提示两者依赖不同系统。作者也提醒，海马损伤影响的不仅是导航，还有想象与未来思考、传递性推理乃至社会行为——地图系统的管辖范围远大于导航。</p>
+<h2 id="结语与开放问题">结语与开放问题
+</h2><p>原文的结论可以两句话讲完：认知地图是认知工具箱中的重要工具，以高效、可解释的方式表征复杂多维信息；它是思维的正当载体，与假定的 LoT 相异但接口，与符号认知互补，共同支持灵活推理。</p>
+<p>比结论更值得带走的是作者留下的开放问题：地图式组合性思维是否人类独有？replay 与 theta sequences 是逐试次地智能支持导航规划，还是只为规划打基础（例如在巩固中微调地图）？中断特定动态机制是否损害组合性思维？概念细胞能否表征动作（动词），而不止人、物、地标（名词）？语言网络与多重需求网络在接口中扮演什么角色？Box 3 还把问题外推一步：视觉表征与 LoT 之间可能存在类似接口——“场景语法”“图像语法”（Lande, 2024）的讨论提示，连图像式表征也由更小的表征系统组合而成；视觉–LoT 接口与地图–LoT 接口是否共用同一套机制？“接口”也许是多种表征格式共有的问题，而非地图的特殊困难。</p>
+<p>作为读书笔记，补一点个人看法。这篇文章最说服我的不是神经证据，而是一个概念动作：把问题从“思维是哪种格式”换成“格式之间如何翻译”。读出是学习逆过程的论证漂亮——既然经验必须凝聚成地图，地图就必须能展开为新经验，转换架构在两端都得存在。但这一论证是概念上的对称，不是实证链条：从海马序列到意识思维，中间那段（DMN 情景模拟、与语言网络的交互）仍是假说，作者也没有掩饰这一点。对一个习惯问“思维是语言还是图像”的领域来说，承认思维可能需要多种格式之间的翻译，或许本身就是进展。</p>
+<p><strong>参考文献</strong></p>
+<p>Yousif, S. R., &amp; Epstein, R. A. (2026). Cognitive maps as a medium for thought. <em>Trends in Cognitive Sciences</em>. <a class="link" href="https://doi.org/10.1016/j.tics.2026.07.010"  target="_blank" rel="noopener"
+    >https://doi.org/10.1016/j.tics.2026.07.010</a> （本文所读原文）</p>
+<p>Bellmund, J. L. S. et al. (2018). Navigating cognition: spatial codes for human thinking. <em>Science</em>, 362, eaat6766.</p>
+<p>Bottini, R., &amp; Doeller, C. F. (2020). Knowledge across reference frames: cognitive maps and image spaces. <em>Trends in Cognitive Sciences</em>, 24, 606–619.</p>
+<p>Camp, E. (2007). Thinking with maps. <em>Philosophical Perspectives</em>, 21, 145–182.</p>
+<p>Cheyette, S. J., &amp; Piantadosi, S. T. (2017). Knowledge transfer in a probabilistic language of thought. <em>Proceedings of the Annual Meeting of the Cognitive Science Society</em>, 39, 222–227.</p>
+<p>Constantinescu, A. O. et al. (2016). Organizing conceptual knowledge in humans with a gridlike code. <em>Science</em>, 352, 1464–1468.</p>
+<p>Dehaene, S. et al. (1993). The mental representation of parity and number magnitude. <em>Journal of Experimental Psychology: General</em>, 122, 371–396.</p>
+<p>Gornet, J., &amp; Thomson, M. (2024). Automated construction of cognitive maps with visual predictive coding. <em>Nature Machine Intelligence</em>, 6, 820–833.</p>
+<p>Howard, L. R. et al. (2014). The hippocampus and entorhinal cortex encode the path and Euclidean distances to goals during navigation. <em>Current Biology</em>, 24, 1331–1340.</p>
+<p>Izard, V., &amp; Dehaene, S. (2008). Calibrating the mental number line. <em>Cognition</em>, 106, 1221–1247.</p>
+<p>Kazanina, N., &amp; Poeppel, D. (2023). The neural ingredients for a language of thought are available. <em>Trends in Cognitive Sciences</em>, 27, 996–1007.</p>
+<p>Kemp, C. (2012). Exploring the conceptual universe. <em>Psychological Review</em>, 119, 685–722.</p>
+<p>Kurth-Nelson, Z. et al. (2023). Replay and compositional computation. <em>Neuron</em>, 111, 454–469.</p>
+<p>Lande, K. J. (2024). Pictorial syntax. <em>Mind &amp; Language</em>, 39, 518–539.</p>
+<p>Liu, Y. et al. (2019). Human replay spontaneously reorganizes experience. <em>Cell</em>, 178, 640–652.e14.</p>
+<p>McCrink, K. et al. (2007). Moving along the number line: operational momentum in nonsymbolic arithmetic. <em>Perception &amp; Psychophysics</em>, 69, 1324–1333.</p>
+<p>Mikolov, T. et al. (2013). Efficient estimation of word representations in vector space. <em>arXiv</em>. <a class="link" href="https://doi.org/10.48550/arXiv.1301.3781"  target="_blank" rel="noopener"
+    >https://doi.org/10.48550/arXiv.1301.3781</a></p>
+<p>O&rsquo;Keefe, J., &amp; Nadel, L. (1978). <em>The Hippocampus as a Cognitive Map</em>. Clarendon Press / Oxford University Press.</p>
+<p>Park, S. A. et al. (2020). Map making: constructing, combining, and inferring on abstract cognitive maps. <em>Neuron</em>, 107, 1226–1238.e8.</p>
+<p>Piantadosi, S. T. et al. (2016). The logical primitives of thought: empirical foundations for compositional cognitive models. <em>Psychological Review</em>, 123, 392–424.</p>
+<p>Quilty-Dunn, J. et al. (2023). The best game in town: the reemergence of the language-of-thought hypothesis across the cognitive sciences. <em>Behavioral and Brain Sciences</em>, 46, e261.</p>
+<p>Restle, F. (1970). Speed of adding and comparing numbers. <em>Journal of Experimental Psychology</em>, 83, 274–278.</p>
+<p>Sablé-Meyer, M. et al. (2021). Sensitivity to geometric shape regularity in humans and baboons: a putative signature of human singularity. <em>Proceedings of the National Academy of Sciences</em>, 118, e2023123118.</p>
+<p>Son, J.-Y. et al. (2021). Cognitive maps of social features enable flexible inference in social networks. <em>Proceedings of the National Academy of Sciences</em>, 118, e2021699118.</p>
+<p>Tang, W. et al. (2026). Goal-directed hippocampal theta sweeps during memory-guided navigation. <em>Nature Neuroscience</em>. <a class="link" href="https://doi.org/10.1038/s41593-026-02364-3"  target="_blank" rel="noopener"
+    >https://doi.org/10.1038/s41593-026-02364-3</a></p>
+<p>Tavares, R. M. et al. (2015). A map for social navigation in the human brain. <em>Neuron</em>, 87, 231–243.</p>
+<p>Tolman, E. C. (1948). Cognitive maps in rats and men. <em>Psychological Review</em>, 55, 189–208.</p>
+<p>Ullman, T. D. et al. (2012). Theory learning as stochastic search in the language of thought. <em>Cognitive Development</em>, 27, 455–480.</p>
+<p>van Bree, S. (2024). Why the neural ingredients for a language of thought are not like spatial cells (commentary on Kazanina &amp; Poeppel, 2023). <em>European Journal of Neuroscience</em>, 59, 2552–2555.</p>
+<p>Yu, C. et al. (2026). Hippocampal theta sweeps indicate goal direction during navigation. <em>Nature Neuroscience</em>. <a class="link" href="https://doi.org/10.1038/s41593-026-02365-2"  target="_blank" rel="noopener"
+    >https://doi.org/10.1038/s41593-026-02365-2</a></p>
+<p>Zhu, Y. et al. (2020). Dark, beyond deep: a paradigm shift to cognitive AI with humanlike common sense. <em>Engineering</em>, 6, 310–345.</p>
+
+</section>
+
+
+    <footer class="article-meta article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/cognitive-map/">Cognitive Map</a>
+        
+            <a href="/tags/language-of-thought/">Language of Thought</a>
+        
+            <a href="/tags/psychology/">Psychology</a>
+        
+            <a href="/tags/human-assist/">Human Assist</a>
+        
+            <a href="/tags/test-qwen4-max/">Test: Qwen4-Max</a>
+        
+    </section>
+
+
+    
+    <section class="article-copyright inline-meta">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>Licensed under CC BY-NC-SA 4.0</span>
+    </section>
+    </footer>
+
+
+    
+</article>
+
+    
+
+    
+
+<aside>
+    <h2 class="section-title">相关文章</h2>
+    <div class="subsection-list">
+        <div class="article-list--tile">
+            
+                
+<article class="">
+    <a href="/p/interplm-interpretable-features-in-protein-language-models/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">InterPLM: discovering interpretable features in protein language models via sparse autoencoders</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/on_measures_of_biases/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">On Measures of Biases and Harms in NLP</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/habit-and-working-memory-model/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">A habit and working memory model as an alternative account of human reward-based learning</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/foundation-models-physics-probe/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">What Do Foundation Models Know About Physics?</h2>
+        </div>
+    </a>
+</article>
+            
+                
+<article class="">
+    <a href="/p/already-clean/">
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Neural Networks Are Already Clean</h2>
+        </div>
+    </a>
+</article>
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+
+        <script
+    src="https://giscus.app/client.js"
+    data-repo="pyfile/blog-comments"
+    data-repo-id="R_kgDOVgmd8g"
+    data-category="Comments"
+    data-category-id="DIC_kwDOVgmd8s4DKPpX"
+    data-mapping="pathname"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="bottom"
+    data-theme="light"
+    data-lang="zh-CN"
+    data-loading="lazy"
+    crossorigin="anonymous"
+    async
+></script>
+<script>
+    function setGiscusTheme(theme) {
+        let giscus = document.querySelector("iframe.giscus-frame");
+        if (giscus) {
+            giscus.contentWindow.postMessage(
+                {
+                    giscus: {
+                        setConfig: {
+                            theme: theme,
+                        },
+                    },
+                },
+                "https://giscus.app"
+            );
+        }
+    }
+
+    (function () {
+        addEventListener("message", (e) => {
+            if (event.origin !== "https://giscus.app") return;
+            handler();
+        });
+        window.addEventListener("onColorSchemeChange", handler);
+
+        function handler() {
+            if (document.documentElement.dataset.scheme === "light") {
+                setGiscusTheme('light');
+            } else {
+                setGiscusTheme('dark');
+            }
+        }
+    })();
+</script>
+
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+            2020 - 
+        
+        2026 KiKi&#39;s Blog
+    </section>
+    
+    <section class="powerby">
+        使用 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> 构建 <br />
+        主题 <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="4.0.3">Stack</a></b> 由 <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a> 设计
+    </section>
+</footer>
+
+
+    
+
+
+
+<script type="module">
+    import gallery from '\/ts\/gallery.js';
+
+    const articleContent = document.querySelector('.article-content');
+    const shouldLoad = articleContent && (articleContent.querySelectorAll('figure').length > 0 || articleContent.querySelectorAll('img.gallery-image').length > 0);
+    
+    if (shouldLoad) {
+        gallery(articleContent);
+
+        const PhotoSwipeLightbox = (await import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe-lightbox.esm.min.js")).default;
+        const styleHref = "https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.css";
+
+        const styleTag = document.createElement('link');
+        styleTag.rel = 'stylesheet';
+        styleTag.href = styleHref;
+        document.head.appendChild(styleTag);
+
+        const lightbox = new PhotoSwipeLightbox({
+            gallerySelector: '.article-content',
+            childSelector: 'figure a.image-link',
+            pswpModule: () => import("https:\/\/cdn.jsdelivr.net\/npm\/photoswipe@5.4.4\/dist\/photoswipe.esm.min.js")
+        });
+        lightbox.init();
+    }
+</script>
+
+    
+
+            </main>
+        </div>
+        
+<script type="text/javascript" src="/ts/main.f856840516f7c2ad1769a8f5937e3d08d6cb386e2cd2dd025ae696e0ff207958.js" defer></script>
+
+
+    </body>
+</html>

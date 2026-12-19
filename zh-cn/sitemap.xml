@@ -3,7 +3,7 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://pyfile.github.io/</loc>
-    <lastmod>2026-12-17T18:29:24+08:00</lastmod>
+    <lastmod>2026-12-18T16:12:12+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en-US"
@@ -21,7 +21,7 @@
                 />
   </url><url>
     <loc>https://pyfile.github.io/categories/</loc>
-    <lastmod>2026-12-17T18:29:24+08:00</lastmod>
+    <lastmod>2026-12-18T16:12:12+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en-US"
@@ -38,29 +38,20 @@
                 href="https://pyfile.github.io/ar/categories/"
                 />
   </url><url>
-    <loc>https://pyfile.github.io/tags/cognitive-map/</loc>
-    <lastmod>2026-12-17T18:29:24+08:00</lastmod>
+    <loc>https://pyfile.github.io/categories/essays/</loc>
+    <lastmod>2026-12-18T16:12:12+08:00</lastmod>
   </url><url>
-    <loc>https://pyfile.github.io/p/thinking_with_maps/</loc>
-    <lastmod>2026-12-17T18:29:24+08:00</lastmod>
+    <loc>https://pyfile.github.io/tags/human-only/</loc>
+    <lastmod>2026-12-18T16:12:12+08:00</lastmod>
   </url><url>
-    <loc>https://pyfile.github.io/tags/human-assist/</loc>
-    <lastmod>2026-12-17T18:29:24+08:00</lastmod>
-  </url><url>
-    <loc>https://pyfile.github.io/tags/language-of-thought/</loc>
-    <lastmod>2026-12-17T18:29:24+08:00</lastmod>
-  </url><url>
-    <loc>https://pyfile.github.io/categories/paper-reading/</loc>
-    <lastmod>2026-12-17T18:29:24+08:00</lastmod>
+    <loc>https://pyfile.github.io/tags/maeda-jun/</loc>
+    <lastmod>2026-12-18T16:12:12+08:00</lastmod>
   </url><url>
     <loc>https://pyfile.github.io/post/</loc>
-    <lastmod>2026-12-17T18:29:24+08:00</lastmod>
-  </url><url>
-    <loc>https://pyfile.github.io/tags/psychology/</loc>
-    <lastmod>2026-12-17T18:29:24+08:00</lastmod>
+    <lastmod>2026-12-18T16:12:12+08:00</lastmod>
   </url><url>
     <loc>https://pyfile.github.io/tags/</loc>
-    <lastmod>2026-12-17T18:29:24+08:00</lastmod>
+    <lastmod>2026-12-18T16:12:12+08:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en-US"
@@ -76,6 +67,27 @@
                 hreflang="ar"
                 href="https://pyfile.github.io/ar/tags/"
                 />
+  </url><url>
+    <loc>https://pyfile.github.io/tags/%E9%BA%BB%E6%9E%9D%E5%87%86/</loc>
+    <lastmod>2026-12-18T16:12:12+08:00</lastmod>
+  </url><url>
+    <loc>https://pyfile.github.io/tags/cognitive-map/</loc>
+    <lastmod>2026-12-17T18:29:24+08:00</lastmod>
+  </url><url>
+    <loc>https://pyfile.github.io/p/thinking_with_maps/</loc>
+    <lastmod>2026-12-17T18:29:24+08:00</lastmod>
+  </url><url>
+    <loc>https://pyfile.github.io/tags/human-assist/</loc>
+    <lastmod>2026-12-17T18:29:24+08:00</lastmod>
+  </url><url>
+    <loc>https://pyfile.github.io/tags/language-of-thought/</loc>
+    <lastmod>2026-12-17T18:29:24+08:00</lastmod>
+  </url><url>
+    <loc>https://pyfile.github.io/categories/paper-reading/</loc>
+    <lastmod>2026-12-17T18:29:24+08:00</lastmod>
+  </url><url>
+    <loc>https://pyfile.github.io/tags/psychology/</loc>
+    <lastmod>2026-12-17T18:29:24+08:00</lastmod>
   </url><url>
     <loc>https://pyfile.github.io/tags/test-qwen4-max/</loc>
     <lastmod>2026-12-17T18:29:24+08:00</lastmod>
@@ -221,9 +233,6 @@
     <loc>https://pyfile.github.io/p/the_moral_psychology_of_artificial_intelligence/</loc>
     <lastmod>2026-11-06T01:57:33+08:00</lastmod>
   </url><url>
-    <loc>https://pyfile.github.io/tags/human-only/</loc>
-    <lastmod>2026-11-03T04:26:08+08:00</lastmod>
-  </url><url>
     <loc>https://pyfile.github.io/categories/misc/</loc>
     <lastmod>2026-11-03T04:26:08+08:00</lastmod>
   </url><url>
@@ -285,8 +294,6 @@
     <lastmod>2019-05-28T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://pyfile.github.io/categories/book-reading/</loc>
-  </url><url>
-    <loc>https://pyfile.github.io/categories/essays/</loc>
   </url><url>
     <loc>https://pyfile.github.io/links/</loc>
   </url><url>
